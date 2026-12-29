@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local migration backups, test databases and tooling
+_migrate/
+*.exe
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Local backups
+*.bak

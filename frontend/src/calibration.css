@@ -1,0 +1,98 @@
+.seDeposit{font-size:clamp(15px,1.1vw,24px);letter-spacing:.02em;color:var(--champagne);margin-top:.34em}
+.ncRoot{--gold:#dfc7a2;--line:1px solid #f2dfc330;--pale:#c5c3be;background:#090a0b;display:grid;grid-template-columns:45% minmax(0,1fr);align-items:start;padding-top:var(--sebar);min-height:100svh;font:400 clamp(15px,1.08vw,22px)/1.65 var(--font);color:var(--pearl)}
+.ncVisual{position:sticky;top:var(--sebar);height:calc(100svh - var(--sebar));background:radial-gradient(ellipse at 37% 39%,#16191d, #050607 70%);isolation:isolate;overflow:hidden;display:flex;align-items:end;padding:0 var(--outer) clamp(46px,7vh,114px)}
+.ncPortrait,.ncStage0 .ncVisual:after{position:absolute;inset:0;z-index:-1;height:100%;width:100%;object-fit:cover;object-position:0 24%}
+.ncStage0 .ncVisual:after{content:"";background:linear-gradient(0deg,#050606 1%,#030403de 20%,#05050422 77%),linear-gradient(90deg,#0005,transparent)}
+.ncLegend{width:100%}.ncLegend .overline{margin-bottom:1.25em;color:var(--gold)}
+.ncLegend h1{font:400 clamp(32px,3.5vw,88px)/1.17 var(--font);letter-spacing:-.022em;text-wrap:balance}.ncLegend small{display:block;font-size:1em;color:#ccc6be;letter-spacing:.04em;margin-top:1.18em}
+.ncStage1 .ncVisual{background:radial-gradient(ellipse at 56% 40%,#291f15 0%,#050404 65%)}
+.ncProduct{position:absolute;width:min(90%,80svh);top:37%;left:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;z-index:-1}
+.ncProduct .signature{position:absolute;bottom:3%;left:3%;font-size:clamp(11px,.92vw,19px)}
+.ncGlobe{position:absolute;width:min(91%,66svh);height:auto;left:50%;top:36%;transform:translate(-50%,-50%);z-index:-1}
+.ncContent{padding:clamp(24px,3.5vh,66px) clamp(36px,5.5vw,162px) 7vh;min-width:0;overflow-wrap:anywhere}
+.ncHead,.ncBack,.ncSteps,.ncActions,.ncRow button,.ncButton,.ncDate,.ncPair,.ncCities button{display:flex;align-items:center}
+.ncHead,.ncRow button,.ncDate,.ncPair{justify-content:space-between}
+.ncHead,.ncBack{font-size:.94em;color:#c6c3bc}.ncHead>span{letter-spacing:.09em;font-variant-numeric:tabular-nums}.ncBack{gap:.88em;min-height:42px}
+.ncBack svg{width:1.35em}
+.ncSteps{list-style:none;margin:clamp(18px,3.6vh,58px) 0 clamp(26px,4.6vh,68px);padding:0;gap:.65em}
+.ncSteps li{flex:1;border-top:1px solid #ffffff35;padding-top:.75em;font-size:.86em;letter-spacing:.075em;color:#aaa9a5}
+.ncSteps li.done{border-color:#b49d7a}.ncSteps li[aria-current]{color:var(--gold);border-color:var(--gold)}
+.ncPage h2{font:400 clamp(31px,3.03vw,83px)/1.2 var(--font);letter-spacing:-.03em;text-wrap:balance;outline:0}
+.ncIntro,.ncTerms p{color:#d5d2cd;font-size:1.02em;line-height:1.93;margin:1.3em 0;text-wrap:pretty}
+.ncList,.ncSummary{margin:1.9em 0 0;padding:0;border-bottom:var(--line)}
+.ncRow,.ncPair{border-top:var(--line)}
+.ncRow button{width:100%;text-align:left;gap:1.4em;padding:.81em 0}
+.ncRow strong{font-size:1.15em;flex:1;font-weight:400}.ncRow button>span:first-child{font-size:.83em;color:#b5a891;letter-spacing:.04em;flex:0 0 1.72em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ncRow button>span:last-child{font-size:1.4em;line-height:1.4;color:var(--gold)}
+.ncRow>div{padding:0 1.2em 1em 2.83em;font-size:1em;line-height:1.7;color:#e2dbd2}
+.ncRow>div p+p{margin-top:.45em;color:#aaa9a6;font-size:.92em}
+.ncRow button[aria-expanded=true],.ncButton.link,.ncHospital a span,.ncBack:hover,.ncRow button:hover,.ncHospital a:hover,.ncTerms summary:hover{color:var(--gold)}
+.ncActions{gap:.9em 1.85em;flex-wrap:wrap;margin:2em 0 0}
+.ncActions>span{color:#d1cabe;font-size:.92em;letter-spacing:.025em}
+.ncButton{min-height:46px;font-size:1em;gap:1.45em}
+.ncButton.primary{background:#f1ede6;color:#101112;padding:1em 1.5em}
+.ncButton.primary:hover{background:var(--gold)}
+.ncButton.link{border-bottom:var(--line)}.ncButton.link:hover{color:white}
+.ncPrice{font:400 clamp(44px,4.7vw,137px)/1.1 dm;letter-spacing:-.055em;color:var(--gold);margin-top:.58em;display:flex;flex-wrap:wrap;align-items:baseline;gap:.16em .3em}
+.ncPrice small{font:400 clamp(14px,1.1vw,24px)/1.5 var(--font);letter-spacing:.02em}
+.ncPair{gap:1.45em;line-height:1.6;align-items:baseline;padding:1em 0}
+.ncPair dt{font-size:.92em;color:var(--pale);max-width:42%;flex-shrink:0}
+.ncPair dd{margin:0;text-align:right;min-width:0}
+.ncTerms{color:var(--pale);font-size:.92em}
+.ncTerms summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:1em;min-height:40px}
+.ncTerms summary:after{content:"+";font-size:1.3em}.ncTerms[open] summary:after{content:"−"}.ncTerms summary::-webkit-details-marker{display:none}
+.ncTerms p{margin:.4em 0 1em;font-size:1em}
+.ncNote{font-size:.87em;color:#b5b3ad;line-height:1.78;margin-top:1.52em}
+.ncCities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.2em;margin-top:1.6em}
+.ncCities button{border-top:var(--line);text-align:left;padding:1em 0;gap:.7em;color:#c5c6c7;min-height:3.4em;white-space:nowrap}
+.ncCities i{flex:none;width:.58em;height:.58em;border-radius:50%;border:1px solid #ffffff5e}
+.ncCities button:hover,.ncCities button[aria-pressed=true]{color:var(--gold)}
+.ncCities button[aria-pressed=true]{border-top-color:var(--gold)}
+.ncCities button[aria-pressed=true] i{border-color:var(--gold);background:var(--gold);box-shadow:0 0 12px #efce9f77}
+.ncHospital{padding:1.35em 0;border-block:var(--line)}
+.ncHospital a{font-size:1.25em;line-height:1.42;color:var(--pearl);text-decoration:none}
+.ncHospital a span{font-size:.85em;margin-left:.45em}
+.ncHospital p{margin-top:.52em;color:#bdbdbb;font-size:.91em}
+.ncDate{padding:.65em 0;border-bottom:var(--line);color:#cbc9c4}
+.ncDate select{font:inherit;background:#090a0b;border:none;text-align:right;color:var(--pearl);padding:.58em .35em;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.ncPage{animation:ncIn .38s ease-out both}@keyframes ncIn{from{opacity:.1;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-height:800px) and (min-width:761px){.ncSteps{margin:1em 0 1.8em}.ncLegend small{margin-top:.45em}.ncGlobe{width:min(90%,59svh)}.ncIntro{margin:1em 0}.ncContent{padding-top:1em}.ncRow button{padding:.68em 0}.ncActions{margin-top:1.5em}.ncRow>div{padding-bottom:.85em}.ncVisual{padding-bottom:5vh}}
+@media(min-width:761px) and (max-aspect-ratio:4/3){.ncPortrait{object-position:53% 50%;top:-12%;height:112%}}
+@media(max-width:1050px){.ncRoot{grid-template-columns:37% minmax(0,1fr)}.ncVisual{padding-inline:3.4vw}.ncContent{padding-inline:4vw}.ncLegend .overline{font-size:9px;letter-spacing:.06em}.ncLegend .overline:before{display:none}.ncLegend h1{font-size:3.7vw}}
+@media(max-width:760px){
+ .ncRoot{display:block}.ncVisual{position:relative;top:0;height:clamp(160px,44vw,254px);padding:20px 6vw}
+ .ncLegend h1{font-size:clamp(24px,6.35vw,36px);max-width:58%;line-height:1.17}.ncLegend small{font-size:12px;max-width:49%;margin-top:.7em}
+ .ncPortrait{inset:0 -8% 0 auto;width:73%;object-position:50% 35%}
+ .ncStage0 .ncVisual:after{background:linear-gradient(90deg,#030303 28%,transparent),linear-gradient(0deg,#090a0a 1%,transparent 70%)}
+ .ncLegend .overline{font-size:9px;line-height:1.5;margin-bottom:1em}
+ .ncStage2 .ncLegend .overline,.ncStage1 .ncLegend .overline{letter-spacing:.02em;font-size:8px}
+ .ncProduct{width:53%;left:75%;top:43%}.ncProduct .signature{font-size:8px}.ncGlobe{left:77%;top:50%;width:min(46%,238px)}
+ .ncContent{padding:7px 6vw 65px}.ncHead{font-size:.9em}
+ .ncSteps{margin:.85em 0 1.65em}.ncSteps li{letter-spacing:.015em;font-size:.84em}
+ .ncPage h2{font-size:29px}.ncIntro{margin:.9em 0;line-height:1.76}
+ .ncRow button{gap:.9em}.ncRow>div{padding-left:2.33em}
+ .ncActions{gap:.7em 1.2em;margin-top:1.55em}.ncButton{gap:1em}
+ .ncPrice{font-size:clamp(36px,9.6vw,56px)}.ncCities{column-gap:.75em}.ncCities button{font-size:.95em;gap:.45em}
+ .ncPair{gap:1em}.ncDate select{font-size:16px}
+}
+@media(max-width:420px){.ncStage1 .ncLegend h1{max-width:46%}.ncCities:lang(en){grid-template-columns:repeat(2,minmax(0,1fr))}.ncSteps li:lang(en){font-size:12px}.ncLegend h1:lang(en){font-size:21px}.ncStage1 .ncLegend .overline{max-width:44%}.ncStage1 .ncLegend h1{font-size:clamp(19px,5.6vw,22px)}.ncStage1 .ncProduct{top:45%}.ncButton.primary{padding:.95em 1.25em}}
+@media(min-width:761px) and (max-height:560px){.ncVisual{height:530px;position:relative;top:0}}
+
+.ncStatus{margin:1.15em 0 0;font-size:.93em;letter-spacing:.03em;color:var(--gold);display:flex;align-items:center;gap:.73em;flex-wrap:wrap}
+.ncStatus:before{content:'';width:.51em;height:.51em;border-radius:50%;background:currentColor;box-shadow:0 0 14px #dbb47166}
+.ncStatus span{color:#b9b8b5;border-left:1px solid #ffffff44;padding-left:.73em;line-height:1.22;font-size:.92em}
+.ncCities+.ncDate{border-top:var(--line)}
+@media(max-width:760px){.ncStage2 .ncLegend h1{max-width:51%;font-size:clamp(20px,5.9vw,30px)}.ncStage2 .ncLegend small{margin-top:.5em}.ncStage2 .ncLegend .overline{margin-bottom:.6em}}
+@media(max-width:420px){.ncStatus:lang(en){gap:.5em;font-size:.82em}.ncStage2 .ncLegend h1:lang(en){font-size:19px}.ncStage2 .ncLegend small:lang(en){font-size:11px}}
+@media(min-width:1051px) and (min-aspect-ratio:3/2){
+ .ncContent{padding-block:2.2vh 3.2vh;font-size:min(1em,max(15px,1.94vh))}
+ .ncHead,.ncBack{min-height:34px}
+ .ncSteps{margin:2.1vh 0 3.4vh}
+ .ncSummary,.ncList,.ncActions{margin-top:1.4em}
+ .ncIntro{margin:1em 0;line-height:1.8}
+ .ncPair,.ncCities button,.ncRow button{padding-block:.76em}
+ .ncHospital{padding-block:1em}
+ .ncNote,.ncStatus{margin-top:.88em}
+ .ncCities{margin-top:1.1em}
+ .ncActions .ncButton.primary{padding-block:.86em}
+}

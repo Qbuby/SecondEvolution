@@ -1,0 +1,164 @@
+[
+  {
+    "id": "beijing",
+    "city": {
+      "zh": "北京",
+      "en": "Beijing"
+    },
+    "name": {
+      "zh": "北京协和医院",
+      "en": "Peking Union Medical College Hospital"
+    },
+    "services": {
+      "zh": "脑电图、肌电图与脑诱发电位",
+      "en": "EEG, EMG and evoked potentials"
+    },
+    "lon": 116.4,
+    "lat": 39.9,
+    "url": "https://www.pumch.cn/department_shenjk.html"
+  },
+  {
+    "id": "hong-kong",
+    "city": {
+      "zh": "香港",
+      "en": "Hong Kong"
+    },
+    "name": {
+      "zh": "养和医院",
+      "en": "Hong Kong Sanatorium & Hospital"
+    },
+    "services": {
+      "zh": "神经传导检查、肌电图与脑电图",
+      "en": "Nerve conduction studies, EMG and EEG"
+    },
+    "lon": 114.16,
+    "lat": 22.3,
+    "url": "https://www.hksh.com/zh-hk/specialty/neurology/neurophysiology-service"
+  },
+  {
+    "id": "tokyo",
+    "city": {
+      "zh": "东京",
+      "en": "Tokyo"
+    },
+    "name": {
+      "zh": "东京大学医学部附属医院",
+      "en": "The University of Tokyo Hospital"
+    },
+    "services": {
+      "zh": "脑电图与肌电图",
+      "en": "EEG and EMG"
+    },
+    "lon": 139.76,
+    "lat": 35.68,
+    "url": "https://www.h.u-tokyo.ac.jp/patient/kensa/nouha/"
+  },
+  {
+    "id": "singapore",
+    "city": {
+      "zh": "新加坡",
+      "en": "Singapore"
+    },
+    "name": {
+      "zh": "新加坡国立大学医院",
+      "en": "National University Hospital"
+    },
+    "services": {
+      "zh": "中枢与外周神经功能检查",
+      "en": "Central and peripheral neurodiagnostics"
+    },
+    "lon": 103.82,
+    "lat": 1.35,
+    "url": "https://www.nuh.com.sg/care-at-nuh/services/medicine/neurology/neurodiagnostic-lab-ndl"
+  },
+  {
+    "id": "abu-dhabi",
+    "city": {
+      "zh": "阿布扎比",
+      "en": "Abu Dhabi"
+    },
+    "name": {
+      "zh": "克利夫兰诊所阿布扎比医院",
+      "en": "Cleveland Clinic Abu Dhabi"
+    },
+    "services": {
+      "zh": "视频脑电监测",
+      "en": "Video EEG monitoring"
+    },
+    "lon": 54.38,
+    "lat": 24.46,
+    "url": "https://www.clevelandclinicabudhabi.ae/en/specialties/epilepsy"
+  },
+  {
+    "id": "zurich",
+    "city": {
+      "zh": "苏黎世",
+      "en": "Zürich"
+    },
+    "name": {
+      "zh": "苏黎世大学医院",
+      "en": "University Hospital Zurich"
+    },
+    "services": {
+      "zh": "神经电图与肌电图",
+      "en": "Electroneuromyography"
+    },
+    "lon": 8.54,
+    "lat": 47.37,
+    "url": "https://www.usz.ch/en/department/neurology/service/electroneuromyography-enmg/"
+  },
+  {
+    "id": "london",
+    "city": {
+      "zh": "伦敦",
+      "en": "London"
+    },
+    "name": {
+      "zh": "英国国家神经病学与神经外科医院",
+      "en": "National Hospital for Neurology and Neurosurgery"
+    },
+    "services": {
+      "zh": "临床神经生理检查与脑电监测",
+      "en": "Clinical neurophysiology and EEG monitoring"
+    },
+    "lon": -0.1276,
+    "lat": 51.5,
+    "url": "https://www.uclh.nhs.uk/our-services/find-service/neurology-and-neurosurgery/neurophysiology"
+  },
+  {
+    "id": "boston",
+    "city": {
+      "zh": "波士顿",
+      "en": "Boston"
+    },
+    "name": {
+      "zh": "麻省总医院",
+      "en": "Massachusetts General Hospital"
+    },
+    "services": {
+      "zh": "神经肌肉电生理检查",
+      "en": "Neuromuscular electrodiagnostics"
+    },
+    "lon": -71.06,
+    "lat": 42.36,
+    "url": "https://www.massgeneral.org/neurology/treatments-and-services/electromyography-emg-laboratory"
+  },
+  {
+    "id": "sydney",
+    "city": {
+      "zh": "悉尼",
+      "en": "Sydney"
+    },
+    "name": {
+      "zh": "悉尼圣文森特医院",
+      "en": "St Vincent’s Hospital Sydney"
+    },
+    "services": {
+      "zh": "脑电图、神经传导检查与肌电图",
+      "en": "EEG, nerve conduction studies and EMG"
+    },
+    "lon": 151.2,
+    "lat": -33.86,
+    "url": "https://www.svhs.org.au/our-services/list-of-services/neurology"
+  }
+]

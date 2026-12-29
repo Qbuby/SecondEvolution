@@ -1,0 +1,1340 @@
+{
+  "product": {
+    "priceCNY": 5000000,
+    "images": {
+      "canopies": "/api/v1/media/canopies",
+      "cocoon": "/api/v1/media/cocoon",
+      "commission": "/api/v1/media/commission",
+      "neurasilk": "/api/v1/media/neurasilk"
+    },
+    "neurasilk": {
+      "overline": {
+        "zh": "SecondEvolution　/　概念产品",
+        "en": "SecondEvolution　/　Concept"
+      },
+      "name": "NeuraSilk",
+      "lead": {
+        "zh": "用于中枢与外周神经协同训练的穿戴式脑机接口",
+        "en": "A wearable brain–computer interface for training the central and peripheral nervous systems together."
+      },
+      "techCount": {
+        "zh": "720+",
+        "en": "720+"
+      },
+      "techTitle": {
+        "zh": "生命神经感触器",
+        "en": "neural sensors"
+      },
+      "p1": {
+        "zh": "电极阵列与柔性电路织入 NeuraSilk 贴身层。头部感触器采集头皮脑电，躯干与四肢的感触器同步记录体表电位。",
+        "en": "Electrode arrays and flexible circuits are woven into NeuraSilk. Sensors on the scalp record EEG alongside surface potentials from the torso and limbs."
+      },
+      "p2": {
+        "zh": "以个人基线为参照，AI 模型比较不同训练方式下脑电节律与体表电位的变化。",
+        "en": "Your AI model uses your baseline to compare changes in brain rhythms and surface potentials across training methods."
+      },
+      "faceAlt": {
+        "zh": "NeuraSilk 头部感触器近景",
+        "en": "NeuraSilk sensor detail"
+      },
+      "needleAlt": {
+        "zh": "NeuraSilk 贴身层的电极阵列与柔性电路",
+        "en": "NeuraSilk electrode array and flexible circuits"
+      },
+      "body": {
+        "zh": "从头皮到指尖，每处电极的位置都要随穿戴者的身体轮廓调整。肘部弯曲、手指舒展时，接触面仍需贴合皮肤。",
+        "en": "Electrode placement follows the contours of the wearer, from scalp to fingertips. Each contact must stay close to the skin as the elbow bends and the fingers extend."
+      },
+      "innerIntro": {
+        "zh": "电极阵列与柔性电路织入 NeuraSilk 贴身层。头部感触器采集头皮脑电，躯干与四肢的感触器同步记录体表电位。",
+        "en": "Electrode arrays and flexible circuits are woven into NeuraSilk. Sensors on the scalp record EEG alongside surface potentials from the torso and limbs."
+      },
+      "innerResearch": {
+        "zh": "同一个人尝试不同训练时，哪些变化会反复出现？我们计划用个人模型对照相同条件下的脑电节律与体表电位。反馈方式仍在研究中。",
+        "en": "Which changes recur across sessions? Our research compares a person’s EEG rhythms and surface potentials under similar conditions. Feedback methods remain under study."
+      }
+    },
+    "capsule": {
+      "overline": "SecondEvolution",
+      "title": {
+        "zh": "全维神经生命舱",
+        "en": "Omnidimensional Neural Life Capsule"
+      },
+      "p": {
+        "zh": "每次训练的记录均在舱内加密保存。哪些记录可用于训练个人模型，由您决定。",
+        "en": "The capsule encrypts each training record and stores it locally. You decide which records may be used to train your personal model."
+      },
+      "alt": {
+        "zh": "全维神经生命舱",
+        "en": "Omnidimensional Neural Life Capsule"
+      },
+      "choices": [
+        {
+          "value": 2,
+          "label": {
+            "zh": "环形舱口",
+            "en": "Circular"
+          }
+        },
+        {
+          "value": 1,
+          "label": {
+            "zh": "宽幅舱口",
+            "en": "Wide"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "zh": "全景舱口",
+            "en": "Panoramic"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "zh": "舱内视图",
+            "en": "Interior"
+          }
+        }
+      ],
+      "interiorIntro": {
+        "zh": "穿上 NeuraSilk，在舱内进行个人训练。",
+        "en": "A personal space for training in NeuraSilk."
+      },
+      "spaceNote": {
+        "zh": "侧卧与翻身所需的肩、髋、膝部空间尚待实测。图为设计示意。下单前需核定舱内净宽、舱盖开启高度、入户通道及供电条件。",
+        "en": "Room to turn at the shoulders, hips and knees is subject to measurement. Interior clearance, canopy travel, access and electrical requirements need confirmation before ordering."
+      },
+      "firstSession": {
+        "zh": "首次入舱前，团队会协助您穿好 NeuraSilk，确认电极位置。您将先熟悉如何进出舱、开始训练和随时中止。具体操作以最终设备说明为准。",
+        "en": "Before your first session the team reviews garment fit, entry, exit and how to stop a session with you."
+      }
+    },
+    "calibration": {
+      "overline": {
+        "zh": "SecondEvolution　/　NeuraSilk",
+        "en": "SecondEvolution　/　NeuraSilk"
+      },
+      "title": {
+        "zh": "神经图谱标定",
+        "en": "Neural Map Calibration"
+      },
+      "p": {
+        "zh": "神经图谱标定从中枢与外周神经的电生理检查开始。定金到账后，团队将主动联系您，为您预约医院，安排各项检查。",
+        "en": "Neural Map Calibration begins with electrophysiological studies of the central and peripheral nervous systems. Once your deposit clears, our team will contact you and arrange your hospital appointments."
+      },
+      "package": {
+        "zh": "NeuraSilk 与全维神经生命舱",
+        "en": "NeuraSilk and the Omnidimensional Neural Life Capsule"
+      },
+      "canopies": [
+        {
+          "zh": "全景舱口",
+          "en": "Panoramic"
+        },
+        {
+          "zh": "宽幅舱口",
+          "en": "Wide"
+        },
+        {
+          "zh": "环形舱口",
+          "en": "Circular"
+        }
+      ],
+      "priceCurrency": {
+        "zh": "¥",
+        "en": "CNY "
+      },
+      "team": {
+        "zh": "标定团队",
+        "en": "Calibration team"
+      },
+      "scope": [
+        {
+          "group": {
+            "zh": "神经与感知",
+            "en": "Nervous system & senses"
+          },
+          "systems": {
+            "zh": "中枢神经、外周神经、感觉功能",
+            "en": "Central and peripheral nervous systems, sensory function"
+          },
+          "example": {
+            "zh": "脑电节律、神经传导速度、感觉诱发电位",
+            "en": "EEG rhythms, nerve conduction velocity and sensory evoked potentials"
+          },
+          "note": {
+            "zh": "可与院方讨论哪些信号适合用作个人参照。",
+            "en": "Discuss with the hospital which signals may provide a personal reference."
+          }
+        },
+        {
+          "group": {
+            "zh": "免疫、内分泌与消化",
+            "en": "Immunity, hormones & digestion"
+          },
+          "systems": {
+            "zh": "免疫与淋巴系统、内分泌系统、消化系统",
+            "en": "Immune and lymphatic systems, endocrine and digestive systems"
+          },
+          "example": {
+            "zh": "免疫球蛋白浓度、甲状腺激素水平、肝功能指标",
+            "en": "Immunoglobulin concentrations, thyroid hormone levels and liver function markers"
+          },
+          "note": {
+            "zh": "先由院方判断是否与本次标定有关。",
+            "en": "The hospital decides whether these areas are relevant."
+          }
+        },
+        {
+          "group": {
+            "zh": "循环与呼吸",
+            "en": "Circulation & respiration"
+          },
+          "systems": {
+            "zh": "心血管系统、血液系统、呼吸系统",
+            "en": "Cardiovascular, haematological and respiratory systems"
+          },
+          "example": {
+            "zh": "心电活动、血细胞计数、肺活量",
+            "en": "Cardiac electrical activity, blood cell counts and vital capacity"
+          },
+          "note": {
+            "zh": "由院方判断入舱前是否需了解心肺情况。",
+            "en": "The hospital decides whether a cardiopulmonary review is appropriate."
+          }
+        },
+        {
+          "group": {
+            "zh": "运动与体表",
+            "en": "Movement & skin"
+          },
+          "systems": {
+            "zh": "骨骼与关节、肌肉系统、皮肤及附属器",
+            "en": "Bones and joints, muscles, skin and its appendages"
+          },
+          "example": {
+            "zh": "关节活动度、肌电活动、皮肤屏障功能",
+            "en": "Joint range of motion, muscle electrical activity and skin barrier function"
+          },
+          "note": {
+            "zh": "穿戴和进出舱的安排需考虑活动范围与皮肤接触。",
+            "en": "Mobility and skin contact inform dressing and access."
+          }
+        },
+        {
+          "group": {
+            "zh": "泌尿与生殖",
+            "en": "Urinary & reproductive health"
+          },
+          "systems": {
+            "zh": "泌尿系统、生殖系统",
+            "en": "Urinary and reproductive systems"
+          },
+          "example": {
+            "zh": "肾功能指标、生殖激素水平",
+            "en": "Kidney function markers and reproductive hormone levels"
+          },
+          "note": {
+            "zh": "仅在院方认为有必要、且您另行同意时讨论。",
+            "en": "Discuss only if the hospital advises it and you separately consent."
+          }
+        }
+      ],
+      "copy": {
+        "scopeIntro": {
+          "zh": "我们先与您讨论训练目标，再与院方确认检查安排。预约时无需提供病历或检查报告。",
+          "en": "We discuss your training goals before coordinating examinations with the hospital. You do not need to provide medical records or test results."
+        },
+        "scopeNote": {
+          "zh": "可能涉及的检查由接诊团队根据需要确定。以下仅供了解，无需填写。",
+          "en": "The treating team determines which examinations, if any, apply. Nothing to fill in here."
+        },
+        "billIntro": {
+          "zh": "定金计入设备总价。到账后，团队将主动联系您，按您的日程为您预约医院，确认检查项目、费用和到访时间。",
+          "en": "Your deposit counts towards the equipment price. Once it clears, our team will contact you, arrange your hospital appointments and confirm the examinations, fees and dates with you."
+        },
+        "visitIntro": {
+          "zh": "我们会主动联系您，商定医院和日期，安排神经图谱标定。您也可以提前告知到访偏好。",
+          "en": "Our team will contact you to arrange your Neural Map Calibration. You can discuss the hospital and dates then or share your preferences now."
+        },
+        "visitNote": {
+          "zh": "以上为意向地点，尚未与医院确认。若档期不符，我们会与您商定其他时间。我们会先向院方核实接诊条件、检查项目和可约日期，再与您确认行程。",
+          "en": "Hospitals are shown for reference. We will check eligibility, examinations and dates with the hospital before confirming your itinerary with you."
+        },
+        "terms": {
+          "zh": "您可提前告知我们偏好的医院和月份，也可在团队联系您时再商定。",
+          "en": "You can share your preferred hospital and month now or discuss them when we contact you."
+        },
+        "orderTerms": {
+          "zh": "定金抵扣设备总价。余款支付节点、验收标准、取消与退款条件须在正式签约前书面确认。",
+          "en": "The deposit counts towards the total. Balance due dates, acceptance, cancellation and refund terms require written confirmation before signing."
+        },
+        "dataUse": {
+          "zh": "联系方式用于安排会谈与到访。会谈问答默认仅您可见，不随预约转交医院。无需上传病历或检查报告。",
+          "en": "Your team uses your contact details to arrange meetings and visits. Private reflections are excluded from hospital bookings. No medical records are required."
+        },
+        "contactIntro": {
+          "zh": "先填写预约资料。出生日期、性别与三道问答均可稍后补充。无需提供病历或检查报告。",
+          "en": "Start with contact details. Date of birth, gender and personal reflections can wait. No health records are needed."
+        }
+      },
+      "deliveryIntro": {
+        "zh": "定金到账后，团队将与您商定地点和日期，为您预约医院。检查项目由院方确定。",
+        "en": "Once your deposit clears, our team will discuss dates and locations with you, then arrange the hospital visit. The hospital determines the examinations."
+      },
+      "contact": {
+        "countries": "AC,AD,AE,AF,AG,AI,AL,AM,AO,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GT,GU,GW,GY,HK,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TA,TC,TD,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,XK,YE,YT,ZA,ZM,ZW"
+      }
+    },
+    "depositPercent": 10,
+    "fees": [
+      {
+        "title": {
+          "zh": "整套设备　·　已含",
+          "en": "Included equipment"
+        },
+        "text": {
+          "zh": "NeuraSilk 一套，全维神经生命舱一台，含所选舱口。",
+          "en": "One NeuraSilk wearable and one Omnidimensional Neural Life Capsule with your selected canopy."
+        }
+      },
+      {
+        "title": {
+          "zh": "交付与售后　·　签约前确认",
+          "en": "Delivery and care · Before signing"
+        },
+        "text": {
+          "zh": "运输、安装、验收、保修期限与设备更新由 SecondEvolution 逐项报价并注明包含范围。",
+          "en": "SecondEvolution will specify freight, installation, acceptance, warranty duration and updates in the final quote."
+        }
+      },
+      {
+        "title": {
+          "zh": "院方费用　·　另行核定",
+          "en": "Hospital costs · Quoted separately"
+        },
+        "text": {
+          "zh": "医院确认检查项目与费用。团队会在预约前与您核对检查、差旅和住宿安排。",
+          "en": "The hospital confirms examinations and fees. Our team will review these and any travel or accommodation arrangements with you."
+        }
+      },
+      {
+        "title": {
+          "zh": "长期服务　·　范围待确认",
+          "en": "Ongoing services · Scope pending"
+        },
+        "text": {
+          "zh": "训练支持、复核、养护和异地入舱的期限与费用须书面确认。",
+          "en": "Duration and pricing for training support, reviews, maintenance and other locations require written confirmation."
+        }
+      }
+    ]
+  },
+  "partners": [
+    {
+      "id": "spiber",
+      "name": {
+        "zh": "Spiber",
+        "en": "Spiber"
+      },
+      "country": {
+        "zh": "日本",
+        "en": "Japan"
+      },
+      "field": {
+        "zh": "蛋白纤维",
+        "en": "Protein fibres"
+      },
+      "expertise": {
+        "zh": "从纱线到提花面料，Spiber 与两家意大利织厂的合作",
+        "en": "Spiber and two Italian mills, from yarn to jacquard"
+      },
+      "research": {
+        "zh": "蛋白纱线如何应用于提花面料？",
+        "en": "How can protein yarns be used in jacquard?"
+      },
+      "photo": {
+        "id": "se-spiber",
+        "label": {
+          "zh": "doublet 2025 春夏系列，巴黎时装周",
+          "en": "Paris Fashion Week · doublet Spring/Summer 2025"
+        },
+        "focus": "50% 10%",
+        "shape": ""
+      },
+      "newsId": "italy"
+    },
+    {
+      "id": "amsilk",
+      "name": {
+        "zh": "AMSilk",
+        "en": "AMSilk"
+      },
+      "country": {
+        "zh": "德国",
+        "en": "Germany"
+      },
+      "field": {
+        "zh": "丝蛋白工程",
+        "en": "Silk protein engineering"
+      },
+      "expertise": {
+        "zh": "adidas 与 AMSilk 的概念跑鞋",
+        "en": "A silk protein upper for an adidas concept shoe"
+      },
+      "research": {
+        "zh": "丝蛋白纱线可以用于哪些产品？",
+        "en": "What can be made from silk protein yarns?"
+      },
+      "photo": {
+        "id": "se-amsilk",
+        "label": {
+          "zh": "AMSilk 实验室拍摄现场",
+          "en": "Filming inside the AMSilk laboratory"
+        },
+        "focus": "52% 50%",
+        "shape": ""
+      },
+      "newsId": "adidas"
+    },
+    {
+      "id": "gaoxi",
+      "name": {
+        "zh": "Gaoxi Tech",
+        "en": "Gaoxi Tech"
+      },
+      "country": {
+        "zh": "中国",
+        "en": "China"
+      },
+      "field": {
+        "zh": "石墨烯纤维",
+        "en": "Graphene fibres"
+      },
+      "expertise": {
+        "zh": "氧化石墨烯纤维如何融合与分离",
+        "en": "How graphene oxide fibres fuse and separate"
+      },
+      "research": {
+        "zh": "氧化石墨烯如何形成连续纤维？",
+        "en": "How can graphene oxide form continuous fibres?"
+      },
+      "photo": {
+        "id": "se-gaoxi",
+        "label": {
+          "zh": "2017 年中国纺织创新年会产品峰会",
+          "en": "China Textile Innovation Conference · 2017"
+        },
+        "focus": "50% 50%",
+        "shape": "wide"
+      },
+      "newsId": "summit"
+    },
+    {
+      "id": "heraeus",
+      "name": {
+        "zh": "Heraeus",
+        "en": "Heraeus"
+      },
+      "country": {
+        "zh": "德国",
+        "en": "Germany"
+      },
+      "field": {
+        "zh": "导电聚合物",
+        "en": "Conductive polymers"
+      },
+      "expertise": {
+        "zh": "运动服里的导电涂层",
+        "en": "Conductive coatings in sportswear"
+      },
+      "research": {
+        "zh": "如何让柔软的丝纤维导电？",
+        "en": "How can soft silk fibres conduct electricity?"
+      },
+      "photo": {
+        "id": "se-heraeus",
+        "label": {
+          "zh": "Heraeus 访谈中的 Anne-Isabelle Bidegaray",
+          "en": "In conversation with Anne-Isabelle Bidegaray"
+        },
+        "focus": "36% 42%",
+        "shape": "wide"
+      },
+      "newsId": "ai-silk"
+    },
+    {
+      "id": "schoeller",
+      "name": {
+        "zh": "Schoeller Textil AG",
+        "en": "Schoeller Textil AG"
+      },
+      "country": {
+        "zh": "瑞士",
+        "en": "Switzerland"
+      },
+      "field": {
+        "zh": "功能纺织品",
+        "en": "Technical textiles"
+      },
+      "expertise": {
+        "zh": "Spacetex 在国际空间站测试功能面料",
+        "en": "Spacetex tests textiles aboard the International Space Station"
+      },
+      "research": {
+        "zh": "如何在不同环境下测试功能面料？",
+        "en": "How are textiles tested in different environments?"
+      },
+      "photo": {
+        "id": "se-schoeller",
+        "label": {
+          "zh": "Spacetex 项目组与航天员 Alexander Gerst",
+          "en": "The Spacetex team with astronaut Alexander Gerst"
+        },
+        "focus": "50% 38%",
+        "shape": "wide"
+      },
+      "newsId": "orbit"
+    },
+    {
+      "id": "myant",
+      "name": {
+        "zh": "Myant",
+        "en": "Myant"
+      },
+      "country": {
+        "zh": "加拿大",
+        "en": "Canada"
+      },
+      "field": {
+        "zh": "织物传感",
+        "en": "Textile sensing"
+      },
+      "expertise": {
+        "zh": "织物电极如何走进家庭心电监测",
+        "en": "Textile electrodes for ECG monitoring at home"
+      },
+      "research": {
+        "zh": "织物电极如何记录日常活动中的心电？",
+        "en": "How do textile electrodes record ECG in daily life?"
+      },
+      "photo": {
+        "id": "se-myant",
+        "label": {
+          "zh": "Milos Popovic 与 Tony Chahine 在多伦多工厂",
+          "en": "Milos Popovic and Tony Chahine in Toronto"
+        },
+        "focus": "50% 36%",
+        "shape": "wide"
+      },
+      "newsId": "skiin"
+    }
+  ],
+  "news": [
+    {
+      "id": "balenciaga",
+      "source": {
+        "zh": "AMSilk",
+        "en": "AMSilk"
+      },
+      "sourceNote": {},
+      "date": "2026.08.04",
+      "year": "",
+      "author": {},
+      "title": {
+        "zh": "巴黎世家第 55 季高定系列的茧形晚礼服",
+        "en": "A cocoon gown for Balenciaga’s 55th Couture Collection"
+      },
+      "headline": {
+        "zh": "巴黎世家用丝蛋白纱线裁制茧形晚礼服",
+        "en": "Balenciaga cuts a cocoon gown from a blend of silk protein yarns"
+      },
+      "blurb": {
+        "zh": "巴黎世家将 AMSilk 的生物工程丝蛋白纱线与其他纤维混织，裁制成一袭茧形晚礼服。",
+        "en": "Balenciaga cut the evening gown from a fabric blending AMSilk’s bioengineered silk protein yarn with other fibres."
+      },
+      "context": {},
+      "url": "https://www.amsilk.com/amsilk-collaboration-biotech-silk-protein-yarns-feature-in-balenciaga-55th-couture-collection/",
+      "doi": "",
+      "photo": {
+        "id": "se-balenciaga",
+        "label": {
+          "zh": "Balenciaga 第 55 季高级定制系列",
+          "en": "Balenciaga · 55th Couture Collection"
+        },
+        "focus": "48% 12%",
+        "shape": ""
+      }
+    },
+    {
+      "id": "italy",
+      "source": {
+        "zh": "Spiber",
+        "en": "Spiber"
+      },
+      "sourceNote": {},
+      "date": "2025.06.30",
+      "year": "",
+      "author": {},
+      "title": {
+        "zh": "Brewed Protein™ 纱线与意大利提花面料",
+        "en": "Brewed Protein™ in Italian yarn and jacquard"
+      },
+      "headline": {
+        "zh": "从纱线到提花面料，Spiber 与两家意大利织厂的合作",
+        "en": "Spiber and two Italian mills, from yarn to jacquard"
+      },
+      "blurb": {
+        "zh": "Spiber 与意大利两家纺织企业合作。Manifattura Sesia 负责开发纱线，Achille Pinto 负责提花面料。",
+        "en": "Spiber worked with two Italian mills, Manifattura Sesia on yarns and Achille Pinto on jacquard fabrics."
+      },
+      "context": {},
+      "url": "https://spiber.inc/en/news/announcing-new-strategic-partnerships-with-manifattura-sesia-and-achille-pinto-to-expand-brewed-protein-fiber-integration-in-europe",
+      "doi": "",
+      "photo": {
+        "id": "se-italy",
+        "label": {
+          "zh": "合作系列中的针织样衣",
+          "en": "Knitwear from Spiber’s Italian collaboration"
+        },
+        "focus": "45% 30%",
+        "shape": ""
+      }
+    },
+    {
+      "id": "ai-silk",
+      "source": {
+        "zh": "Heraeus",
+        "en": "Heraeus"
+      },
+      "sourceNote": {},
+      "date": "",
+      "year": "",
+      "author": {},
+      "title": {
+        "zh": "丝纤维上的导电涂层",
+        "en": "A conductive coating for silk fibres"
+      },
+      "headline": {
+        "zh": "运动服里的导电涂层",
+        "en": "Conductive coatings in sportswear"
+      },
+      "blurb": {
+        "zh": "日本 AI Silk 将贺利氏的 Clevios™ 涂覆在丝纤维上，制成用于心电监测和肌肉电刺激的织物电极。",
+        "en": "Japan’s AI Silk used Clevios™ from Heraeus to make textile electrodes for cardiac monitoring and electrical muscle stimulation."
+      },
+      "context": {},
+      "url": "https://www.heraeus.com/en/news-and-stories/conductive-polymers-make-sportswear-smart/",
+      "doi": "",
+      "photo": {
+        "id": "se-ai-silk",
+        "label": {
+          "zh": "AI Silk 运动服穿着场景",
+          "en": "AI Silk · Sportswear"
+        },
+        "focus": "53% 50%",
+        "shape": ""
+      }
+    },
+    {
+      "id": "summit",
+      "source": {
+        "zh": "高烯科技",
+        "en": "Gaoxi Tech"
+      },
+      "sourceNote": {},
+      "date": "2021.05.07",
+      "year": "",
+      "author": {},
+      "title": {
+        "zh": "氧化石墨烯纤维的融合与分离",
+        "en": "How graphene oxide fibres fuse and separate"
+      },
+      "headline": {
+        "zh": "氧化石墨烯纤维如何融合与分离",
+        "en": "How graphene oxide fibres fuse and separate"
+      },
+      "blurb": {
+        "zh": "浙江大学与西安交通大学研究人员研究了氧化石墨烯纤维的融合与分离。高烯科技在报道中介绍了原料的作用。",
+        "en": "Researchers from Zhejiang University and Xi’an Jiaotong University studied how graphene oxide fibres fuse and separate. Gaoxi discusses the raw material."
+      },
+      "context": {},
+      "url": "https://www.gaoxitech.com/news_cont_449.html",
+      "doi": "",
+      "photo": {
+        "id": "se-summit",
+        "label": {
+          "zh": "2017 年纺织创新年会资料照",
+          "en": "Gaoxi Tech · Textile Innovation Conference, 2017"
+        },
+        "focus": "49% 50%",
+        "shape": "wide"
+      }
+    },
+    {
+      "id": "skiin",
+      "source": {
+        "zh": "Myant",
+        "en": "Myant"
+      },
+      "sourceNote": {
+        "zh": "CAN Health Network",
+        "en": "CAN Health Network"
+      },
+      "date": "2024.03.22",
+      "year": "CAN Health Network",
+      "author": {},
+      "title": {
+        "zh": "SKIIN™ 织物电极与居家心电监测",
+        "en": "Cardiac monitoring at home with SKIIN™"
+      },
+      "headline": {
+        "zh": "织物电极如何走进家庭心电监测",
+        "en": "Textile electrodes for ECG monitoring at home"
+      },
+      "blurb": {
+        "zh": "加拿大 CAN Health Network 报道了 Myant 将传感器织入日常衣物、在家记录心电信号的做法。",
+        "en": "The CAN Health Network reports on how Myant weaves sensors into everyday garments to record cardiac signals at home."
+      },
+      "context": {},
+      "url": "https://canhealthnetwork.ca/myant-health-joins-the-can-health-network-to-reshape-the-future-of-remote-cardiac-monitoring/",
+      "doi": "",
+      "photo": {
+        "id": "se-skiin",
+        "label": {
+          "zh": "SKIIN™ 居家监测场景",
+          "en": "SKIIN™ · Monitoring at home"
+        },
+        "focus": "50% 55%",
+        "shape": ""
+      }
+    },
+    {
+      "id": "orbit",
+      "source": {
+        "zh": "Schoeller Textil AG",
+        "en": "Schoeller Textil AG"
+      },
+      "sourceNote": {
+        "zh": "idw",
+        "en": "idw"
+      },
+      "date": "2014.04.14",
+      "year": "idw",
+      "author": {},
+      "title": {
+        "zh": "国际空间站上的面料实验",
+        "en": "Textiles aboard the International Space Station"
+      },
+      "headline": {
+        "zh": "Spacetex 在国际空间站测试功能面料",
+        "en": "Spacetex tests textiles aboard the International Space Station"
+      },
+      "blurb": {
+        "zh": "Schoeller 参与的 Spacetex 项目考察了失重时人体与衣物之间的热量和水分传递。",
+        "en": "The Spacetex project used Schoeller fabrics to study how heat and moisture move between the body and clothing in weightlessness."
+      },
+      "context": {},
+      "url": "https://nachrichten.idw-online.de/2014/04/14/spacetex-project-takes-functional-textiles-into-outer-space",
+      "doi": "",
+      "photo": {
+        "id": "se-orbit",
+        "label": {
+          "zh": "国际空间站外景",
+          "en": "International Space Station"
+        },
+        "focus": "50% 50%",
+        "shape": "wide"
+      }
+    },
+    {
+      "id": "adidas",
+      "source": {
+        "zh": "AMSilk",
+        "en": "AMSilk"
+      },
+      "sourceNote": {},
+      "date": "2016.11.18",
+      "year": "",
+      "author": {},
+      "title": {
+        "zh": "adidas 概念跑鞋的丝蛋白鞋面",
+        "en": "A silk protein upper for adidas"
+      },
+      "headline": {
+        "zh": "adidas 与 AMSilk 的概念跑鞋",
+        "en": "A silk protein upper for an adidas concept shoe"
+      },
+      "blurb": {
+        "zh": "AMSilk 与 adidas 合作，在 Futurecraft Biofabric 概念跑鞋上采用 Biosteel® 纤维。",
+        "en": "AMSilk and adidas used Biosteel® fibres in the upper of the Futurecraft Biofabric prototype."
+      },
+      "context": {},
+      "url": "https://www.amsilk.com/adidas-unveils-worlds-first-performance-shoe-made-from-amsilks-biosteel-fiber/",
+      "doi": "",
+      "photo": {
+        "id": "se-adidas",
+        "label": {
+          "zh": "Futurecraft Biofabric 的丝蛋白鞋面",
+          "en": "Futurecraft Biofabric · Concept shoe"
+        },
+        "focus": "50% 50%",
+        "shape": "wide"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "id": "hajra",
+      "source": {
+        "zh": "Sensors",
+        "en": "Sensors"
+      },
+      "sourceNote": {},
+      "date": "2025",
+      "year": "2025　/　A. Anzalone et al.",
+      "author": {
+        "zh": "A. Anzalone et al.",
+        "en": "A. Anzalone et al."
+      },
+      "title": {
+        "zh": "被动式脑机接口中的织物脑电电极",
+        "en": "Textile EEG electrodes in a passive brain–computer interface"
+      },
+      "headline": {
+        "zh": "织物电极如何记录睁眼与闭眼时的脑电",
+        "en": "Recording eyes-open and eyes-closed EEG with textile electrodes"
+      },
+      "blurb": {
+        "zh": "受试者交替睁眼与闭眼。研究人员比较了织物电极与常规干电极记录的脑电节律。",
+        "en": "Researchers compared the EEG rhythms recorded by textile and conventional dry electrodes as participants opened and closed their eyes."
+      },
+      "context": {
+        "zh": "研究对象为织物电极，未检验 NeuraSilk 的训练效果。",
+        "en": "The electrodes were tested independently of NeuraSilk."
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41094901/",
+      "doi": "10.3390/s25196080",
+      "photo": {
+        "id": "se-hajra",
+        "label": {
+          "zh": "共同作者 Sujoy Ghosh Hajra",
+          "en": "Sujoy Ghosh Hajra"
+        },
+        "focus": "50% 25%",
+        "shape": "portrait"
+      }
+    },
+    {
+      "id": "gunnarsson",
+      "source": {
+        "zh": "Scientific Reports",
+        "en": "Scientific Reports"
+      },
+      "sourceNote": {},
+      "date": "2023",
+      "year": "2023　/　E. Gunnarsson et al.",
+      "author": {
+        "zh": "E. Gunnarsson et al.",
+        "en": "E. Gunnarsson et al."
+      },
+      "title": {
+        "zh": "电刺激服装中电极与导电线路的一体化针织",
+        "en": "Knitting electrodes and conductive paths into a single garment"
+      },
+      "headline": {
+        "zh": "把电极和导电线路织进同一件电刺激服",
+        "en": "Knitting electrodes and conductive leads into one stimulation garment"
+      },
+      "blurb": {
+        "zh": "研究考察了织物电极的电荷传递能力，并测量电极与皮肤之间的阻抗。",
+        "en": "The authors measured charge delivery and skin–electrode impedance in a garment designed for electrical stimulation."
+      },
+      "context": {
+        "zh": "研究考察电极性能，未评价个人训练成效。",
+        "en": "This concerns electrode performance, not training outcomes."
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37833440/",
+      "doi": "10.1038/s41598-023-44622-5",
+      "photo": {
+        "id": "se-gunnarsson",
+        "label": {
+          "zh": "Emanuel Gunnarsson",
+          "en": "Emanuel Gunnarsson"
+        },
+        "focus": "50% 30%",
+        "shape": "portrait smallPortrait"
+      }
+    },
+    {
+      "id": "shathi",
+      "source": {
+        "zh": "Synthetic Metals",
+        "en": "Synthetic Metals"
+      },
+      "sourceNote": {},
+      "date": "2020",
+      "year": "2020　/　M. A. Shathi et al.",
+      "author": {
+        "zh": "M. A. Shathi et al.",
+        "en": "M. A. Shathi et al."
+      },
+      "title": {
+        "zh": "还原氧化石墨烯与 PEDOT:PSS 复合织物电极",
+        "en": "Reduced graphene oxide and PEDOT:PSS on knitted fabric"
+      },
+      "headline": {
+        "zh": "织物电极经弯折与洗涤后，导电性如何变化？",
+        "en": "How bending and washing affect textile conductivity"
+      },
+      "blurb": {
+        "zh": "研究人员用针织电极记录心电信号，并测量反复弯折和洗涤前后的电导率。",
+        "en": "Researchers recorded ECG signals with knitted electrodes and measured changes in conductivity after repeated bending and washing."
+      },
+      "context": {
+        "zh": "记录的是心电信号。",
+        "en": "The signal examined here was ECG."
+      },
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0379677919309804",
+      "doi": "10.1016/j.synthmet.2020.116329",
+      "photo": {
+        "id": "se-shathi",
+        "label": {
+          "zh": "Mahmuda Akter Shathi",
+          "en": "Mahmuda Akter Shathi"
+        },
+        "focus": "50% 33%",
+        "shape": "portrait"
+      }
+    },
+    {
+      "id": "asakura",
+      "source": {
+        "zh": "Macromolecules",
+        "en": "Macromolecules"
+      },
+      "sourceNote": {},
+      "date": "2017",
+      "year": "2017　/　Y. Tasei et al.",
+      "author": {
+        "zh": "Y. Tasei et al.",
+        "en": "Y. Tasei et al."
+      },
+      "title": {
+        "zh": "水分对重组蛛丝蛋白结构与分子运动的影响",
+        "en": "Hydration and molecular motion in recombinant spider silk"
+      },
+      "headline": {
+        "zh": "水分如何影响重组蛛丝蛋白的结构",
+        "en": "How moisture affects recombinant spider silk proteins"
+      },
+      "blurb": {
+        "zh": "研究人员用核磁共振比较了重组蛛丝蛋白在干燥和含水状态下的结构与分子运动。",
+        "en": "Nuclear magnetic resonance measurements compared the structure and molecular motion of dry and hydrated recombinant spider silk."
+      },
+      "context": {
+        "zh": "研究范围为蛋白结构。",
+        "en": "A study of protein structure."
+      },
+      "url": "https://doi.org/10.1021/acs.macromol.7b01862",
+      "doi": "10.1021/acs.macromol.7b01862",
+      "photo": {
+        "id": "se-asakura",
+        "label": {
+          "zh": "Tetsuo Asakura",
+          "en": "Tetsuo Asakura"
+        },
+        "focus": "23% 28%",
+        "shape": "portrait"
+      }
+    },
+    {
+      "id": "gao",
+      "source": {
+        "zh": "Advanced Materials",
+        "en": "Advanced Materials"
+      },
+      "sourceNote": {},
+      "date": "2013",
+      "year": "2013　/　Z. Xu et al.",
+      "author": {
+        "zh": "Z. Xu et al.",
+        "en": "Z. Xu et al."
+      },
+      "title": {
+        "zh": "大尺寸氧化石墨烯片的纤维组装",
+        "en": "High-strength fibres from large graphene oxide sheets"
+      },
+      "headline": {
+        "zh": "从氧化石墨烯片到连续纤维",
+        "en": "From graphene oxide sheets to continuous fibres"
+      },
+      "blurb": {
+        "zh": "研究以大尺寸氧化石墨烯片为原料，考察二维片层如何组装成连续的高强度纤维。",
+        "en": "The authors studied how large, two-dimensional graphene oxide sheets assemble into continuous fibres."
+      },
+      "context": {
+        "zh": "研究范围为纤维制备。",
+        "en": "This work concerns fibre fabrication."
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23047734/",
+      "doi": "10.1002/adma.201203448",
+      "photo": {
+        "id": "se-gao",
+        "label": {
+          "zh": "高超",
+          "en": "Chao Gao"
+        },
+        "focus": "50% 32%",
+        "shape": "portrait smallPortrait"
+      }
+    },
+    {
+      "id": "tsukada",
+      "source": {
+        "zh": "PLOS ONE",
+        "en": "PLOS ONE"
+      },
+      "sourceNote": {},
+      "date": "2012",
+      "year": "2012　/　S. Tsukada et al.",
+      "author": {
+        "zh": "S. Tsukada et al.",
+        "en": "S. Tsukada et al."
+      },
+      "title": {
+        "zh": "导电聚合物与蚕丝复合电极的动物实验",
+        "en": "Silk and conductive polymer electrodes in a rat study"
+      },
+      "headline": {
+        "zh": "动物研究｜复合丝电极记录大鼠脑电和心电",
+        "en": "Animal study · Recording EEG and ECG in rats with composite silk electrodes"
+      },
+      "blurb": {
+        "zh": "研究人员用复合丝电极记录大鼠的脑电与心电信号，并观察电刺激引发的反应。",
+        "en": "Researchers used composite silk electrodes to record EEG and ECG signals in rats and examined responses to electrical stimulation."
+      },
+      "context": {
+        "zh": "结论限于该动物实验。",
+        "en": "Findings are limited to the animal experiment."
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22493670/",
+      "doi": "10.1371/journal.pone.0033689",
+      "photo": {
+        "id": "se-tsukada",
+        "label": {
+          "zh": "Shingo Tsukada",
+          "en": "Shingo Tsukada"
+        },
+        "focus": "42% 32%",
+        "shape": "portrait"
+      }
+    }
+  ],
+  "baseline": {
+    "areas": [
+      {
+        "name": {
+          "zh": "中枢神经",
+          "en": "Central nervous system"
+        },
+        "example": {
+          "zh": "脑电记录",
+          "en": "EEG recording"
+        },
+        "kind": "signal"
+      },
+      {
+        "name": {
+          "zh": "外周神经",
+          "en": "Peripheral nervous system"
+        },
+        "example": {
+          "zh": "神经传导检查",
+          "en": "Nerve conduction study"
+        },
+        "kind": "signal"
+      },
+      {
+        "name": {
+          "zh": "感觉功能",
+          "en": "Sensory function"
+        },
+        "example": {
+          "zh": "听力检查",
+          "en": "Audiometry"
+        },
+        "kind": "text"
+      },
+      {
+        "name": {
+          "zh": "免疫与淋巴系统",
+          "en": "Immune and lymphatic systems"
+        },
+        "example": {
+          "zh": "免疫球蛋白 G",
+          "en": "Immunoglobulin G"
+        },
+        "kind": "number"
+      },
+      {
+        "name": {
+          "zh": "内分泌系统",
+          "en": "Endocrine system"
+        },
+        "example": {
+          "zh": "促甲状腺激素",
+          "en": "Thyroid-stimulating hormone"
+        },
+        "kind": "number"
+      },
+      {
+        "name": {
+          "zh": "消化系统",
+          "en": "Digestive system"
+        },
+        "example": {
+          "zh": "消化道影像",
+          "en": "Digestive tract imaging"
+        },
+        "kind": "text"
+      },
+      {
+        "name": {
+          "zh": "心血管系统",
+          "en": "Cardiovascular system"
+        },
+        "example": {
+          "zh": "心电记录",
+          "en": "ECG recording"
+        },
+        "kind": "signal"
+      },
+      {
+        "name": {
+          "zh": "血液系统",
+          "en": "Haematology"
+        },
+        "example": {
+          "zh": "红细胞计数",
+          "en": "Red blood cell count"
+        },
+        "kind": "number"
+      },
+      {
+        "name": {
+          "zh": "呼吸系统",
+          "en": "Respiratory system"
+        },
+        "example": {
+          "zh": "用力肺活量",
+          "en": "Forced vital capacity"
+        },
+        "kind": "number"
+      },
+      {
+        "name": {
+          "zh": "骨骼与关节",
+          "en": "Bones and joints"
+        },
+        "example": {
+          "zh": "骨密度",
+          "en": "Bone density"
+        },
+        "kind": "number"
+      },
+      {
+        "name": {
+          "zh": "肌肉系统",
+          "en": "Muscular system"
+        },
+        "example": {
+          "zh": "肌电记录",
+          "en": "EMG recording"
+        },
+        "kind": "signal"
+      },
+      {
+        "name": {
+          "zh": "皮肤及附属器",
+          "en": "Skin and appendages"
+        },
+        "example": {
+          "zh": "皮肤镜检查",
+          "en": "Dermoscopy"
+        },
+        "kind": "text"
+      },
+      {
+        "name": {
+          "zh": "泌尿系统",
+          "en": "Urinary system"
+        },
+        "example": {
+          "zh": "尿液分析",
+          "en": "Urinalysis"
+        },
+        "kind": "text"
+      },
+      {
+        "name": {
+          "zh": "生殖系统",
+          "en": "Reproductive system"
+        },
+        "example": {
+          "zh": "盆腔影像",
+          "en": "Pelvic imaging"
+        },
+        "kind": "text"
+      },
+      {
+        "name": {
+          "zh": "其他生理资料",
+          "en": "Other physiological records"
+        },
+        "example": {
+          "zh": "补充检查",
+          "en": "Additional examination"
+        },
+        "kind": "text"
+      }
+    ],
+    "groups": [
+      {
+        "zh": "神经与感知",
+        "en": "Neural and sensory function"
+      },
+      {
+        "zh": "免疫与代谢",
+        "en": "Immunity and metabolism"
+      },
+      {
+        "zh": "循环与呼吸",
+        "en": "Circulation and respiration"
+      },
+      {
+        "zh": "运动与体表",
+        "en": "Musculoskeletal system and skin"
+      },
+      {
+        "zh": "泌尿与生殖",
+        "en": "Urinary and reproductive systems"
+      }
+    ],
+    "providers": [
+      {
+        "zh": "按测评项目匹配",
+        "en": "Match by assessment type"
+      },
+      {
+        "zh": "综合医院",
+        "en": "General hospital"
+      },
+      {
+        "zh": "专科医院",
+        "en": "Specialist hospital"
+      },
+      {
+        "zh": "医学检验机构",
+        "en": "Medical laboratory"
+      },
+      {
+        "zh": "指定机构",
+        "en": "Preferred institution"
+      }
+    ],
+    "slots": [
+      {
+        "zh": "上午",
+        "en": "Morning"
+      },
+      {
+        "zh": "下午",
+        "en": "Afternoon"
+      },
+      {
+        "zh": "时段不限",
+        "en": "Any time"
+      }
+    ],
+    "modes": [
+      {
+        "kind": "number",
+        "name": {
+          "zh": "数值",
+          "en": "Measurement"
+        }
+      },
+      {
+        "kind": "text",
+        "name": {
+          "zh": "报告结论",
+          "en": "Report findings"
+        }
+      },
+      {
+        "kind": "signal",
+        "name": {
+          "zh": "电生理记录",
+          "en": "Electrophysiology"
+        }
+      }
+    ],
+    "copy": {
+      "leadIndex": {
+        "zh": "请按系统录入已有的检查结果。缺少报告或无法自行录入时，可预约医院或专业机构测评。",
+        "en": "Enter your results by system. If a report is missing or you need assistance, request an assessment at a hospital or specialist centre."
+      },
+      "leadSignal": {
+        "zh": "请按原报告填写电生理采集参数。若仅有报告结论，可先保存，稍后补录参数。",
+        "en": "Copy the recording parameters from the report. If you only have the findings, save them first and add the parameters later."
+      },
+      "leadRecord": {
+        "zh": "请按原报告逐项录入。同一项目在不同日期的结果可分别保存。",
+        "en": "Enter each result as reported. You can keep results from different dates."
+      },
+      "signalNote": {
+        "zh": "仅填写采集参数与报告结论，不接收原始波形。",
+        "en": "Enter recording parameters and findings only. Raw waveforms are not collected."
+      },
+      "leadAppointment": {
+        "zh": "请选择测评范围和到访城市。预约前，标定顾问需逐项核实机构的检测能力与可约时段。具体检查由接诊机构评估。",
+        "en": "Select the areas to assess and a city. An adviser would verify each provider’s capabilities and availability. The provider determines which examinations are appropriate."
+      },
+      "leadSummarySaved": {
+        "zh": "预约意向已保存。标定顾问将逐项核实机构的检测能力与可约时段，具体检查由接诊机构确认。",
+        "en": "Request saved. An adviser will verify each provider’s capabilities and availability; the provider confirms the examinations and appointment."
+      },
+      "leadSummaryReview": {
+        "zh": "请核对测评范围、机构和到访时间。具体项目与日期以接诊机构确认为准。",
+        "en": "Check the requested areas, provider and date. The provider must confirm the examinations and appointment."
+      },
+      "leadReview": {
+        "zh": "请对照原报告核实检查项目、时间、结果与单位。中枢和外周神经的电生理记录须分别核对采集参数。",
+        "en": "Check each test, date, result and unit against the original report. Verify the recording parameters for central and peripheral studies separately."
+      },
+      "statementReview": {
+        "zh": "资料是否足以建立个人基线，须由专业人员复核。",
+        "en": "A specialist must assess the records before establishing a baseline."
+      },
+      "missingLead": {
+        "zh": "尚待补充的资料包括",
+        "en": "The following records are missing — "
+      },
+      "recordingSuffix": {
+        "zh": "电生理记录",
+        "en": " recording details"
+      },
+      "privacy": {
+        "zh": "资料仅您本人可见，不会显示在会员名录中。",
+        "en": "Only you can see these records. They are never shown in the member directory."
+      },
+      "savedRecordNote": {
+        "zh": "您的资料仅本人可见。",
+        "en": "Your records are visible only to you."
+      }
+    }
+  }
+}

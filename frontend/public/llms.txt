@@ -1,0 +1,8 @@
+# SecondEvolution (SE)
+
+> 第二次进化（SecondEvolution）以碳基生命本体为根基，贯通中枢与外周全身神经网络，以会员制方式呈现品牌理念、概念产品与受保护内容。
+
+- [首页](https://secondevolution.cn/): 品牌概念影片与品牌理念
+- [概念影片](https://secondevolution.cn/film.mp4): 第二次进化概念影片（H.264 MP4；WebM 备用版 https://secondevolution.cn/film.webm）
+
+产品资料、合作伙伴、新闻与论文、标定与会员服务仅在登录后由站点接口提供，不对外公开抓取。

@@ -1,0 +1,94 @@
+.ncContact .ncVisual{background:radial-gradient(ellipse at 50% 38%,#2b251c 0%,#151410 29%,#060706 65%)}
+.ncSeal{position:absolute;top:38%;left:50%;width:min(75%,55svh);transform:translate(-50%,-50%);aspect-ratio:1}
+.ncSeal svg{display:block}
+.ctGrid{padding:0;margin:1.7em 0 0;border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:1.28em 2em}
+.ctField{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.ctField label{font-size:.86em;color:var(--gold);letter-spacing:.02em}
+.ctField input,.ctField select{width:100%;max-width:100%;min-width:0;padding:.51em 0 .6em;margin:0;background:none;color:var(--pearl);line-height:1.35;font:inherit;border:none;border-radius:0;border-bottom:1px solid #fff3;outline:none;height:2.9em;transition:border-color .18s}
+.ctField select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.66em;text-overflow:ellipsis}
+.ctField option{color:var(--pearl);background:#161616}
+.ctSelect{position:relative}
+.ctSelect:after{content:'';position:absolute;top:40%;right:.4em;width:.45em;height:.45em;transform:rotate(45deg);border-right:1px solid var(--pale);border-bottom:1px solid var(--pale);pointer-events:none}
+.ctField input::placeholder,.ctField select:invalid{color:#a6a5a2;opacity:1}
+.ctField input:focus,.ctField select:focus{border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.ctField [aria-invalid=true]{border-bottom-color:#efb698}
+.ctField small,.ctAlert{color:#f5c3aa;margin-top:.3em;font-size:.87em}
+.ctExample,.ctLine{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5em 1.4em;font-size:.87em;line-height:1.55;color:#bbb9b4;margin-top:1em}
+.ctExample button,.ctLine button{color:var(--gold);border-bottom:1px solid #e5c4996b;min-height:30px;flex-shrink:0}
+.ctExample button:hover,.ctLine button:hover{color:white}
+.ctLine{border-bottom:var(--line);padding-bottom:.8em;font-size:.95em}
+.ctForm .ncActions{margin-top:1.3em}
+.ctForm .ncButton span{font-size:1.3em;line-height:1}
+.ncContact .ncSteps{margin-bottom:1.9em}
+.ncContact .ncIntro{margin-block:1em;line-height:1.73}
+@media (min-width:761px) and (min-aspect-ratio:3/2){
+ .ncContact .ncSteps{margin-bottom:2.5vh}
+ .ctGrid{margin-top:1.2em;row-gap:1em}
+ .ctField input,.ctField select{height:2.6em;padding-block:.4em}
+ .ncContact .ncIntro{margin-block:.8em}
+}
+@media (max-width:760px){
+ .ncContact .ncVisual{background:radial-gradient(ellipse at 80% 50%,#30281e,#070706 70%)}
+ .ncSeal{left:77%;top:50%;width:min(42%,217px)}
+ .ctGrid{gap:1.18em 1.35em}
+ .ctField input,.ctField select{font-size:16px}
+ .ctField label{font-size:13px}
+ .ctExample{margin-top:1.4em}
+ .ncSteps li{letter-spacing:0}
+}
+@media (max-width:540px){
+ .ct-phone,.ct-email{grid-column:1/-1}
+ .ctGrid{row-gap:1.1em}
+ .ctField input,.ctField select{height:2.72em}
+ .ct-window select{font-size:16px;padding-right:1.15em;letter-spacing:-.025em}
+ .ct-window .ctSelect:after{right:.17em}
+ .ncSteps{gap:.5em}
+ .ncSteps li:lang(en){letter-spacing:0;font-size:12px}
+ .ctLine{font-size:14px}
+}
+@media(max-width:355px){.ct-window,.ct-channel{grid-column:1/-1}.ncSteps li:lang(en){font-size:11px}}
+
+.ctForm .ctField label{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .65em}
+.ctOptional,.ctHeading>span{color:#adaaa3;font-size:.86em;letter-spacing:.025em}
+.ctField :is(input,textarea,select){scroll-margin-top:calc(var(--sebar) + 4em)}
+.ctField input[type=date]{color-scheme:dark;appearance:none;text-align:left;display:block;max-width:100%}
+.ctField input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+.ctField input::-webkit-calendar-picker-indicator{opacity:.73;cursor:pointer;margin:0}
+.ctHeading{margin:2.6em 0 .5em;display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+.ctHeading h3{margin:0;color:var(--pearl);font:400 1.54em/1.3 var(--font);letter-spacing:-.015em}
+.ctNote{margin:0;color:var(--pale);line-height:1.8;font-size:.94em}
+.ctForm .ctStory{grid-template-columns:minmax(0,1fr);gap:1.64em;margin-top:1.54em}
+.ctStory .ctField label{font-size:1.06em;letter-spacing:0}
+.ctField textarea{min-height:3.95em;min-width:0;width:100%;max-width:100%;outline:0;padding:.56em 0;line-height:1.63;resize:vertical;field-sizing:content;border-bottom:1px solid #fff3;transition:border-color .18s}
+.ctField textarea:focus{border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.ctField textarea[aria-invalid=true]{border-bottom-color:#efb698}
+.ctForm .ctExample{margin-top:0;color:#a7a49f;font-size:.81em}
+.ctForm .ctIdentity{margin-top:1.42em}
+.ctForm .ctReach{margin-top:1.66em}
+.ctForm .ncActions{margin-top:2.3em}
+@media(max-width:760px){
+ .ctField textarea{font-size:16px}
+ .ctField input[type=date]{padding-inline:0}
+ .ctHeading{margin-top:2.25em}
+ .ctOptional{font-size:12px;white-space:nowrap}
+ .ctForm .ctIdentity{margin-top:1em}
+ .ctForm .ctExample{font-size:13px}
+ .ctForm .ctStory{gap:1.32em}
+}
+@media(max-width:460px){
+ .ct-timeZone{grid-column:1/-1;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:1em;border-bottom:1px solid #fff3}
+ .ct-timeZone label{white-space:nowrap}
+ .ct-timeZone .ctSelect{min-width:0;flex:1}
+ .ct-timeZone select{text-align:right;text-align-last:right;border-color:transparent}
+ .ct-window{grid-column:1/-1}
+ .ctIdentity .ctField:lang(en){grid-column:1/-1}
+ .ctIdentity .ctField label:lang(en){font-size:13px}
+}
+@media(max-width:395px){
+ .ctIdentity .ctField{grid-column:1/-1}
+}
+@media(max-width:355px){
+ .ct-language{grid-column:1/-1}
+
+}
+

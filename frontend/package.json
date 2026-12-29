@@ -1,0 +1,21 @@
+{
+  "name": "secondevolution-members-preview",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode preview",
+    "dev:server": "vite --mode server",
+    "build:preview": "vite build --mode preview",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.13.19",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,51 @@
+#access .accessMark{display:inline-flex;align-items:center}
+#access .accessID{color:var(--champagne);font-weight:400;letter-spacing:-.035em;margin-left:.23em}
+#access .requestReason{text-align:center;margin:1.25em 0 -.4em}
+#access .accessModes{margin:clamp(29px,5.2vh,72px) 0 clamp(27px,4.4vh,64px);font-size:clamp(15px,1.14vw,21px)}
+#access .accessOptions{display:grid;gap:clamp(12px,1.6vh,19px)}
+#access .authChoice{position:relative;display:flex;align-items:center;justify-content:center;width:100%;border:1px solid transparent;border-radius:5px;font-size:clamp(15px,1.06vw,20px);font-weight:500;min-height:clamp(52px,3.9vw,74px);line-height:1.32;letter-spacing:.01em;padding:12px 42px;transition:border-color .22s,background .22s,color .22s}
+#access .authChoice svg{position:absolute;left:1.14em;width:1.28em;height:1.28em;flex:none}
+#access .authChoice.google{font-family:Roboto,Arial,var(--font);background:#fff;color:#1f1f1f;border-color:#747775;letter-spacing:.015em}
+#access .authChoice.google:hover{background:#f3f5fa;border-color:#c5cbd3}
+#access .authChoice.passkey{background:#18181885;border-color:#c5b39394;color:var(--pearl)}
+#access .passkey svg{color:#ebd8b9;width:1.46em;height:1.46em;left:1.05em}
+#access .authChoice.passkey:hover{border-color:#e5cfaa;background:#c9ac7415}
+#access button:disabled{opacity:.62;cursor:wait}
+#authNote{text-align:center;margin-top:1.6em;line-height:1.6;min-height:1.6em;color:#b4b0a8;font-size:clamp(12px,.84vw,16px);letter-spacing:.02em}
+#authNote.authError{color:#ffe0b6;text-wrap:pretty}
+#access .skipLogin{align-self:center;margin:clamp(32px,6vh,74px) auto 0;line-height:1.45;font-size:clamp(14px,1vw,18px)}
+@media(max-width:760px){
+ #access .accessInner{padding:29px max(calc((100vw - 412px)/2),7vw) max(28px,env(safe-area-inset-bottom))}
+ #access .accessBar{top:30px}
+ #access .accessModes{margin:1.6em 0 1.35em}
+ #access .authChoice{min-height:49px}
+ #access .skipLogin{margin-top:1.5em}
+ #authNote{margin-top:1.3em}
+}
+@media(max-width:355px){
+ #access #accessTitle{font-size:17px}
+ #access .accessBar{top:26px}
+ #access .authChoice{font-size:14px;padding-inline:36px}
+ #access .authChoice svg{left:.9em}
+}
+@media(max-height:620px){
+ #access .accessModes{margin:1em 0}
+ #access .skipLogin{margin-top:1em}
+ #authNote{margin-top:1em}
+}
+
+/* v14 access panel: name + contact text fields (no verification code). */
+#access .aline{display:flex;align-items:center;min-height:clamp(52px,6.2vh,72px);border-bottom:1px solid #eee2;margin-top:10px}
+#access .aline input{min-width:0;flex:1;width:100%;padding:12px 1px;font:inherit;font-size:clamp(15px,1.07vw,20px);background:none;color:#f5f2ec}
+#access .aline input::placeholder{color:#aca9a5}
+#access .accessNote{color:#a9a5a0;font-size:clamp(11px,.82vw,14px);line-height:1.65;margin:14px 0 0;text-align:center}
+#access #result{min-height:1.5em;padding:10px 0 4px;color:#bbb5aa;font-size:13px;text-align:center}
+#access #result[data-live]{color:#f0d3a7;font-size:14px}
+#access .primaryLogin{display:flex;justify-content:center;align-items:center;width:100%;min-height:clamp(48px,5.4vh,62px);margin-top:12px;font-size:clamp(15px,1.04vw,19px);font-weight:500;letter-spacing:.04em;color:#171614;background:linear-gradient(110deg,#f7f2e8,#e9dcc5);border-radius:3px;position:relative}
+#access .primaryLogin:hover{background:white;color:#141414}
+#access .primaryLogin:disabled{opacity:.6;cursor:wait}
+#access .primaryLogin span{position:absolute;font:22px/1 dm;right:22px}
+@media(max-width:760px){
+ #access .aline{min-height:52px}
+ #access .aline input{font-size:16px}
+}
