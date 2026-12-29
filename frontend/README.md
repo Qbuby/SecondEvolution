@@ -24,7 +24,7 @@ npm run dev          # 开发服务器，/api 代理到 http://127.0.0.1:8099
 ```sh
 SE_ADDR=127.0.0.1:8099 SE_DIST=$PWD/dist SE_DB=/tmp/se.db \
 SE_SITE_URL=http://localhost:8099 SE_WEBAUTHN_RP_ID=localhost \
-SE_SESSION_SECRET=local-session-key SE_STAFF_TOKEN=local-staff-key go run ./server
+SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 ```
 
 `SE_SITE_URL` 为正式 HTTPS 地址时，后端在设置了 `SE_MAIL_DEV_OUT` 时拒绝启动；缺少员工令牌时记录告警并以受限模式启动（员工核款不可用）。
