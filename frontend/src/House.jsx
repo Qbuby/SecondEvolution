@@ -97,12 +97,13 @@ export function House(d){
  const plans=t(['自主冥想','引导式冥想','入舱时决定'],['Self-guided meditation','Guided meditation','Decide upon arrival'])
  const scope=t(['仅本人','定制会员名录可见','持链接的登录会员可见'],['Only me','Bespoke member directory','Signed-in members with the link'])
  const cut=t(['全景舱口','宽幅舱口','环形舱口'],['Panoramic','Wide','Circular'])[s.canopy]
- const refId='SE · '+s.id.slice(0,8)+' ··· '+s.id.slice(-4)
+ const memberNo=String(s.memberNo||'').replace(/[ ·]/g,'')
+ const refId=memberNo?'SE · '+memberNo.slice(0,8)+' ··· '+memberNo.slice(-4):'—'
  const level=owner?t('定制会员','Bespoke member'):t('注册会员','Registered member')
  const id=<button className="identity14" data-act="credential" onClick={()=>open('credential')}>{level}　　 {refId}　↗</button>
  const back=<button className="back14" onClick={()=>go('private')}>←　{t('返回会员档案','Back to membership')}</button>
  const answer=()=>open('story',{...Object.fromEntries(arr.map(k=>[k,s.contact?.[k]||''])),consent:s.shareAnswers??false})
- const appointment=(session.destinations||[]).find(x=>x.id===s.calibration?.preferences?.place)
+ const appointment=(d.hospitals||[]).find(x=>x.id===s.calibration?.preferences?.place)
  const preview='SecondEvolution ID'
  const inv=m.inv?.[a.i]
  const info={credential:t('会员凭证','Membership credentials'),method:t('登录方式','Sign-in methods'),story:t('会谈准备','Before we meet'),device:t('设备与交付','Equipment & delivery'),privacy:t('会员名片','Member profile'),card:t('名片预览','Profile preview'),plan:t('下次入舱','Next session'),history:t('训练回顾','Training history'),care:t('设备养护','Equipment care'),person:people[a.i]?.[0],received:t('收到的邀约','Invitation received'),compose:t('拟写邀约','Compose invitation'),review:t('发送前预览','Review invitation'),event:t('会员活动','Member event'),slot:t('入舱安排','Session details'),cancel:t('取消入舱？','Cancel session?'),advisor:t('标定团队','Calibration team'),access:t('资料与授权','Data permissions')}
@@ -120,7 +121,7 @@ export function House(d){
  <div className="welcome14">{id}
  <h1>{owner?t('神经图谱标定','Neural Map Calibration'):(s.displayName.startsWith('SE · ')?t('会员凭证','Membership credentials'):s.displayName)}</h1>
  {owner?<><h3>{t('待团队联系','Awaiting contact')}</h3>
- <p>{appointment?(t('意向医院　','Preferred hospital · ')+appointment.name[en?1:0]+' · '+t('日期待确认','Date unconfirmed')):t('定金已确认。标定团队将联系您，商定到访安排。','Deposit confirmed. Our team will contact you to arrange your visit.')}</p>
+ <p>{appointment?(t('意向医院　','Preferred hospital · ')+t(appointment.name.zh,appointment.name.en)+' · '+t('日期待确认','Date unconfirmed')):t('定金已确认。标定团队将联系您，商定到访安排。','Deposit confirmed. Our team will contact you to arrange your visit.')}</p>
  <Act id="visit" click={()=>go('visit')}>{t('查看到访进度','View visit progress')}</Act>
  <button className="aux14" onClick={answer}>{t('回看我的回答','Review my answers')}</button></>:<>
  <p>{t('定金到账后，原账户将开通定制会员服务。','Once the deposit clears, bespoke services will open on this account.')}</p>
@@ -143,24 +144,29 @@ export function House(d){
  {row('circle',t('会员名录','Directory'),t('名片与邀约','Profiles & invitations'),()=>go('circle'))}
  {m.card?.accept&&!m.blocked&&!m.declined&&row('received',t('查看邀请','View invitation'),'Claire Laurent')}
  {row('event',t('NeuraSilk 私享预览','Private NeuraSilk viewing'),m.rsvp?t('已模拟出席','Attendance saved'):t('上海 · 活动预览','Shanghai · Example event'))}</section>}</>}
- <section><div className="overline">{owner?'04':'01'}　/　{t('身份与隐私','Account and privacy')}</div>
+ <section><div className="overline">{owner?'03':'01'}　/　{t('身份与隐私','Account and privacy')}</div>
  {row('credential',t('会员凭证','Membership credentials'),s.displayName)}
- {row('method',t('管理登录方式','Manage sign-in methods'),s.method==='google'?'Google':s.method==='passkey'?t('通行密钥','Passkey'):'SecondEvolution ID')}
+ {row('method',t('登录方式','Sign-in method'),s.method==='google'?'Google':s.method==='passkey'?t('通行密钥','Passkey'):'SecondEvolution ID')}
  {row('access',t('资料与授权','Data permissions'),t('个人资料、问答与训练记录','Details, reflections and sessions'))}
  {!owner&&row('baseline',t('神经图谱标定','Neural Map Calibration'),t('查看标定项目','Review examinations'),()=>go('baseline'))}
  </section></div></>}
  <div className="area14 hems">{page!=='private'?back:<small>{'SecondEvolution ID'}</small>}<button data-act="logout" onClick={logout}>{t('退出登录','Sign out')}　↗</button></div>
  {panel&&<Pane t={t} title={info[panel]} close={close}>
- {panel==='credential'&&<><div className="smallSeal" dangerouslySetInnerHTML={{__html:seal(0,true)}}/><p>{s.displayName}　/　{level}</p><code>SE · {s.id.match(/.{4}/g).join(' ')}</code><p>{t('编号仅用于识别会员档案，不能作为登录或付款凭据。','This ID identifies your membership. Sign in using your original method.')}</p></>}
+ {panel==='credential'&&<><div className="smallSeal" dangerouslySetInnerHTML={{__html:seal(0,true)}}/><p>{s.displayName}　/　{level}</p><code>{memberNo?'SE · '+memberNo.match(/.{1,4}/g).join(' '):'—'}</code><p>{t('编号仅用于识别会员档案，不能作为登录或付款凭据。','This ID identifies your membership. Sign in using your original method.')}</p></>}
  {panel==='method'&&<><p>{t('请使用注册时的方式登录。添加其他方式前需验证原账户。','Use your original sign-in method. Adding another requires verification of the original account.')}</p><Pair label={t('本次登录','Current session')}>{s.method==='passkey'?t('通行密钥','Passkey'):s.method==='google'?'Google':'SecondEvolution ID'}</Pair><p>{t('更换设备时，请使用原 Google 账户或已同步的通行密钥。此版本未开放账户合并。','On a new device use the original Google account or a synced passkey. Account merging is unavailable.')}</p></>}
  {panel==='advisor'&&<><p>{t('标定团队负责初次会谈、医院联络及到访安排。检查项目和结果解释由接诊医院负责。','Our team handles the first conversation and coordinates visits. The hospital selects tests and explains results.')}</p><Pair label={t('首选联系方式','Preferred contact')}>{contact?.channel==='phone'?t('电话','Phone'):contact?.channel==='email'?t('邮件','Email'):'—'}</Pair><Pair label={contact?.timeZone||''}>{contact?.window==='any'?t('时间灵活','Flexible'):contact?.window}</Pair><Act click={()=>go('contact')}>{t('修改联系方式','Edit contact details')}</Act></>}
  {panel==='device'&&<><Shell n={s.canopy} content={d.content}/><Pair label="NeuraSilk">{cut}</Pair><Pair label={t('设计数量','Design target')}>720+</Pair><Pair label={t('交付团队','Delivery team')}>{t('安装与验收待安排','Installation pending')}</Pair><Pair label={t('设备型号与维保','Model and coverage')}>{t('交付时登记','Recorded at delivery')}</Pair><Act click={()=>go('commission')}>{t('查看费用与配置','Configuration and fees')}</Act></>}
- {panel==='plan'&&<><p>{t('仅记录您下一次入舱时的冥想偏好。','This preference applies to your next meditation session only.')}</p><Choices options={plans} choice={a.plan} onChange={plan=>edit({plan})}/><Act click={()=>update({plan:a.plan})}>{label}</Act></>}
- {panel==='story'&&<><p>{t('请勿填写病史或检查结果。您可以随时撤回会谈授权。','Please omit medical information. You can revoke access at any time.')}</p>{arr.map((k,i)=><Text key={k} area={i>0} max={i?240:64} label={questions(t)[i]} value={a[k]} onChange={x=>edit({[k]:x})}/>)}
- {false?<><label className="consent14"><input type="checkbox" checked={a.consent} onChange={e=>edit({consent:e.target.checked})}/>{t('允许标定团队在会谈前阅读','Allow the team to read before we meet')}</label><Act click={()=>{arr.forEach(k=>contact[k]=a[k]);s.shareAnswers=a.consent;delete s.draftContact;update({})}}>{label}</Act>　<button className="under14" onClick={()=>edit({evolutionSince:'',evolutionMoment:'',evolutionGoal:'',consent:false})}>{t('清空回答','Clear answers')}</button></>:<Act click={()=>go('contact')}>{t('查看预约资料','Review details')}</Act>}</>}
+ {panel==='plan'&&<><p>{t('仅在当前页面保留，刷新后清除。','This choice is cleared on reload.')}</p><Choices options={plans} choice={a.plan} onChange={plan=>edit({plan})}/><Act click={()=>update({plan:a.plan})}>{t('本次选用','Use for now')}</Act></>}
+ {panel==='story'&&<><p>{t('回答仅在此页面暂存，刷新或退出后清除。请勿填写病史或检查结果。','Your answers stay on this page until you reload or sign out. Please omit medical information.')}</p>{arr.map((k,i)=><Text key={k} area={i>0} max={i?240:64} label={questions(t)[i]} value={a[k]} onChange={x=>edit({[k]:x})}/>)}
+ <Act click={()=>{
+  if(!s.contact)return
+  for(const k of arr)s.contact[k]=(a[k]||'').trim()
+  close()
+ }} disabled={!s.contact}>{t('本页暂存','Keep on this page')}</Act>
+ <button className="under14" onClick={()=>edit({evolutionSince:'',evolutionMoment:'',evolutionGoal:''})}>{t('清空回答','Clear answers')}</button></>}
  {panel==='history'&&<><p>{t('首次训练记录完成后，您可在这里按日期回顾训练目标、穿戴条件和下一次会谈。','After your first session you can review goals, recording conditions and your next meeting here.')}</p><Pair label={t('记录','Sessions')}>0</Pair><Pair label={t('复核','Review')}>{t('首次记录后由团队安排','Arranged after the first session')}</Pair></>}
- {panel==='care'&&<><p>{t('设备尚未交付。您可先保留养护意向，交付后再向服务团队提交。','Equipment delivery is pending. Save your preference now and submit after delivery.')}</p>{m.care&&<Pair label={t('保留时间','Saved')}>{new Date(m.care).toLocaleString(en?'en-GB':'zh-CN')}</Pair>}{false&&<Act click={()=>update({care:m.care?null:Date.now()})}>{m.care?t('撤回意向','Remove preference'):t('保留养护意向','Save preference')}</Act>}</>}
- {panel==='access'&&<><Pair label={t('预约资料','Visit details')}>{t('本人及标定团队','You and the team')}</Pair><Pair label={t('会谈问答','Reflections')}>{s.shareAnswers?t('允许会谈前阅读','Shared for preparation'):t('仅本人','Private')}</Pair><Pair label={t('名片','Profile')}>{scope[m.card?.scope||0]}</Pair><p>{t('训练记录拟在舱内加密保存。若需训练个人模型，我们会逐次说明记录范围、接收方和用途。您可停止后续使用。名片不包含问答、联系方式或训练记录。','The capsule is designed for local encrypted storage. Training a personal model requires separate consent. Profiles exclude answers, contact details and records.')}</p>{owner&&<Act click={answer}>{t('管理会谈授权','Manage access')}</Act>}</>}
+ {panel==='care'&&<><p>{t('交付后，请联系服务团队安排养护。','Contact your service team after delivery to arrange care.')}</p>{m.care&&<Pair label={t('保留时间','Saved')}>{new Date(m.care).toLocaleString(en?'en-GB':'zh-CN')}</Pair>}{false&&<Act click={()=>update({care:m.care?null:Date.now()})}>{m.care?t('撤回意向','Remove preference'):t('保留养护意向','Save preference')}</Act>}</>}
+ {panel==='access'&&<><Pair label={t('预约资料','Visit details')}>{t('本人及标定团队','You and the team')}</Pair><Pair label={t('会谈问答','Reflections')}>{s.shareAnswers?t('允许会谈前阅读','Shared for preparation'):t('仅本人','Private')}</Pair><Pair label={t('名片','Profile')}>{scope[m.card?.scope||0]}</Pair><p>{t('训练记录拟在舱内加密保存。若需训练个人模型，我们会逐次说明记录范围、接收方和用途。您可停止后续使用。名片不包含问答、联系方式或训练记录。','The capsule is designed for local encrypted storage. Training a personal model requires separate consent. Profiles exclude answers, contact details and records.')}</p>{owner&&<Act click={answer}>{t('查看会谈问答','View reflections')}</Act>}</>}
  {panel==='booked'&&<><p>{t('入舱安排已确认','Session details')}</p><Act click={close}>{t('返回会员档案','Back to membership')}</Act></>}
  {panel==='slot'&&<><p>{t(list[a.i].zh,list[a.i].en)}　·　{t('规划中','Planned')}</p><Pair label={list[a.i].zone}>{period(a.ts,list[a.i].zone)}</Pair><Pair label={a.zone}>{period(a.ts,a.zone)}</Pair>
  <p>{t('站点仅需核对会员凭证、本次时段和舱口配置。个人问答、院方资料及训练记录均不随预约提供。','The location would receive a member credential, time and canopy configuration only. No reflections, hospital documents or training history.')}</p>

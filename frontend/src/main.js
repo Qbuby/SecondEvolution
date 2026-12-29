@@ -22,7 +22,8 @@ const pageRoute=()=>{const id=location.hash.slice(1);return ({'':'home',calibrat
 const allowed=['contact','deposit','baseline','visit','home','neurasilk','capsule','commission','journal','papers','partners','private','circle','atlas'];
 function props(){
  return {t,en,brand,seal,contactSeal:pageRoute()==='contact'?seal(0,true):null,logged,session,owner:isOwner(),page:pageRoute(),go:goRoute,
- content:siteContent,calibration:session?.calibration||null,hospitals,order:currentOrder,deposit:depositInfo,bank:bankInfo,busy,
+ content:siteContent,calibration:session?.calibration||null,hospitals,order:currentOrder,deposit:depositInfo,bank:bankInfo,busy,actionError:actionError?describeError(t,actionError):"",
+ dismissActionError:()=>{actionError=null;paint()},
  openStory:newsId=>{history.pushState({plateId:newsId},'','#journal');renderEdition(true)},
  onCreateOrder,onTransfer,onRefresh,onSavePreferences,onClearPreferences,
  login:()=>openAccess(),logout:signOut,
@@ -43,6 +44,7 @@ const flow=['home','neurasilk','capsule','commission']
 let smoothNext=false
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 function renderEdition(focus){
+ actionError=null
  let view=pageRoute();
  const smooth=smoothNext&&!mainProduct.hidden&&visibleMotion()
  smoothNext=false
@@ -110,7 +112,7 @@ async function setMember(user,signal){
  const bits=await import('./Members.jsx')
  if(signal?.aborted)throw new Error('canceled')
  Exhibit=bits.Exhibit;House=bits.House
- session=user;logged=true
+ session=user
  session.profile??={}
  session.order??=previewAuth?'NS-'+crypto.getRandomValues(new Uint32Array(2)).join('').slice(0,12):''
  session.scopeSeen=false
@@ -127,12 +129,15 @@ function seal(n=0,full=false){
 }
 const dialog=$('#access'),mountNode=$('#account-root')
 let session=null, continuation=null, formMode='login',activeAuth=null,method='',feedback='',nameInput='',contactInput=''
-let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false
+let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false,actionError=null
 const isOwner=()=>session?.tier==='bespoke';
 const level=()=>isOwner()?t('定制会员','Bespoke member'):t('注册会员','Registered member');
 function normalizeMember(me){
  const id=String(me?.id||'').toUpperCase()
- return {id,tier:me?.tier,displayName:me?.displayName||'SE · '+id.slice(0,8),memberNo:me?.memberNo||'',
+ const credential=String(me?.memberNo||'').replace(/[ ·]/g,'')
+ const displayName=(!me?.displayName||/^SE · [A-F0-9]{8}$/i.test(me.displayName))?
+   (credential?'SE · '+credential.slice(0,8):'SecondEvolution'):me.displayName
+ return {id,tier:me?.tier,displayName,memberNo:me?.memberNo||'',
   contact:me?.visitContact||null,profile:me?.profile&&typeof me.profile==='object'?me.profile:{},
   canopy:Number.isInteger(me?.canopy)?me.canopy:0,calibration:me?.calibration||null,capabilities:me?.capabilities||{}}
 }
@@ -141,22 +146,36 @@ function applyProfile(me){
  const prev=session||{}
  const next=normalizeMember(me)
  next.method=prev.method||'SecondEvolution ID'
- next.order=prev.order??(currentOrder?.id||'')
+ next.order=depositInfo?.invoice||''
+ // Private answers live only in this page and never enter the API payload.
+ if(prev.id===next.id&&prev.contact&&next.contact){
+  for(const k of ['evolutionSince','evolutionMoment','evolutionGoal']){
+   if(prev.contact[k]!=null)next.contact[k]=prev.contact[k]
+  }
+ }
  for(const k of ['scopeSeen','shareAnswers','reviewing'])if(k in prev)next[k]=prev[k]
  session=next
  canopy=session.canopy
 }
-async function fetchProtected(){
+function restoreOrder(orders){
+ const list=orders?.orders||[]
+ currentOrder=list.find(x=>x.status==='placed')||list.find(x=>x.status==='confirmed')||null
+ depositInfo=currentOrder?.deposit||null
+ session.order=depositInfo?.invoice||''
+ if(Number.isInteger(currentOrder?.canopy))canopy=session.canopy=currentOrder.canopy
+}
+async function fetchProtected(signal){
  const [c,h,me,orders]=await Promise.all([api('/content'),api('/calibration/hospitals'),api('/me'),api('/orders')])
- siteContent=c.content||null
+ if(signal?.aborted)throw new Error('canceled')
+ if(!c.content?.product?.priceCNY||!Array.isArray(h.hospitals)||!me.me?.id||!Array.isArray(orders.orders))throw new Error('unavailable')
+ siteContent=c.content
  hospitals=h.hospitals||[]
  bankInfo=me.bank||null
  applyProfile(me.me)
- const list=orders.orders||[]
- currentOrder=list.find(x=>x.status==='placed')||list.find(x=>x.status==='confirmed')||null
- depositInfo=currentOrder?.deposit||null
+ restoreOrder(orders)
  if(isOwner()){
   const [ds,ev,mem,inv,res]=await Promise.all([api('/destinations'),api('/events'),api('/members'),api('/invitations'),api('/reservations')])
+  if(signal?.aborted)throw new Error("canceled")
   session.destinations=(ds.destinations||[]).map((x,i)=>({...x,zh:x.name?.zh||'',en:x.name?.en||'',zone:x.timezone,lon:x.lng,lat:x.lat}))
   session.events=ev.events||[]
   session.members=mem.members||[]
@@ -167,63 +186,80 @@ async function fetchProtected(){
 }
 async function onCreateOrder(){
  if(!logged||busy||isOwner())return false
- busy=true;paint()
+ const selected=canopy
+ actionError=null;busy=true;paint()
  try{
-  const key=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)
-  const data=await api('/orders','POST',{canopy:session?.canopy??canopy},{'Idempotency-Key':key})
-  applyWallet(data)
-  if(data.me)applyProfile(data.me)
+  const existing=currentOrder
+  if(!existing){
+   const key=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)
+   const data=await api('/orders','POST',{canopy:selected},{'Idempotency-Key':key})
+   applyWallet(data)
+   if(data.me)applyProfile(data.me)
+  }else if(existing.canopy!==selected){
+   await api('/orders/'+existing.id,'PATCH',{canopy:selected})
+  }
+  // Verify the persisted configuration and the payment reference before showing bank details.
+  const list=(await api('/orders')).orders
+  const saved=list?.find(o=>o.id===currentOrder?.id)
+  if(!saved||saved.status!=='placed'||saved.canopy!==selected||!saved.deposit?.invoice||
+    saved.deposit.depositCNY!==saved.depositCNY||saved.totalCNY!==siteContent.product.priceCNY){
+   throw Object.assign(new Error('Order not verified'),{code:'order_unverified'})
+  }
+  restoreOrder({orders:[saved]})
   return true
- }catch(e){feedback=describeError(t,e);drawLogin();return false}
- finally{busy=false;paint()}
+ }catch(e){
+  canopy=session.canopy=selected
+  actionError=e;return false
+ }finally{busy=false;paint()}
 }
 function applyWallet(data){
  if(data.bank!==undefined)bankInfo=data.bank
  if(data.deposit!==undefined)depositInfo=data.deposit
  if(data.order)currentOrder=data.order
- if(session&&currentOrder?.id)session.order=currentOrder.id
+ if(session&&currentOrder?.id){
+  session.order=depositInfo?.invoice||''
+  if(Number.isInteger(currentOrder.canopy))canopy=session.canopy=currentOrder.canopy
+ }
 }
 async function onTransfer(){
  if(!logged||busy||!currentOrder?.id)return
- busy=true;paint()
+ actionError=null;busy=true;paint()
  try{applyWallet(await api('/orders/'+currentOrder.id+'/transfer','POST',{}))}
- catch(e){feedback=describeError(t,e);drawLogin()}
+ catch(e){actionError=e}
  finally{busy=false;paint()}
 }
 async function onRefresh(){
  if(busy)return
- busy=true;paint()
+ actionError=null;busy=true;paint()
  try{
   const [me,orders]=await Promise.all([api('/me'),api('/orders')])
   bankInfo=me.bank||null;applyProfile(me.me)
-  const list=orders.orders||[]
-  currentOrder=list.find(x=>x.status==='placed')||list.find(x=>x.status==='confirmed')||null
-  depositInfo=currentOrder?.deposit||null
+  restoreOrder(orders)
   if(session?.tier==='bespoke'){
    await fetchProtected()
    if(pageRoute()==='deposit'){goRoute('visit');return}
   }
- }catch(e){feedback=describeError(t,e);drawLogin()}
+ }catch(e){actionError=e}
  finally{busy=false;paint()}
 }
 async function onSavePreferences(place,month){
  if(!session?.calibration?.id||busy)return false
- busy=true;paint()
+ actionError=null;busy=true;paint()
  try{
   const data=await api('/me/calibration/'+session.calibration.id+'/preferences','PATCH',{place:place||'',month:month||'any',version:session.calibration.version})
   session={...session,calibration:data.calibration}
   paint();return true
- }catch(e){feedback=describeError(t,e);drawLogin();return false}
+ }catch(e){actionError=e;return false}
  finally{busy=false;paint()}
 }
 async function onClearPreferences(){
  if(!session?.calibration?.id||busy)return false
- busy=true;paint()
+ actionError=null;busy=true;paint()
  try{
   const data=await api('/me/calibration/'+session.calibration.id+'/preferences','PATCH',{place:'',month:'any',version:session.calibration.version})
   session={...session,calibration:data.calibration}
   paint();return true
- }catch(e){feedback=describeError(t,e);drawLogin();return false}
+ }catch(e){actionError=e;return false}
  finally{busy=false;paint()}
 }
 function goRoute(where){
@@ -237,7 +273,9 @@ function closeAccess(){
  activeAuth?.abort()
  activeAuth=null
  dialog.close();continuation=null;document.body.classList.remove('accessing')
- method='';feedback='';nameInput='';contactInput='';siteContent=null;hospitals=[];currentOrder=null;depositInfo=null;bankInfo=null;clearView();if(!logged)$('#intro-title')?.focus({preventScroll:true})
+ method='';feedback='';nameInput='';contactInput=''
+ if(!logged){session=null;siteContent=null;hospitals=[];currentOrder=null;depositInfo=null;bankInfo=null}
+ clearView();if(!logged)$('#intro-title')?.focus({preventScroll:true})
 }
 function openAccess(to={},mode='join',reason=''){
  continuation=to;formMode=mode;feedback=reason;method=''
@@ -258,14 +296,22 @@ async function authenticate(provider){
  const controller=activeAuth=new AbortController()
  const to=continuation?.next||'home'
  const timeout=setTimeout(()=>controller.abort(),125000)
+ let authenticated=false
  method=provider;feedback='';drawLogin()
  try{
   const user=await signInWith(provider,formMode==='join',to,en?'en':'zh-CN',controller.signal)
   if(controller!==activeAuth||!dialog.open)return
   if(!user)return
-  await setMember(user,controller.signal);session.method=provider;closeAccess();await fetchProtected();const target=to==='home'?(isOwner()?'private':'neurasilk'):to;goRoute(target)
+  authenticated=true
+  await setMember(user,controller.signal)
+  session.method=provider
+  await fetchProtected(controller.signal)
+  if(controller!==activeAuth||!dialog.open||controller.signal.aborted)return
+  logged=true
+  closeAccess()
+  goRoute(to==='home'?(isOwner()?'private':'neurasilk'):to)
  }catch(e){
-  if(activeAuth===controller)feedback=failure(e)
+  if(activeAuth===controller)feedback=authenticated?'restore':failure(e)
  }finally{
   clearTimeout(timeout)
   if(activeAuth===controller){activeAuth=null;method='';drawLogin()}
@@ -287,6 +333,11 @@ function drawLogin(){
  const subject=continuation?.next?t('此内容仅向会员开放','Members only'):''
  renderLogin({join:formMode==='join',subject,lang:en?'中文':'EN',working:method,
    changeLanguage:()=>{en=!en;applyLanguage();paint();drawLogin()},
+   retry:feedback==='restore'?()=>{
+    const target=continuation?.next||pageRoute()
+    history.replaceState(null,'','#'+(allowed.includes(target)?target:'home'))
+    location.reload()
+   }:null,
    preview:previewAuth,error:feedback?authMessage(feedback,t):'',
    authenticate,closeAccess,useMode,art:brand,t})
 }
@@ -302,8 +353,13 @@ async function startMembership(){
   }
   try{
    const user=await currentMember(AbortSignal.timeout(8000))
-   if(user){await setMember(user);session.method='SecondEvolution ID';await fetchProtected();paint()}
-  }catch{reason='unavailable'}
+   if(user){
+    await setMember(user);session.method='SecondEvolution ID'
+    await fetchProtected();logged=true
+   }
+  }catch{
+   session=null;logged=false;reason='restore'
+  }
  }
  applyLanguage()
  renderEdition(false)

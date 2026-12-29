@@ -130,8 +130,9 @@ SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 ```sh
 npm install --no-save playwright
 npx playwright install chromium
-SE_STAFF_TOKEN=<token> node passkey-live-test.cjs   # 默认 BASE=http://localhost:8099
-SE_STAFF_TOKEN=<token> node flow-live-test.cjs      # 通行密钥注册 → 五步标定 → 员工核款 → 到访偏好 → 档案
+node passkey-live-test.cjs                           # 默认 BASE=http://localhost:8099
+STAFF=<token> node flow-live-test.cjs                # 通行密钥注册 → 五步标定 → 员工核款 → 到访偏好 → 档案
+BASE=http://localhost:8102 STAFF=<token> node regression.cjs   # 修复包 35 项本地回归
 ```
 
 `passkey-live-test.cjs` 用 Chrome 虚拟认证器验证通行密钥注册、退出、再登录（注册后直接退出，所以再登录用可发现凭据）；`flow-live-test.cjs` 覆盖标定 5 组项目、预约资料、定金核对与银行转账、员工按发票核定金（错误金额被拒、重复幂等）、到访偏好保存、定制会员档案。每次运行需要全新数据库（本地启动命令：`SE_SITE_URL=http://localhost:8099 SE_WEBAUTHN_RP_ID=localhost`）。
@@ -142,5 +143,5 @@ SE_STAFF_TOKEN=<token> node flow-live-test.cjs      # 通行密钥注册 → 五
 - 医院名单取自公开网站，未确认合作关系、接诊资格或全部检查能力；`hospitals.json` 更新后需重新构建后端。
 - 银行收款账户通过 `SE_BANK_*` 配置，不在代码与页面中硬编码；转账核验目前由员工按发票手工核定，未接入银行对账。
 - SecondEvolution 国际神经图谱团队为服务角色，资质、合作关系、服务范围与联系方式需在正式上线前核实。
-- 身份凭据完全依赖 Google 或通行密钥：Google 客户端凭据目前在 systemd 中尚未配置，配置后需 `systemctl restart se`；`SE_STAFF_TOKEN` 未配置时员工核款路由 403。
+- 身份凭据完全依赖 Google 或通行密钥：Google OAuth 与通行密钥均已配置（`SE_GOOGLE_CLIENT_ID`/`SE_GOOGLE_CLIENT_SECRET` 与 `SE_WEBAUTHN_RP_ID=secondevolution.cn`）；`SE_STAFF_TOKEN` 未配置时员工核款路由 403，配置后需 `systemctl restart se`。
 - v14 的「仅为空白项填入示例」与模拟转账 / 模拟定金到账属于离线预览功能，生产构建已移除；标定联系资料与三问回答分离，回答仅保留在本次页面会话，不上传或持久化。

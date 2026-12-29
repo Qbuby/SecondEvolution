@@ -16,7 +16,7 @@ function PasskeyIcon(){
   <circle cx="19.95" cy="11.55" r="1.1" fill="currentColor" stroke="none"/>
  </svg>
 }
-export function AccessPanel({join,subject,lang,changeLanguage,closeAccess,useMode,art,t,authenticate,preview,working,error}){
+export function AccessPanel({join,subject,lang,changeLanguage,closeAccess,useMode,art,t,authenticate,preview,working,error,retry}){
  React.useLayoutEffect(()=>{
   const panel=document.getElementById('access')
   if(!window.ResizeObserver)return
@@ -32,6 +32,10 @@ export function AccessPanel({join,subject,lang,changeLanguage,closeAccess,useMod
    <button className="cross" aria-label={t('关闭','Close')} onClick={closeAccess}>×</button>
   </div>
   <h2 id="accessTitle" className="signature" tabIndex="-1"><span className="accessMark" dangerouslySetInnerHTML={{__html:art}}/><span className="accessID">ID</span></h2>
+  {retry?<div className="accessOptions">
+   <p className="requestReason" role="alert">{t('会员资料暂时无法载入，请重试。','Membership details could not be loaded. Please try again.')}</p>
+   <button className="authChoice passkey" data-retry-membership="" onClick={retry}>{t('重新载入','Reload')}</button>
+  </div>:<>
   <p className="requestReason">{subject||(join?t('注册后可查看 NeuraSilk、研究论文与标定安排。','Register to explore NeuraSilk, research and calibration.'):t('请使用注册时的方式登录。','Use the same method you used to register.'))}</p>
   <div className="accessModes" role="group" aria-label={t('会员身份','Membership')}>
    <button className="mode" aria-pressed={join} disabled={!!working} onClick={()=>useMode('join')}>{t('注册','Register')}</button>
@@ -46,6 +50,7 @@ export function AccessPanel({join,subject,lang,changeLanguage,closeAccess,useMod
    </button>
   </div>
   <p id="authNote" role="status" className={error?'authError':''}>{error||(working==='passkey'?t('请在设备上确认。取消后可以重试。','Confirm on your device. You may cancel and retry.'):t('使用通行密钥时，请在您的设备上确认。','For passkeys, confirm on your device.'))}</p>
+  </>}
   <button className="skipLogin" onClick={closeAccess}>{t('先读品牌理念','Read our philosophy first')}</button>
  </div>
 }

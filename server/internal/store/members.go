@@ -919,10 +919,24 @@ func (s *Store) CancelOrder(memberID, id string) (bool, error) {
 	return n == 1, err
 }
 
-// SetOrderCanopy updates the configured canopy of a pending order.
+// ErrOrderDecided is returned when an order is no longer awaiting payment and
+// therefore cannot be changed.
+var ErrOrderDecided = errors.New("order already decided")
+
+// SetOrderCanopy updates the configured canopy of a pending order. It reports
+// ErrOrderDecided when the order has already been confirmed or cancelled, so
+// callers never act on a stale state after another device or staff action.
 func (s *Store) SetOrderCanopy(memberID, id string, canopy int) error {
-	_, err := s.db.Exec(`UPDATE orders SET canopy = ? WHERE id = ? AND member_id = ? AND status = 'placed'`, canopy, id, memberID)
-	return err
+	res, err := s.db.Exec(`UPDATE orders SET canopy = ? WHERE id = ? AND member_id = ? AND status = 'placed'`, canopy, id, memberID)
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err != nil {
+		return err
+	} else if n == 0 {
+		return ErrOrderDecided
+	}
+	return nil
 }
 
 // MarkTransferNoticed records that the member reports having sent the transfer.

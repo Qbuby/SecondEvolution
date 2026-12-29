@@ -46,6 +46,7 @@ function Fabric({t,go,content,en}){
  </section>
 }
 export function Pod({t,n,content}){return <div className="frame" key={n} data-picture={n}><img src={mediaURL('canopies')} alt={t(['全景舱口','宽幅舱口','环形舱口','舱内视图'],['Panoramic','Wide','Circular','Interior'])[n]}/></div>}
+const fmt = n => Number(n||0).toLocaleString('en-US')
 function Product(d){
  const {t,en,go,canopy,setCanopy,owner,session,content}=d
  const p=content?.product||{},cp=p.capsule||{},ns=p.neurasilk||{},cal=p.calibration||{},tr=o=>(o&&(o[en?'en':'zh']||o.zh||''))||''
@@ -73,7 +74,7 @@ function Product(d){
  <div className="quote14"><div className="overline">NeuraSilk　 /　 {t('整套设备价格','Equipment set')}</div>
  <h2><small>{en?'CNY':'¥'}</small> {(d.content?.product?.priceCNY||0).toLocaleString('en-US')}</h2>
  <p>{t('含 NeuraSilk 与全维神经生命舱。','Includes NeuraSilk and the Omnidimensional Neural Life Capsule.')}</p>
- <div className="split14"><span>{t('设备定金','Deposit')}　10%</span><span>CNY 500,000</span></div><div className="split14"><span>{t('抵扣后余款','Balance')}</span><span>CNY 4,500,000</span></div>
+ <div className="split14"><span>{t('设备定金','Deposit')}　{(d.content?.product?.depositPercent||10)}%</span><span>CNY {fmt(Math.round((d.content?.product?.priceCNY||0)*(d.content?.product?.depositPercent||10)/100))}</span></div><div className="split14"><span>{t('抵扣后余款','Balance')}</span><span>CNY {fmt((d.content?.product?.priceCNY||0)-Math.round((d.content?.product?.priceCNY||0)*(d.content?.product?.depositPercent||10)/100))}</span></div>
  <Fees t={t} content={d.content} en={d.en}/>
  <p>{tr(d.content?.product?.calibration?.deliveryIntro)||t('定金到账后，标定团队将与您商定地点和日期，为您预约医院。检查项目由院方确定。','Once your deposit clears, our team will discuss dates and locations with you, then arrange the hospital visit. The hospital determines the examinations.')}</p>
  <button className="primary14" onClick={()=>go(target)}>{owner?t('查看到访进度','View visit status'):t('神经图谱标定','Neural Map Calibration')}　↗</button>

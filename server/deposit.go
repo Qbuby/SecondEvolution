@@ -170,7 +170,24 @@ func (s *apiServer) postOrder(w http.ResponseWriter, r *http.Request) {
 	// settled, never duplicated. Cancelled orders allow a fresh attempt.
 	if active, err := s.store.ActiveOrderForMember(m.ID); err == nil && active.ID != "" {
 		if active.Canopy != *in.Canopy {
-			_ = s.store.SetOrderCanopy(m.ID, active.ID, *in.Canopy)
+			if err := s.store.SetOrderCanopy(m.ID, active.ID, *in.Canopy); err != nil {
+				if errors.Is(err, store.ErrOrderDecided) {
+					// Another device or staff confirmed/cancelled the order between
+					// the read and this write: report the current state instead.
+					if fresh, ferr := s.store.OrderByID(m.ID, active.ID); ferr == nil {
+						out := map[string]any{"order": orderView(fresh), "me": s.memberView(m), "bank": s.bankView(), "existing": true}
+						if d, derr := s.store.DepositByOrder(m.ID, fresh.ID); derr == nil {
+							out["deposit"] = depositView(d)
+						}
+						apiOK(w, http.StatusOK, out)
+						return
+					}
+					apiError(w, http.StatusConflict, "order_decided", "the order can no longer be changed")
+					return
+				}
+				apiError(w, http.StatusInternalServerError, "storage_error", "could not update the order")
+				return
+			}
 			active.Canopy = *in.Canopy
 		}
 		out := map[string]any{"order": orderView(active), "me": s.memberView(m), "bank": s.bankView(), "existing": true}
@@ -248,10 +265,28 @@ func (s *apiServer) patchOrder(w http.ResponseWriter, r *http.Request, id string
 		return
 	}
 	if o.Status != "placed" {
-		apiError(w, http.StatusConflict, "order_decided", "the order can no longer be changed")
+		w.Header().Set("Cache-Control", "private, no-store")
+		writeJSON(w, http.StatusConflict, map[string]any{
+			"error": map[string]string{"code": "order_decided", "message": "the order can no longer be changed"},
+			"order": orderView(o),
+		})
 		return
 	}
 	if err := s.store.SetOrderCanopy(m.ID, id, *in.Canopy); err != nil {
+		if errors.Is(err, store.ErrOrderDecided) {
+			// The order changed state between the read and the write (another
+			// device or staff). Return both the conflict and the current order.
+			current := orderView(o)
+			if fresh, ferr := s.store.OrderByID(m.ID, id); ferr == nil {
+				current = orderView(fresh)
+			}
+			w.Header().Set("Cache-Control", "private, no-store")
+			writeJSON(w, http.StatusConflict, map[string]any{
+				"error": map[string]string{"code": "order_decided", "message": "the order can no longer be changed"},
+				"order": current,
+			})
+			return
+		}
 		apiError(w, http.StatusInternalServerError, "storage_error", "could not update the order")
 		return
 	}

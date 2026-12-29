@@ -156,8 +156,7 @@ export function Contact({en,t,session,owner,go}){
    </fieldset>
    </details>
    <details className="option14" ref={story}><summary id="ct-perspective">{t('关于进化','Your perspective')}<small>{t('三问 · 选填','Optional')}</small></summary>
-   <p className="ctNote">{t('请勿填写病史或检查结果。','Please leave out medical history and test results.')}</p>
-   <p className="ctNote">{t('这三问留给您在初次会谈前思考。请勿填写病史或检查结果。','These reflections are private unless you choose to share them. Please leave out medical history and test results.')}</p>
+   <p className="ctNote">{t('这三项回答仅在此页面暂存，刷新或退出后清除。请勿填写病史或检查结果。','Your three answers stay on this page until you reload or sign out. Please omit medical information.')}</p>
    <fieldset className="ctGrid ctStory" aria-labelledby="ct-perspective" disabled={busy}>
     {field('evolutionSince',t('您从何时开始渴望进化？','When did you first feel the desire to evolve?'),{maxLength:limits.evolutionSince,autoComplete:'off',placeholder:t('可以只写一个年龄，或一段经历。','A year, an age or a time in your life')})}
     {field('evolutionMoment',t('当时发生了什么？','What happened at the time?'),{maxLength:limits.evolutionMoment,rows:2,autoComplete:'off'})}

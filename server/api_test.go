@@ -549,6 +549,47 @@ func TestCancelOrderReleasesActiveOrder(t *testing.T) {
 	}
 }
 
+func TestOrderCanopyPatchConflictAfterStaffConfirm(t *testing.T) {
+	e := newTestEnv(t)
+	e.register("Race", "race@example.test")
+	status, out, _ := e.do(http.MethodPost, "/orders", map[string]any{"canopy": 0}, map[string]string{"Idempotency-Key": "race-order-0001"})
+	if status != http.StatusCreated {
+		t.Fatalf("order: %d %v", status, out)
+	}
+	orderID := out["order"].(map[string]any)["id"].(string)
+	inv := out["deposit"].(map[string]any)["invoice"].(string)
+	// A pending order can be changed.
+	status, out, _ = e.do(http.MethodPatch, "/orders/"+orderID, map[string]any{"canopy": 2}, nil)
+	if status != http.StatusOK || out["order"].(map[string]any)["canopy"].(float64) != 2 {
+		t.Fatalf("patch pending: %d %v", status, out)
+	}
+	// Staff verify the receipt (another device may have submitted the transfer).
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000, "ref": "BANK-RACE"})
+	if status != http.StatusOK {
+		t.Fatalf("confirm: %d %v", status, out)
+	}
+	// A stale device still thinks the order is placed and tries to change the
+	// canopy: the server must refuse with a conflict and report the confirmed
+	// order rather than silently succeeding or rewriting the paid order.
+	status, out, _ = e.do(http.MethodPatch, "/orders/"+orderID, map[string]any{"canopy": 1}, nil)
+	if status != http.StatusConflict || errCode(out) != "order_decided" {
+		t.Fatalf("patch after confirm must conflict: %d %v", status, out)
+	}
+	if o, ok := out["order"].(map[string]any); !ok || o["canopy"].(float64) != 2 || o["status"] != "confirmed" {
+		t.Fatalf("conflict should return the current confirmed order: %v", out)
+	}
+	// Re-posting a new order with a different canopy after confirmation must
+	// not alter the confirmed order either.
+	status, out, _ = e.do(http.MethodPost, "/orders", map[string]any{"canopy": 1}, map[string]string{"Idempotency-Key": "race-order-0002"})
+	if status != http.StatusOK || out["order"].(map[string]any)["canopy"].(float64) != 2 || out["order"].(map[string]any)["status"] != "confirmed" {
+		t.Fatalf("post after confirm must keep the confirmed order: %d %v", status, out)
+	}
+	status, out, _ = e.do(http.MethodGet, "/me", nil, nil)
+	if out["me"].(map[string]any)["tier"] != store.TierBespoke || out["me"].(map[string]any)["canopy"].(float64) != 2 {
+		t.Fatalf("member state changed by stale canopy update: %v", out)
+	}
+}
+
 func TestReservationsAndIsolation(t *testing.T) {
 	e := newTestEnv(t)
 	e.register("Owner", "owner@example.test")

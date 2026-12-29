@@ -4,24 +4,36 @@ export async function api(path, method = 'GET', body, extra) {
   const headers = {'X-SE-Request': 'web'};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   Object.assign(headers, extra || {});
-  const res = await fetch('/api/v1' + path, {
-    method,
-    credentials: 'same-origin',
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  let data = {};
-  try { data = await res.json(); } catch (_) {}
-  if (!res.ok) {
-    const e = new Error(data?.error?.message || ('HTTP ' + res.status));
-    e.code = data?.error?.code || '';
-    e.status = res.status;
-    throw e;
-  }
-  return data;
+  const timeout = new AbortController();
+  const timer = setTimeout(() => timeout.abort(), 18000);
+  try {
+    const res = await fetch('/api/v1' + path, {
+      method,
+      signal: timeout.signal,
+      credentials: 'same-origin',
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    let data = {};
+    if (res.status !== 204) {
+      try { data = await res.json(); }
+      catch {
+        if (res.ok) throw Object.assign(new Error('Invalid server response'), {code: 'invalid_response'});
+      }
+    }
+    if (!res.ok) {
+      const e = new Error(data?.error?.message || ('HTTP ' + res.status));
+      e.code = data?.error?.code || '';
+      e.status = res.status;
+      throw e;
+    }
+    return data;
+  } finally { clearTimeout(timer); }
 }
 
 const errorCopy = {
+  invalid_response: ['暂时无法确认操作结果，请刷新页面核对。', 'Refresh the page to check the result.'],
+  order_unverified: ['订单与所选配置不一致，请刷新后重新核对，暂勿汇款。', 'The order does not match your selection. Refresh and review it before paying.'],
   invalid_input: ['请检查填写的内容。', 'Please check the entered details.'],
   invalid_contact: ['请填写有效的邮箱、手机号或联系方式。', 'Enter a valid email address, phone number or messaging ID.'],
   contact_taken: ['该联系方式已注册，请直接登录。', 'This contact is already registered. Sign in instead.'],
@@ -45,7 +57,7 @@ export function describeError(t, e) {
   const c = errorCopy[e?.code];
   if (c) return t(c[0], c[1]);
   if (e?.status >= 500) return t('服务暂时不可用，请稍后再试。', 'The service is temporarily unavailable. Please try again later.');
-  return e?.message ? e.message : t('网络连接不稳定，请重试。', 'The connection is unstable. Please try again.');
+  return t('暂时无法确认操作结果，请刷新页面核对。', 'The result could not be confirmed. Refresh the page to check.');
 }
 
 export function mediaURL(id) {

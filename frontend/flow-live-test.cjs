@@ -3,7 +3,8 @@
 const {chromium}=require('playwright')
 const BASE=process.env.BASE||'http://localhost:8099'
 const out=process.env.SHOT||'../_migrate/v14-test/flow'
-const STAFF=process.env.STAFF||'dev-staff'
+const STAFF=process.env.STAFF||process.env.SE_STAFF_TOKEN
+if(!STAFF)throw new Error('Set STAFF to the local test staff token only')
 ;(async()=>{
  const b=await chromium.launch({headless:true,args:['--no-sandbox','--disable-gpu']})
  const ctx=await b.newContext({viewport:{width:1280,height:900},locale:'zh-CN'})

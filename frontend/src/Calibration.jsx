@@ -101,7 +101,7 @@ const Arrow = ({back}) => <svg aria-hidden="true" style={{transform: back ? 'rot
 const btn = (id, title, action, style = 'link', disabled = false) => <button type="button" data-nc={id} className={'ncButton ' + style} onClick={action} disabled={disabled}>{title}{style === 'primary' && <Arrow/>}</button>
 function Pair({label, children}) { return <div className="ncPair"><dt>{label}</dt><dd>{children}</dd></div> }
 
-export function Calibration({t, en, brand, session, owner, go, page, canopy, content, calibration, hospitals, order, deposit, bank, busy, onCreateOrder, onTransfer, onSavePreferences, onClearPreferences, onRefresh}) {
+export function Calibration({t, en, brand, session, owner, go, page, canopy, content, calibration, hospitals, order, deposit, bank, busy, actionError, dismissActionError, onCreateOrder, onTransfer, onSavePreferences, onClearPreferences, onRefresh}) {
   const p = content?.product || {}
   const cal = p.calibration || {}
   const images = p.images || {}
@@ -110,7 +110,8 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
   const pct = p.depositPercent || 10
   const depositAmount = deposit?.depositCNY ?? order?.depositCNY ?? Math.round(price * pct / 100)
   const balance = deposit?.balanceCNY ?? order?.balanceCNY ?? (price - depositAmount)
-  const pref = calibration?.preferences || null
+  const saved = calibration?.preferences
+  const pref = saved?.place || (saved?.month && saved.month !== 'any') ? saved : null
   const paid = Boolean(owner || deposit?.status === 'paid' || order?.status === 'confirmed')
   const scope = cal.scope || []
   const canopies = cal.canopies || []
@@ -151,6 +152,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
 
   function showBilling() { if(session)session.scopeSeen=true;go('contact') }
   function back() {
+    dismissActionError?.()
     if (step === 'pay') return setStep('bill')
     if (step === 'cancel') return setStep('saved')
     if (step === 'choose' && pref) { choose(pref.place || ''); setTime(pref.month || 'any'); return setStep('saved') }
@@ -163,10 +165,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
 
   async function startTransfer() {
     if (busy) return
-    if (!order) {
-      const ok = await onCreateOrder?.()
-      if (!ok) return
-    }
+    if (!await onCreateOrder?.()) return
     setStep('pay')
   }
   async function savePreferences() {
@@ -185,6 +184,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
     <button type="button" data-nc="contact-edit" onClick={() => go('contact')}>{session.contact ? t('修改', 'Edit') : t('查看与修改', 'View and edit')}</button>
   </div>
   const cost = <dl className="ncSummary">
+    {paid && deposit?.invoice && <Pair label={t('汇款附言', 'Transfer reference')}>{deposit.invoice}</Pair>}
     <Pair label={t('设备', 'Equipment')}>{equipmentName}</Pair>
     <Pair label={t('舱口配置', 'Canopy')}>{cut}</Pair>
     <Pair label={t('整套价格', 'Total')}>{amount(price)}</Pair>
@@ -209,6 +209,10 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
     <section className="ncContent">
       <div className="ncHead"><button type="button" className="ncBack" onClick={back} data-nc="back"><Arrow back/>{backLabel}</button><span>0{index + 1}　/　04</span></div>
       <ol className="ncSteps">{tabs.map((x, i) => <li key={i} aria-current={i === index ? 'step' : undefined} className={i <= index ? 'done' : ''}>{x}</li>)}</ol>
+      {actionError && <div className="ncServiceAlert" role="alert">
+        <span>{actionError}</span>
+        <button type="button" aria-label={t('关闭提示','Dismiss')} onClick={dismissActionError}>×</button>
+      </div>}
       <div className="ncPage" key={step}>
         <h2 ref={h} tabIndex={-1}>{step === 'contact' ? t('个人资料', 'Personal details') : title}</h2>
         {(isContact || step === 'contact') && <Contact {...{ en, t, session, owner, go }} />}
@@ -228,11 +232,11 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
           <Fees t={t} content={content} en={en}/>
           <div className="ncActions">{owner ? btn('visit', t('查看到访安排', 'View visit details'), () => go('visit'), 'primary')
             : btn('contact', session.contact ? t('核对个人资料', 'Review personal details') : t('填写个人资料', 'Add personal details'), showBilling, 'primary')}
-            {owner ? btn('bill', t('定金明细', 'Deposit summary'), showBilling)
-              : <span>{t('定金 10%', '10% deposit')}　{amount(depositAmount)}</span>}</div>
+            {owner ? btn('bill', t('定金明细', 'Deposit summary'), () => go('deposit'))
+              : <span>{t('定金 '+pct+'%', pct+'% deposit')}　{amount(depositAmount)}</span>}</div>
         </>}
         {['bill', 'pay'].includes(step) && <>
-          <div className="ncPrice">{amount(depositAmount)}<small>{t('定金 10%', '10% deposit')}</small></div>
+          <div className="ncPrice">{amount(depositAmount)}<small>{t('定金 '+pct+'%', pct+'% deposit')}</small></div>
           {step === 'bill' ? <>
             {cost}
             {contactLine}
@@ -250,13 +254,13 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
               {bank?.bankName && <Pair label={t('开户银行', 'Bank')}>{bank.bankName}</Pair>}
               {bank?.account && <Pair label={t('收款账号', 'Account')}>{bank.account}</Pair>}
               {bank?.swift && <Pair label="SWIFT">{bank.swift}</Pair>}
-              <Pair label={t('汇款附言', 'Transfer reference')}>{deposit?.invoice || order?.id?.slice(0, 12)?.toUpperCase() || '—'}</Pair>
+              <Pair label={t('汇款附言', 'Transfer reference')}>{deposit?.invoice || '—'}</Pair>
               <Pair label={t('应付定金', 'Deposit due')}>{amount(depositAmount)}</Pair>
               <Pair label={t('会员编号', 'Member ID')}>SE · {String(session?.memberNo || '').replace(/ · /g, '').slice(0, 8)} ··· {String(session?.memberNo || '').replace(/ · /g, '').slice(-4)}</Pair>
               <Pair label={t('结算币种', 'Currency')}>{t('人民币', 'CNY')}</Pair>
             </dl>
             {bank?.note && <p className="ncNote">{bank.note}</p>}
-            {!bank && <p className="ncNote">{t('请联系您的标定顾问获取收款账户，并在汇款附言中注明订单编号。', 'Ask your calibration adviser for the receiving account and quote your order reference in the transfer note.')}</p>}
+            {!bank && <p className="ncNote">{t('请联系标定顾问获取收款账户，并按上方所示填写汇款附言。', 'Ask your calibration adviser for the receiving account and quote your order reference in the transfer note.')}</p>}
             <p className="ncIntro">{paid ? t('定金已到账，您的账户已升级为定制会员。团队将主动联系您安排标定。', 'Your deposit has cleared and your membership is now Bespoke. Our team will contact you to arrange your calibration.') : t('完成银行转账后点击“我已转账”。财务核验到账后，您的账户将升级为定制会员，团队会主动联系您安排神经图谱标定。', 'After sending the transfer, choose “I have transferred”. Once finance verifies receipt, your membership becomes Bespoke and our team will contact you to arrange your calibration.')}</p>
             {paid ? <div className="ncActions">{btn('visit', t('查看到访安排', 'View visit details'), () => go('visit'), 'primary')}</div>
               : order?.transferNoticed || order?.status === 'confirmed'
