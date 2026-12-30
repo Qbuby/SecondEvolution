@@ -1,5 +1,5 @@
 import React,{useState,useRef,useEffect} from 'react'
-const labels=t=>({home:t('第二次进化','SecondEvolution'),neurasilk:'NeuraSilk',capsule:t('全维神经生命舱','Omnidimensional Neural Life Capsule'),commission:t('神经图谱标定','Neural Map Calibration'),partners:t('合作伙伴','Partners'),journal:t('新闻与论文','News & Papers'),private:t("会员档案","My membership")})
+const labels=t=>({home:t('第二次进化','SecondEvolution'),neurasilk:'NeuraSilk',capsule:t('全维神经生命舱','Omnidimensional Neural Life Capsule'),commission:t('神经图谱标定','Neural Map Calibration'),partners:t('合作伙伴','Partners'),journal:t('新闻与论文','News & Papers'),private:t("我的","My")})
 function Arrow({turn=0}){return <svg className="se-arr" style={{transform:'rotate('+turn+'deg)'}} viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13H23M15 5l8 8-8 8"/></svg>}
 const Wordmark=({brand})=><span className="signature" dangerouslySetInnerHTML={{__html:brand}}/>
 function BrandLink({d,close}){

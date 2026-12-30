@@ -282,7 +282,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
             <p className="ncNote">{pick(cal.copy?.visitNote) || t('医院名单仅供参考。我们会先向院方核实接诊条件、检查项目和可约日期，再与您确认行程。', 'Hospitals are shown for reference. We will check eligibility, examinations and dates with the hospital before confirming your itinerary with you.')}</p>
             <div className="ncActions">
               {hasPreference ? btn('save', t('保存到访偏好', 'Save preferences'), savePreferences, 'primary', busy)
-                : btn('account', t('会员档案', 'My membership'), () => go('private'), 'primary')}
+                : btn('account', t('我的', 'My'), () => go('private'), 'primary')}
               {pref ? btn('clear', t('清除偏好', 'Clear preferences'), () => setStep('cancel')) : btn('summary', t('定金明细', 'Deposit summary'), () => go('deposit'))}
             </div>
           </>}
@@ -295,7 +295,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
               <Pair label={t('设备定金', 'Deposit')}>{amount(depositAmount)} · {t('已到账', 'Received')}</Pair>
             </dl>
             <div className="ncActions">
-              {step === 'saved' && <>{btn('account', t('会员档案', 'My membership'), () => go('private'), 'primary')}{btn('edit', t('调整偏好', 'Edit preferences'), () => setStep('choose'))}{btn('clear', t('清除偏好', 'Clear preferences'), () => setStep('cancel'))}</>}
+              {step === 'saved' && <>{btn('account', t('我的', 'My'), () => go('private'), 'primary')}{btn('edit', t('调整偏好', 'Edit preferences'), () => setStep('choose'))}{btn('clear', t('清除偏好', 'Clear preferences'), () => setStep('cancel'))}</>}
               {step === 'cancel' && <>{btn('remove', t('确认清除', 'Clear preferences'), clearPreferences, 'primary', busy)}{btn('keep', t('保留偏好', 'Keep preferences'), () => setStep('saved'))}</>}
             </div>
           </>}

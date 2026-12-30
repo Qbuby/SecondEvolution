@@ -43,7 +43,7 @@ function Atlas({t,en,m,open,go,session,update}){
  const ts=instant(dates[offset],c.zone||'UTC',windows[slot])
  const when=r=>t(list[r.i].zh,list[r.i].en)+' · '+period(r.ts,list[r.i].zone)
  return <div className="area14 atlas14"><div className="globe14"><Globe focus={c} locations={list}/></div>
- <div className="station14"><button className="back14" onClick={()=>go('private')}>←　{t('会员档案','Membership')}</button>
+ <div className="station14"><button className="back14" onClick={()=>go('private')}>←　{t('我的','My')}</button>
  <div className="overline">{t('全维神经生命舱','Omnidimensional Neural Life Capsule')}　 /　 {t('规划中','Planned')}</div>
  <h1>{t('全球舱站','Locations')}</h1><p>{t('以下均为规划场景。预约以场地确认为准。','Planned locations. Bookings are confirmed by the venue.')}</p>
  {m.res&&<><Pair label={t('已选时段','Simulation')}>{when(m.res)}</Pair><button className="under14" onClick={cancelSession}>{t('取消本次入舱','Cancel session')}</button></>}
@@ -58,7 +58,7 @@ function Atlas({t,en,m,open,go,session,update}){
 }
 function Directory({t,en,go,m,open,people,seal}){
  const [tab,set]=useState(0)
- return <div className="area14 directory14"><button className="back14" onClick={()=>go('private')}>←　{t('会员档案','Membership')}</button>
+ return <div className="area14 directory14"><button className="back14" onClick={()=>go('private')}>←　{t('我的','My')}</button>
  <div className="overline">SecondEvolution　 /　 Members</div><h1>{t('会员名录','Member directory')}</h1>
  <p>{t('仅收录同意展示名片的定制会员。','Only members who opt in are listed.')}</p>
  <Choices options={t(['名录','收到的邀请','我发出的邀请'],['Directory','Received','Sent'])} choice={tab} onChange={set}/>
@@ -101,7 +101,7 @@ export function House(d){
  const refId=memberNo?'SE · '+memberNo.slice(0,8)+' ··· '+memberNo.slice(-4):'—'
  const level=owner?t('定制会员','Bespoke member'):t('注册会员','Registered member')
  const id=<button className="identity14" data-act="credential" onClick={()=>open('credential')}>{level}　　 {refId}　↗</button>
- const back=<button className="back14" onClick={()=>go('private')}>←　{t('返回会员档案','Back to membership')}</button>
+ const back=<button className="back14" onClick={()=>go('private')}>←　{t('返回我的','Back to My')}</button>
  const answer=()=>open('story',{...Object.fromEntries(arr.map(k=>[k,s.contact?.[k]||''])),consent:s.shareAnswers??false})
  const appointment=(d.hospitals||[]).find(x=>x.id===s.calibration?.preferences?.place)
  const preview='SecondEvolution ID'
@@ -167,7 +167,7 @@ export function House(d){
  {panel==='history'&&<><p>{t('首次训练记录完成后，您可在这里按日期回顾训练目标、穿戴条件和下一次会谈。','After your first session you can review goals, recording conditions and your next meeting here.')}</p><Pair label={t('记录','Sessions')}>0</Pair><Pair label={t('复核','Review')}>{t('首次记录后由团队安排','Arranged after the first session')}</Pair></>}
  {panel==='care'&&<><p>{t('交付后，请联系服务团队安排养护。','Contact your service team after delivery to arrange care.')}</p>{m.care&&<Pair label={t('保留时间','Saved')}>{new Date(m.care).toLocaleString(en?'en-GB':'zh-CN')}</Pair>}{false&&<Act click={()=>update({care:m.care?null:Date.now()})}>{m.care?t('撤回意向','Remove preference'):t('保留养护意向','Save preference')}</Act>}</>}
  {panel==='access'&&<><Pair label={t('预约资料','Visit details')}>{t('本人及标定团队','You and the team')}</Pair><Pair label={t('会谈问答','Reflections')}>{s.shareAnswers?t('允许会谈前阅读','Shared for preparation'):t('仅本人','Private')}</Pair><Pair label={t('名片','Profile')}>{scope[m.card?.scope||0]}</Pair><p>{t('训练记录拟在舱内加密保存。若需训练个人模型，我们会逐次说明记录范围、接收方和用途。您可停止后续使用。名片不包含问答、联系方式或训练记录。','The capsule is designed for local encrypted storage. Training a personal model requires separate consent. Profiles exclude answers, contact details and records.')}</p>{owner&&<Act click={answer}>{t('查看会谈问答','View reflections')}</Act>}</>}
- {panel==='booked'&&<><p>{t('入舱安排已确认','Session details')}</p><Act click={close}>{t('返回会员档案','Back to membership')}</Act></>}
+ {panel==='booked'&&<><p>{t('入舱安排已确认','Session details')}</p><Act click={close}>{t('返回我的','Back to My')}</Act></>}
  {panel==='slot'&&<><p>{t(list[a.i].zh,list[a.i].en)}　·　{t('规划中','Planned')}</p><Pair label={list[a.i].zone}>{period(a.ts,list[a.i].zone)}</Pair><Pair label={a.zone}>{period(a.ts,a.zone)}</Pair>
  <p>{t('站点仅需核对会员凭证、本次时段和舱口配置。个人问答、院方资料及训练记录均不随预约提供。','The location would receive a member credential, time and canopy configuration only. No reflections, hospital documents or training history.')}</p>
  <label className="consent14"><input type="checkbox" checked={!!a.checked} onChange={e=>edit({checked:e.target.checked})}/>{t('已核对时间及本次资料范围','I reviewed the time and details')}</label>
