@@ -228,7 +228,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
                 <p>{pick(row.note)}</p>
                 <p>{t('具体项目由院方与您确认。', 'You and the hospital agree on the specific examinations.')}</p></div>
             </div>)}</div>
-          <details className="ncTerms"><summary>{t('标定前后', 'Before and after calibration')}</summary><p>{t('会谈前，您可以回看自己的训练目标。到访后，院方负责解释检查结果。您可在会员档案中查阅团队安排的后续事项。', 'You can revisit your goals before the conversation. The hospital explains examination results. Your membership shows follow-up arrangements.')}</p></details>
+          <details className="ncTerms"><summary>{t('标定前后', 'Before and after calibration')}</summary><p>{t('会谈前，您可以回看自己的训练目标。到访后，院方负责解释检查结果。您可在「我的」中查阅团队安排的后续事项。', 'You can revisit your goals before the conversation. The hospital explains examination results. Your My page shows follow-up arrangements.')}</p></details>
           <Fees t={t} content={content} en={en}/>
           <div className="ncActions">{owner ? btn('visit', t('查看到访安排', 'View visit details'), () => go('visit'), 'primary')
             : btn('contact', session.contact ? t('核对个人资料', 'Review personal details') : t('填写个人资料', 'Add personal details'), showBilling, 'primary')}
@@ -240,7 +240,7 @@ export function Calibration({t, en, brand, session, owner, go, page, canopy, con
           {step === 'bill' ? <>
             {cost}
             {contactLine}
-            <p className="ncIntro">{owner ? t('您可在会员档案中查看神经图谱标定的到访安排。', 'View your Neural Map Calibration visit in your membership.') : pick(cal.copy?.billIntro) || t('定金计入设备总价。到账后，团队将主动联系您，按您的日程为您预约医院，确认检查项目、费用和到访时间。', 'Your deposit counts towards the equipment price. Once it clears, our team will contact you, arrange your hospital appointments and confirm the examinations, fees and dates with you.')}</p>
+            <p className="ncIntro">{owner ? t('您可在「我的」中查看神经图谱标定的到访安排。', 'View your Neural Map Calibration visit on your My page.') : pick(cal.copy?.billIntro) || t('定金计入设备总价。到账后，团队将主动联系您，按您的日程为您预约医院，确认检查项目、费用和到访时间。', 'Your deposit counts towards the equipment price. Once it clears, our team will contact you, arrange your hospital appointments and confirm the examinations, fees and dates with you.')}</p>
             <details className="ncTerms"><summary>{t('预约与隐私说明', 'Appointments and privacy')}</summary><p>{t('您可提前告知我们偏好的医院和月份，也可在团队联系您时再商定。确定接诊机构和数据用途后，我们会另行征求您对医学资料采集与使用的授权。', 'You can share your preferred hospital and month now or discuss them when we call. We will seek separate authorisation to collect and use medical information once the provider and purpose are clear.')}</p><p>{t('可选城市', 'Cities')}　{places.map(x => pick(x.city)).join(en ? ' · ' : '、')}</p></details>
             <div className="ncActions">
               {owner ? btn('visit', t('查看到访安排', 'View visit details'), () => go('visit'), 'primary')
