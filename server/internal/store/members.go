@@ -39,6 +39,7 @@ type Member struct {
 	Tier        string
 	Profile     string // JSON, shaped by the API layer
 	ContactJSON string // JSON calibration contact, owner only
+	RequestJSON string // JSON v18.4 calibration booking request, owner only
 	CreatedAt   time.Time
 	UpgradedAt  *time.Time
 }
@@ -190,7 +191,8 @@ CREATE TABLE IF NOT EXISTS members (
 	profile      TEXT NOT NULL DEFAULT '{}',
 	created_at   TEXT NOT NULL,
 	upgraded_at  TEXT,
-	calibration_contact TEXT NOT NULL DEFAULT ''
+	calibration_contact TEXT NOT NULL DEFAULT '',
+	booking_request TEXT NOT NULL DEFAULT '{}'
 );
 CREATE UNIQUE INDEX IF NOT EXISTS members_email_unique ON members (email) WHERE email <> '';
 CREATE TABLE IF NOT EXISTS challenges (
@@ -413,6 +415,9 @@ func migrateMembers(db *sql.DB) error {
 	if _, err := db.Exec(`ALTER TABLE members ADD COLUMN calibration_contact TEXT NOT NULL DEFAULT ''`); err != nil && !strings.Contains(err.Error(), "duplicate column name") {
 		return fmt.Errorf("migrate members contact: %w", err)
 	}
+	if _, err := db.Exec(`ALTER TABLE members ADD COLUMN booking_request TEXT NOT NULL DEFAULT '{}'`); err != nil && !strings.Contains(err.Error(), "duplicate column name") {
+		return fmt.Errorf("migrate members booking request: %w", err)
+	}
 	// Older databases declared email UNIQUE, which allows only one empty email.
 	// Rebuild the members table once so contact-only accounts can coexist.
 	if rebuild, err := membersNeedRebuild(db); err != nil {
@@ -544,10 +549,11 @@ func rebuildMembersTable(db *sql.DB) error {
 			profile      TEXT NOT NULL DEFAULT '{}',
 			created_at   TEXT NOT NULL,
 			upgraded_at  TEXT,
-			calibration_contact TEXT NOT NULL DEFAULT ''
+			calibration_contact TEXT NOT NULL DEFAULT '',
+			booking_request TEXT NOT NULL DEFAULT '{}'
 		)`,
-		`INSERT INTO members_new (id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact)
-		 SELECT id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact FROM members`,
+		`INSERT INTO members_new (id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact, booking_request)
+		 SELECT id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact, booking_request FROM members`,
 		`DROP TABLE members`,
 		`ALTER TABLE members_new RENAME TO members`,
 		`CREATE UNIQUE INDEX IF NOT EXISTS members_email_unique ON members (email) WHERE email <> ''`,
@@ -630,14 +636,14 @@ func (s *Store) MemberByContact(contact string) (Member, error) {
 	return m, err
 }
 
-const memberColumns = `id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact`
+const memberColumns = `id, member_no, email, display_name, tier, profile, created_at, upgraded_at, calibration_contact, booking_request`
 
 func scanMember(row interface{ Scan(...any) error }) (Member, error) {
 	var m Member
 	var created string
 	var upgraded sql.NullString
-	var contact string
-	if err := row.Scan(&m.ID, &m.MemberNo, &m.Email, &m.DisplayName, &m.Tier, &m.Profile, &created, &upgraded, &contact); err != nil {
+	var contact, request string
+	if err := row.Scan(&m.ID, &m.MemberNo, &m.Email, &m.DisplayName, &m.Tier, &m.Profile, &created, &upgraded, &contact, &request); err != nil {
 		return Member{}, err
 	}
 	m.CreatedAt = parseStamp(created)
@@ -646,6 +652,7 @@ func scanMember(row interface{ Scan(...any) error }) (Member, error) {
 		m.UpgradedAt = &t
 	}
 	m.ContactJSON = contact
+	m.RequestJSON = request
 	return m, nil
 }
 
@@ -694,6 +701,12 @@ func (s *Store) UpdateMemberProfile(id, profile string) error {
 // SaveCalibrationContact stores the owner's visit contact details as JSON.
 func (s *Store) SaveCalibrationContact(id, contact string) error {
 	_, err := s.db.Exec(`UPDATE members SET calibration_contact = ? WHERE id = ?`, contact, id)
+	return err
+}
+
+// SaveBookingRequest stores the owner's v18.4 calibration booking intent.
+func (s *Store) SaveBookingRequest(id, request string) error {
+	_, err := s.db.Exec(`UPDATE members SET booking_request = ? WHERE id = ?`, request, id)
 	return err
 }
 

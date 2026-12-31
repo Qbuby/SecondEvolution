@@ -19,11 +19,12 @@ import (
 var contentJSON []byte
 
 type editorialContent struct {
-	Product  productContent  `json:"product"`
-	Partners []partnerRecord `json:"partners"`
-	News     []journalRecord `json:"news"`
-	Papers   []journalRecord `json:"papers"`
-	Baseline map[string]any  `json:"baseline"`
+	Product   productContent  `json:"product"`
+	Partners  []partnerRecord `json:"partners"`
+	News      []journalRecord `json:"news"`
+	Papers    []journalRecord `json:"papers"`
+	Frontiers []frontierPaper `json:"frontiers"`
+	Baseline  map[string]any  `json:"baseline"`
 }
 
 type productContent struct {
@@ -66,6 +67,19 @@ type partnerRecord struct {
 	NewsID    string      `json:"newsId"`
 }
 
+type frontierPaper struct {
+	ID       string `json:"id"`
+	Topic    string `json:"topic"`
+	Year     int    `json:"year"`
+	Journal  string `json:"journal"`
+	Author   string `json:"author"`
+	Title    bic    `json:"title"`
+	DOI      string `json:"doi"`
+	URL      string `json:"url"`
+	Abstract bic    `json:"abstract"`
+	Date     string `json:"date,omitempty"`
+}
+
 type journalRecord struct {
 	ID         string      `json:"id"`
 	Kind       string      `json:"kind,omitempty"`
@@ -88,6 +102,7 @@ var linkHosts = map[string]bool{
 	"spiber.inc": true, "www.amsilk.com": true, "www.gaoxitech.com": true,
 	"www.heraeus.com": true, "nachrichten.idw-online.de": true, "canhealthnetwork.ca": true,
 	"pubmed.ncbi.nlm.nih.gov": true, "www.sciencedirect.com": true, "doi.org": true,
+	"proceedings.neurips.cc": true, "myanthealth.com": true,
 }
 
 func loadContent() error {
@@ -153,7 +168,20 @@ func validateContent() error {
 			return fmt.Errorf("paper %s: missing photo %s", p.ID, p.Photo.ID)
 		}
 	}
-	for _, id := range []string{"canopies", "cocoon", "commission", "neurasilk"} {
+	seenFrontier := map[string]bool{}
+	for _, p := range siteContent.Frontiers {
+		if p.ID == "" || seenFrontier[p.ID] || p.Title["zh"] == "" || p.Title["en"] == "" {
+			return fmt.Errorf("invalid frontier paper %q", p.ID)
+		}
+		seenFrontier[p.ID] = true
+		if err := check(p.ID, p.URL); err != nil {
+			return err
+		}
+	}
+	if len(siteContent.Frontiers) < 70 {
+		return fmt.Errorf("expected ~72 frontier papers, got %d", len(siteContent.Frontiers))
+	}
+	for _, id := range []string{"canopies", "cocoon", "commission", "neurasilk", "visor"} {
 		if _, ok := mediaBytes(id); !ok {
 			return fmt.Errorf("missing product image %s", id)
 		}

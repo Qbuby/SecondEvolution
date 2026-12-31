@@ -1,5 +1,5 @@
-import {Navigation,Manifesto} from './Public.jsx';
-let Exhibit,House;
+import {createElement as h} from 'react';
+let House,Exhibit;
 import {createElement} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
@@ -8,8 +8,26 @@ import './styles.css';
 import './gallery.css';
 import './access.css';
 import './v14.css';
+import './v18/base.css';
+import './v18/exhibition.css';
+import './v18/navigation.css';
+import './v18/partner-mobile.css';
+import {Header,Film,Field,Material,Capsule} from './v18/Exhibition.jsx';
+import {Booking,stageFor,safeStep} from './v18/Booking.jsx';
+import {JournalSection} from './v18/JournalReader.jsx';
+import {Partners} from './v18/Partners.jsx';
 import {api, describeError} from './api.js'
 import {previewAuth,signInWith,authMessage,hasPreview,endSession,currentMember,failure} from './auth.js'
+function Pod18({t,n}){return h('div',{className:'frame',key:n,'data-picture':n},h('img',{src:'/api/v1/media/canopies',alt:t(['全景舱口','宽幅舱口','环形舱口','舱内视图'],['Panoramic','Wide','Circular','Interior'])[n]}))}
+function Exhibit18(d){
+ if(['contact','atelier','visit','review','letter','terms','commission'].includes(d.page))return h(Booking,{...d,siteContent:d.content,session:d.session,canopy:d.canopy,places:Array.isArray(d.hospitals)?d.hospitals:[],groups:Array.isArray(scopeGroups)&&scopeGroups.length?scopeGroups.map(row=>Array.isArray(row)?row.map(c=>c&&typeof c==='object'?(c.zh||c.en||''):c):[]):[['标定范围','Calibration scope','检查示例','Examples']],actionError:d.actionError,dismissActionError:d.dismissActionError,onSaveBooking})
+ if(['partners'].includes(d.page))return h(Partners,{...d})
+ if(['journal','papers'].includes(d.page))return h(JournalSection,{...d,papers:frontiers})
+ if(d.page==='capsule')return h(Capsule,{...d,Pod:Pod18})
+ if(d.page==='neurasilk')return h(Material,{...d,image:d.textile,rows:(d.content?.product?.textile?.rows||[]).map(r=>({...r,title:[r.title.zh,r.title.en],note:[r.note.zh,r.note.en]}))})
+ if(d.page==='membrane'||d.page==='home')return h(Field,{...d,Pod:Pod18})
+ return null
+}
 const $=s=>document.querySelector(s),every=s=>Array.from(document.querySelectorAll(s));
 let en=false, canopy=0, inner=false;
 const t=(zh,eng)=>en?eng:zh;
@@ -18,29 +36,31 @@ const visibleMotion=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').m
 const mainProduct=$('#product'),exhibit=$('#exhibit');
 const publicRoot=createRoot($('#manifesto')),navRoot=createRoot($('#navroot')),stageRoot=createRoot(exhibit);
 function applyLanguage(){document.documentElement.lang=en?'en':'zh-CN'}
-const pageRoute=()=>{const id=location.hash.slice(1);return ({'':'home',calibration:'commission',assessment:'visit',opening:'home',about:'home',cocoon:'neurasilk',product:'neurasilk',members:'private',press:'journal',research:'papers'})[id]||id};
-const allowed=['contact','deposit','baseline','visit','home','neurasilk','capsule','commission','journal','papers','partners','private','circle','atlas'];
+const pageRoute=()=>{const id=location.hash.slice(1);return ({'':'home',calibration:'commission',baseline:'commission',deposit:'commission',assessment:'visit',opening:'home',about:'home',interface:'membrane',cocoon:'membrane',product:'membrane',textile:'neurasilk',members:'private',press:'journal',research:'papers'})[id]||id};
+const allowed=['contact','atelier','review','letter','terms','visit','home','membrane','capsule','neurasilk','commission','journal','papers','partners','private','circle','atlas'];
 function props(){
  return {t,en,brand,seal,contactSeal:pageRoute()==='contact'?seal(0,true):null,logged,session,owner:isOwner(),page:pageRoute(),go:goRoute,
  content:siteContent,calibration:session?.calibration||null,hospitals,order:currentOrder,deposit:depositInfo,bank:bankInfo,busy,actionError:actionError?describeError(t,actionError):"",
+ frontiers:frontiers,groups:scopeGroups,requestState:requestState,onSaveBooking,
  dismissActionError:()=>{actionError=null;paint()},
  openStory:newsId=>{history.pushState({plateId:newsId},'','#journal');renderEdition(true)},
  onCreateOrder,onTransfer,onRefresh,onSavePreferences,onClearPreferences,
  login:()=>openAccess(),logout:signOut,
  language:()=>{en=!en;applyLanguage();paint();},
- canopy,setCanopy:n=>{if(isOwner())return;canopy=n;session.canopy=n;paint()},confirmDeposit};
+ canopy,setCanopy:n=>{if(!session)return;canopy=n;session.canopy=n;paint()},confirmDeposit,
+ visor:'/api/v1/media/visor',textile:'/api/v1/media/neurasilk'};
 }
 function paint(){
  const d=props();
  document.title=TAB_TITLE;
  flushSync(()=>{
-  navRoot.render(createElement(Navigation,d));
+  navRoot.render(createElement(Header,{...d,brand:brand}));
   houseRoot.render(current&&logged?createElement(House,{...d,key:current}):null);
-  publicRoot.render(!mainProduct.hidden?createElement(Manifesto,d):null);
-  stageRoot.render(!exhibit.hidden&&logged?createElement(Exhibit,{...d,key:d.page}):null);
+  publicRoot.render(!mainProduct.hidden?createElement(Film,{...d,brand:brand}):null);
+  stageRoot.render(!exhibit.hidden&&logged&&Exhibit?createElement(Exhibit,{...d,key:['contact','atelier','visit','review','letter','terms','commission'].includes(d.page)?'booking':d.page}):null);
  });
 }
-const flow=['home','neurasilk','capsule','commission']
+const flow=['home','membrane','capsule','neurasilk','commission']
 let smoothNext=false
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 function renderEdition(focus){
@@ -51,7 +71,7 @@ function renderEdition(focus){
  if(dialog.open)closeAccess();
  
  if(view==='deposit'&&isOwner()&&history.state?.settling){history.replaceState(null,'','#visit');view='visit'}
- if(!previewAuth&&!logged&&view!=='home'){
+ if(!logged&&view!=='home'){
   history.replaceState(null,'','#home');renderEdition(false);openAccess({next:view});return;
  }
  if(!allowed.includes(view)){history.replaceState(null,'','#home');view='home'}
@@ -61,22 +81,19 @@ function renderEdition(focus){
  if(!isOwner()&&['circle','atlas'].includes(view)){
   history.replaceState(null,'','#private');renderEdition(false);return;
  }
- if(!isOwner()&&view==='visit'){
-  history.replaceState(null,'','#baseline');view='baseline'
- }
  current=['private','circle','atlas'].includes(view)?view:'';
  house.hidden=!current;
  
  document.body.classList.toggle('inhouse',!!current);
- mainProduct.hidden=!!current||!flow.includes(view)
+ mainProduct.hidden=!!current||!flow.includes(view)&&view!=='membrane'
  exhibit.hidden=!!current||!logged
  document.documentElement.dataset.view=view
  if(mainProduct.hidden)$('#motion').pause();else if(visibleMotion()&&$('#motion').src)$('#motion').play().catch(()=>{});
  
  paint()
- const dest=!mainProduct.hidden&&view!=='home'?document.querySelector('[data-location="'+view+'"]'):null
+ const dest=!mainProduct.hidden&&view!=='home'?document.querySelector('[data-location="'+view+'"]')||(view==='membrane'?document.querySelector('#field18'):null):null
  const saved=history.state?.productY
- const top=!mainProduct.hidden&&Number.isFinite(saved)?saved:dest?dest.getBoundingClientRect().top+scrollY-$('.se-top').offsetHeight:0
+ const top=!mainProduct.hidden&&Number.isFinite(saved)?saved:dest?dest.getBoundingClientRect().top+scrollY-($('.mast18')||document.body).offsetHeight:0
  window.scrollTo({top,behavior:smooth?'smooth':'instant'})
  updateScroll()
 }
@@ -111,7 +128,8 @@ let current='',logged=false;
 async function setMember(user,signal){
  const bits=await import('./Members.jsx')
  if(signal?.aborted)throw new Error('canceled')
- Exhibit=bits.Exhibit;House=bits.House
+ House=bits.House;Exhibit=Exhibit18
+
  session=user
  session.profile??={}
  session.order??=previewAuth?'NS-'+crypto.getRandomValues(new Uint32Array(2)).join('').slice(0,12):''
@@ -129,7 +147,7 @@ function seal(n=0,full=false){
 }
 const dialog=$('#access'),mountNode=$('#account-root')
 let session=null, continuation=null, formMode='login',activeAuth=null,method='',feedback='',nameInput='',contactInput=''
-let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false,actionError=null
+let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false,actionError=null,frontiers=[],scopeGroups=[],requestState={}
 const isOwner=()=>session?.tier==='bespoke';
 const level=()=>isOwner()?t('定制会员','Bespoke member'):t('注册会员','Registered member');
 function normalizeMember(me){
@@ -139,7 +157,7 @@ function normalizeMember(me){
    (credential?'SE · '+credential.slice(0,8):'SecondEvolution'):me.displayName
  return {id,tier:me?.tier,displayName,memberNo:me?.memberNo||'',
   contact:me?.visitContact||null,profile:me?.profile&&typeof me.profile==='object'?me.profile:{},
-  canopy:Number.isInteger(me?.canopy)?me.canopy:0,calibration:me?.calibration||null,capabilities:me?.capabilities||{}}
+  canopy:Number.isInteger(me?.canopy)?me.canopy:0,calibration:me?.calibration||null,capabilities:me?.capabilities||{},booking:me?.booking||null}
 }
 function applyProfile(me){
  if(!me)return
@@ -155,7 +173,9 @@ function applyProfile(me){
  }
  for(const k of ['scopeSeen','shareAnswers','reviewing'])if(k in prev)next[k]=prev[k]
  session=next
- canopy=session.canopy
+ requestState={...JSON.parse(JSON.stringify(next.booking||{})),contact:next.contact,scopeSeen:!!next.booking?.scopeSeen}
+ canopy=Number.isInteger(next.canopy)?next.canopy:0
+ session.booking={...JSON.parse(JSON.stringify(session.booking||{})),...requestState}
 }
 function restoreOrder(orders){
  const list=orders?.orders||[]
@@ -167,11 +187,14 @@ function restoreOrder(orders){
 async function fetchProtected(signal){
  const [c,h,me,orders]=await Promise.all([api('/content'),api('/calibration/hospitals'),api('/me'),api('/orders')])
  if(signal?.aborted)throw new Error('canceled')
- if(!c.content?.product?.priceCNY||!Array.isArray(h.hospitals)||!me.me?.id||!Array.isArray(orders.orders))throw new Error('unavailable')
+  if(!c.content?.product?.priceCNY||!Array.isArray(h.hospitals)||!me.me?.id||!Array.isArray(orders.orders))throw new Error('unavailable')
  siteContent=c.content
+ frontiers=c.content?.frontiers||[]
+ scopeGroups=(c.content?.product?.calibration?.scope||[]).map(x=>[x.group,x.systems,x.example])
  hospitals=h.hospitals||[]
  bankInfo=me.bank||null
  applyProfile(me.me)
+ requestState={...JSON.parse(JSON.stringify(session.booking||{})),contact:session.contact,scopeSeen:!!session.booking?.scopeSeen}
  restoreOrder(orders)
  if(isOwner()){
   const [ds,ev,mem,inv,res]=await Promise.all([api('/destinations'),api('/events'),api('/members'),api('/invitations'),api('/reservations')])
@@ -262,6 +285,17 @@ async function onClearPreferences(){
  }catch(e){actionError=e;return false}
  finally{busy=false;paint()}
 }
+async function onSaveBooking(patch){
+ if(!logged)return false
+ actionError=null;busy=true;paint()
+ try{
+  const data=await api('/me/booking','PUT',patch)
+  requestState={...requestState,...(data.booking||{}),contact:session.contact}
+  session.booking=requestState
+  return true
+ }catch(e){actionError=e;return false}
+ finally{busy=false;paint()}
+}
 function goRoute(where){
  if(where==='papers'&&!mainProduct.hidden)history.replaceState({...history.state,productY:scrollY},'')
 
@@ -309,9 +343,9 @@ async function authenticate(provider){
   if(controller!==activeAuth||!dialog.open||controller.signal.aborted)return
   logged=true
   closeAccess()
-  goRoute(to==='home'?(isOwner()?'private':'neurasilk'):to)
+  goRoute(to==='home'?'membrane':to)
  }catch(e){
-  if(activeAuth===controller)feedback=authenticated?'restore':failure(e)
+if(activeAuth===controller)feedback=authenticated?'restore':failure(e)
  }finally{
   clearTimeout(timeout)
   if(activeAuth===controller){activeAuth=null;method='';drawLogin()}
@@ -357,7 +391,7 @@ async function startMembership(){
     await setMember(user);session.method='SecondEvolution ID'
     await fetchProtected();logged=true
    }
-  }catch{
+  }catch(e){
    session=null;logged=false;reason='restore'
   }
  }

@@ -1,11 +1,12 @@
 {
   "product": {
-    "priceCNY": 5000000,
+    "priceCNY": 7000000,
     "images": {
       "canopies": "/api/v1/media/canopies",
       "cocoon": "/api/v1/media/cocoon",
       "commission": "/api/v1/media/commission",
-      "neurasilk": "/api/v1/media/neurasilk"
+      "neurasilk": "/api/v1/media/neurasilk",
+      "visor": "/api/v1/media/visor"
     },
     "neurasilk": {
       "overline": {
@@ -55,60 +56,61 @@
       }
     },
     "capsule": {
-      "overline": "SecondEvolution",
       "title": {
         "zh": "全维神经生命舱",
         "en": "Omnidimensional Neural Life Capsule"
       },
-      "p": {
-        "zh": "每次训练的记录均在舱内加密保存。哪些记录可用于训练个人模型，由您决定。",
-        "en": "The capsule encrypts each training record and stores it locally. You decide which records may be used to train your personal model."
+      "eyebrow": {
+        "zh": "02　/　舱体造型定制",
+        "en": "02　/　Bespoke capsule design"
       },
-      "alt": {
-        "zh": "全维神经生命舱",
-        "en": "Omnidimensional Neural Life Capsule"
+      "intro": {
+        "zh": "舱体轮廓与舱罩弧度均按您的偏好设计。三种舱口仅作造型参考。",
+        "en": "We shape the shell and canopy to your preferences. The three canopy designs are shown for reference."
       },
-      "choices": [
+      "openings": [
         {
-          "value": 2,
-          "label": {
-            "zh": "环形舱口",
-            "en": "Circular"
-          }
+          "zh": "环形舱口",
+          "en": "Circular"
         },
         {
-          "value": 1,
-          "label": {
-            "zh": "宽幅舱口",
-            "en": "Wide"
-          }
+          "zh": "宽幅舱口",
+          "en": "Wide"
         },
         {
-          "value": 0,
-          "label": {
-            "zh": "全景舱口",
-            "en": "Panoramic"
-          }
+          "zh": "全景舱口",
+          "en": "Panoramic"
         },
         {
-          "value": 3,
-          "label": {
-            "zh": "舱内视图",
-            "en": "Interior"
-          }
+          "zh": "舱内空间",
+          "en": "Interior"
         }
       ],
-      "interiorIntro": {
-        "zh": "穿上 NeuraSilk，在舱内进行个人训练。",
-        "en": "A personal space for training in NeuraSilk."
+      "openingText": [
+        {
+          "zh": "头部上方保留一处环形开口，舱罩沿身体两侧向足端收拢。",
+          "en": "A circular opening above the head, with the shell tapering towards the feet."
+        },
+        {
+          "zh": "开口延伸至上身。头肩处视野开阔，下半部由舱罩覆盖。",
+          "en": "A wider opening frames the head and shoulders. The shell covers the lower body."
+        },
+        {
+          "zh": "舱罩从头部延伸至足端，躺下后仍有完整的上方视野。",
+          "en": "The canopy extends from head to foot, with a full overhead view."
+        },
+        {
+          "zh": "图示采用开放式舱底，肩、髋与膝部均预留翻身空间。舱内净宽与净高待实测。",
+          "en": "The illustrated base is open at the sides. Clearance at the shoulders, hips and knees is subject to testing."
+        }
+      ],
+      "encrypted": {
+        "zh": "按设计，训练记录在舱内加密保存。如需用于训练个人 AI 模型，我们会另行征得您的同意。",
+        "en": "The design calls for locally encrypted session records and separate consent before training a personal AI model."
       },
-      "spaceNote": {
-        "zh": "侧卧与翻身所需的肩、髋、膝部空间尚待实测。图为设计示意。下单前需核定舱内净宽、舱盖开启高度、入户通道及供电条件。",
-        "en": "Room to turn at the shoulders, hips and knees is subject to measurement. Interior clearance, canopy travel, access and electrical requirements need confirmation before ordering."
-      },
-      "firstSession": {
-        "zh": "首次入舱前，团队会协助您穿好 NeuraSilk，确认电极位置。您将先熟悉如何进出舱、开始训练和随时中止。具体操作以最终设备说明为准。",
-        "en": "Before your first session the team reviews garment fit, entry, exit and how to stop a session with you."
+      "space": {
+        "zh": "舱体设计为肩、髋与膝部留出改变卧姿的空间。",
+        "en": "The interior is designed to leave space for the shoulders, hips and knees as you turn."
       }
     },
     "calibration": {
@@ -161,12 +163,8 @@
             "en": "Central and peripheral nervous systems, sensory function"
           },
           "example": {
-            "zh": "脑电节律、神经传导速度、感觉诱发电位",
+            "zh": "脑电图、神经传导检查、感觉诱发电位检查",
             "en": "EEG rhythms, nerve conduction velocity and sensory evoked potentials"
-          },
-          "note": {
-            "zh": "可与院方讨论哪些信号适合用作个人参照。",
-            "en": "Discuss with the hospital which signals may provide a personal reference."
           }
         },
         {
@@ -181,10 +179,6 @@
           "example": {
             "zh": "免疫球蛋白浓度、甲状腺激素水平、肝功能指标",
             "en": "Immunoglobulin concentrations, thyroid hormone levels and liver function markers"
-          },
-          "note": {
-            "zh": "先由院方判断是否与本次标定有关。",
-            "en": "The hospital decides whether these areas are relevant."
           }
         },
         {
@@ -199,10 +193,6 @@
           "example": {
             "zh": "心电活动、血细胞计数、肺活量",
             "en": "Cardiac electrical activity, blood cell counts and vital capacity"
-          },
-          "note": {
-            "zh": "由院方判断入舱前是否需了解心肺情况。",
-            "en": "The hospital decides whether a cardiopulmonary review is appropriate."
           }
         },
         {
@@ -217,10 +207,6 @@
           "example": {
             "zh": "关节活动度、肌电活动、皮肤屏障功能",
             "en": "Joint range of motion, muscle electrical activity and skin barrier function"
-          },
-          "note": {
-            "zh": "穿戴和进出舱的安排需考虑活动范围与皮肤接触。",
-            "en": "Mobility and skin contact inform dressing and access."
           }
         },
         {
@@ -235,21 +221,17 @@
           "example": {
             "zh": "肾功能指标、生殖激素水平",
             "en": "Kidney function markers and reproductive hormone levels"
-          },
-          "note": {
-            "zh": "仅在院方认为有必要、且您另行同意时讨论。",
-            "en": "Discuss only if the hospital advises it and you separately consent."
           }
         }
       ],
       "copy": {
         "scopeIntro": {
-          "zh": "我们先与您讨论训练目标，再与院方确认检查安排。预约时无需提供病历或检查报告。",
-          "en": "We discuss your training goals before coordinating examinations with the hospital. You do not need to provide medical records or test results."
+          "zh": "同一个人，在不同时间、不同状态下，神经活动也会变化。标定从建立您的个人基线开始。哪些信号值得长期观察，由您与接诊团队在会谈中讨论。",
+          "en": "Neural activity varies even within the same person. Calibration begins with a personal baseline. Your first conversation with the clinical team explores which signals are worth following over time."
         },
         "scopeNote": {
-          "zh": "可能涉及的检查由接诊团队根据需要确定。以下仅供了解，无需填写。",
-          "en": "The treating team determines which examinations, if any, apply. Nothing to fill in here."
+          "zh": "以上为可能涉及的项目。预约阶段无需填写病史或上传检查报告。",
+          "en": "These are examples. No medical history or test reports are needed to request a visit."
         },
         "billIntro": {
           "zh": "定金计入设备总价。到账后，团队将主动联系您，按您的日程为您预约医院，确认检查项目、费用和到访时间。",
@@ -330,7 +312,170 @@
           "en": "Duration and pricing for training support, reviews, maintenance and other locations require written confirmation."
         }
       }
-    ]
+    ],
+    "membrane": {
+      "title": {
+        "zh": "全维神经传感膜",
+        "en": "Omnidimensional Neural Sensing Membrane"
+      },
+      "eyebrow": {
+        "zh": "穿戴设计　·　概念产品",
+        "en": "Wearable concept"
+      },
+      "subtitle": {
+        "zh": "全身穿戴式脑机接口",
+        "en": "A wearable brain–computer interface"
+      },
+      "body": [
+        {
+          "zh": "传感膜以 NeuraSilk 为贴肤材料。织入其中的电极阵列与柔性电路构成全身生物电感知界面，用于同步记录头皮脑电及躯干、四肢的体表电位。",
+          "en": "NeuraSilk lines the membrane where it meets the skin. Electrodes and flexible circuits woven into the material form a whole-body bioelectric interface, designed to record scalp EEG and surface potentials on the torso and limbs simultaneously."
+        },
+        {
+          "zh": "传感膜的轮廓与全维神经生命舱的造型，均为您单独设计。",
+          "en": "The contours of the membrane and the form of the capsule are drawn individually for you."
+        },
+        {
+          "zh": "在舱内训练时，我们结合脑电与体表电位的变化，研究适合您的训练方式。",
+          "en": "During training in the capsule, we study changes in scalp and body surface potentials to explore which methods suit you."
+        }
+      ],
+      "alt": {
+        "zh": "全维神经传感膜面罩设计",
+        "en": "Visor of the Omnidimensional Neural Sensing Membrane"
+      },
+      "portals": {
+        "material": "neurasilk",
+        "capsule": "capsule"
+      }
+    },
+    "textile": {
+      "title": "NeuraSilk",
+      "eyebrow": {
+        "zh": "03　/　生物电子材料",
+        "en": "03　/　Bioelectronic material"
+      },
+      "headline": {
+        "zh": "织物电极与柔性电路",
+        "en": "Textile Electrodes and Flexible Circuits"
+      },
+      "lead": {
+        "zh": "NeuraSilk 是为全维神经传感膜设计的复合材料。导电纱线与重组蛋白纤维交织，沿膜面延伸形成柔性线路，在信号采集区密织成贴肤电极。",
+        "en": "NeuraSilk is a composite textile designed for the Omnidimensional Neural Sensing Membrane. Conductive yarn runs through a fabric of recombinant protein fibres, forming flexible circuits. At each sensing site, the same yarn is knitted more densely to form an electrode against the skin."
+      },
+      "alt": {
+        "zh": "NeuraSilk 织物中的电极与导电线路概念图",
+        "en": "Concept illustration of an electrode and conductive paths in NeuraSilk"
+      },
+      "illustration": {
+        "zh": "结构示意",
+        "en": "Concept illustration"
+      },
+      "rows": [
+        {
+          "title": {
+            "zh": "重组蛋白纤维",
+            "en": "Recombinant protein fibres"
+          },
+          "note": {
+            "zh": "将精密发酵制得的蛋白质纺成细丝，再织成柔软的贴肤层。",
+            "en": "Proteins made by precision fermentation are spun into fine filaments for the soft fabric next to the skin."
+          },
+          "sources": [
+            [
+              "Spiber",
+              "日本",
+              "Japan",
+              "Brewed Protein™ 蛋白纤维",
+              "Brewed Protein™ fibres",
+              "https://spiber.inc/en/news/announcing-new-strategic-partnerships-with-manifattura-sesia-and-achille-pinto-to-expand-brewed-protein-fiber-integration-in-europe"
+            ],
+            [
+              "AMSilk",
+              "德国",
+              "Germany",
+              "生物工程丝蛋白纱线",
+              "Engineered silk protein yarns",
+              "https://www.amsilk.com/"
+            ]
+          ],
+          "paper": [
+            "asakura",
+            "丝蛋白纤维与水分",
+            "Moisture and silk proteins",
+            "https://doi.org/10.1021/acs.macromol.7b01862"
+          ]
+        },
+        {
+          "title": {
+            "zh": "导电复合纱线",
+            "en": "Conductive composite yarns"
+          },
+          "note": {
+            "zh": "还原氧化石墨烯在纱线中形成导电通路。电极与皮肤接触的一面，覆以导电聚合物。",
+            "en": "Reduced graphene oxide gives the yarn a conductive path through the fabric. A conductive polymer coats the skin-facing surface of the electrode."
+          },
+          "sources": [
+            [
+              "高烯科技",
+              "中国",
+              "China",
+              "单层氧化石墨烯与纤维成形",
+              "Single-layer graphene oxide and fibre formation",
+              "https://www.gaoxitech.com/news_cont_449.html"
+            ],
+            [
+              "Heraeus",
+              "德国",
+              "Germany",
+              "Clevios™ 导电聚合物在丝纤维上的应用",
+              "Clevios™ conductive polymer on silk fibres",
+              "https://www.heraeus.com/en/news-and-stories/conductive-polymers-make-sportswear-smart/"
+            ]
+          ],
+          "paper": [
+            "gunnarsson",
+            "织物电极与导电线路",
+            "Textile electrodes and conductive paths",
+            "https://pubmed.ncbi.nlm.nih.gov/37833440/"
+          ]
+        },
+        {
+          "title": {
+            "zh": "电极–皮肤界面",
+            "en": "The electrode–skin interface"
+          },
+          "note": {
+            "zh": "通过分区针织调节电极的贴合压力，考察呼吸、翻身与出汗对接触阻抗的影响。",
+            "en": "Zoned knitting tunes the pressure at each electrode. A key test is how breathing, movement and perspiration affect contact impedance."
+          },
+          "sources": [
+            [
+              "Schoeller",
+              "瑞士",
+              "Switzerland",
+              "功能织物的热量与水分传递",
+              "Heat and moisture transport in textiles",
+              "https://nachrichten.idw-online.de/2014/04/14/spacetex-project-takes-functional-textiles-into-outer-space"
+            ],
+            [
+              "Myant",
+              "加拿大",
+              "Canada",
+              "将心电传感器织入胸带",
+              "ECG sensors knitted into a chest band",
+              "https://myanthealth.com/connected-care/"
+            ]
+          ],
+          "paper": [
+            "hajra",
+            "织物电极记录头皮脑电",
+            "Scalp EEG with textile electrodes",
+            "https://pubmed.ncbi.nlm.nih.gov/41094901/"
+          ]
+        }
+      ]
+    }
   },
   "partners": [
     {
@@ -539,10 +684,9 @@
         "zh": "AMSilk",
         "en": "AMSilk"
       },
+      "year": "",
       "sourceNote": {},
       "date": "2026.08.04",
-      "year": "",
-      "author": {},
       "title": {
         "zh": "巴黎世家第 55 季高定系列的茧形晚礼服",
         "en": "A cocoon gown for Balenciaga’s 55th Couture Collection"
@@ -555,9 +699,9 @@
         "zh": "巴黎世家将 AMSilk 的生物工程丝蛋白纱线与其他纤维混织，裁制成一袭茧形晚礼服。",
         "en": "Balenciaga cut the evening gown from a fabric blending AMSilk’s bioengineered silk protein yarn with other fibres."
       },
-      "context": {},
       "url": "https://www.amsilk.com/amsilk-collaboration-biotech-silk-protein-yarns-feature-in-balenciaga-55th-couture-collection/",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-balenciaga",
         "label": {
@@ -574,10 +718,9 @@
         "zh": "Spiber",
         "en": "Spiber"
       },
+      "year": "",
       "sourceNote": {},
       "date": "2025.06.30",
-      "year": "",
-      "author": {},
       "title": {
         "zh": "Brewed Protein™ 纱线与意大利提花面料",
         "en": "Brewed Protein™ in Italian yarn and jacquard"
@@ -590,9 +733,9 @@
         "zh": "Spiber 与意大利两家纺织企业合作。Manifattura Sesia 负责开发纱线，Achille Pinto 负责提花面料。",
         "en": "Spiber worked with two Italian mills, Manifattura Sesia on yarns and Achille Pinto on jacquard fabrics."
       },
-      "context": {},
       "url": "https://spiber.inc/en/news/announcing-new-strategic-partnerships-with-manifattura-sesia-and-achille-pinto-to-expand-brewed-protein-fiber-integration-in-europe",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-italy",
         "label": {
@@ -609,10 +752,9 @@
         "zh": "Heraeus",
         "en": "Heraeus"
       },
+      "year": "",
       "sourceNote": {},
       "date": "",
-      "year": "",
-      "author": {},
       "title": {
         "zh": "丝纤维上的导电涂层",
         "en": "A conductive coating for silk fibres"
@@ -625,9 +767,9 @@
         "zh": "日本 AI Silk 将贺利氏的 Clevios™ 涂覆在丝纤维上，制成用于心电监测和肌肉电刺激的织物电极。",
         "en": "Japan’s AI Silk used Clevios™ from Heraeus to make textile electrodes for cardiac monitoring and electrical muscle stimulation."
       },
-      "context": {},
       "url": "https://www.heraeus.com/en/news-and-stories/conductive-polymers-make-sportswear-smart/",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-ai-silk",
         "label": {
@@ -644,10 +786,9 @@
         "zh": "高烯科技",
         "en": "Gaoxi Tech"
       },
+      "year": "",
       "sourceNote": {},
       "date": "2021.05.07",
-      "year": "",
-      "author": {},
       "title": {
         "zh": "氧化石墨烯纤维的融合与分离",
         "en": "How graphene oxide fibres fuse and separate"
@@ -660,9 +801,9 @@
         "zh": "浙江大学与西安交通大学研究人员研究了氧化石墨烯纤维的融合与分离。高烯科技在报道中介绍了原料的作用。",
         "en": "Researchers from Zhejiang University and Xi’an Jiaotong University studied how graphene oxide fibres fuse and separate. Gaoxi discusses the raw material."
       },
-      "context": {},
       "url": "https://www.gaoxitech.com/news_cont_449.html",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-summit",
         "label": {
@@ -679,13 +820,12 @@
         "zh": "Myant",
         "en": "Myant"
       },
+      "year": "CAN Health Network",
       "sourceNote": {
         "zh": "CAN Health Network",
         "en": "CAN Health Network"
       },
       "date": "2024.03.22",
-      "year": "CAN Health Network",
-      "author": {},
       "title": {
         "zh": "SKIIN™ 织物电极与居家心电监测",
         "en": "Cardiac monitoring at home with SKIIN™"
@@ -698,9 +838,9 @@
         "zh": "加拿大 CAN Health Network 报道了 Myant 将传感器织入日常衣物、在家记录心电信号的做法。",
         "en": "The CAN Health Network reports on how Myant weaves sensors into everyday garments to record cardiac signals at home."
       },
-      "context": {},
       "url": "https://canhealthnetwork.ca/myant-health-joins-the-can-health-network-to-reshape-the-future-of-remote-cardiac-monitoring/",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-skiin",
         "label": {
@@ -717,13 +857,12 @@
         "zh": "Schoeller Textil AG",
         "en": "Schoeller Textil AG"
       },
+      "year": "idw",
       "sourceNote": {
         "zh": "idw",
         "en": "idw"
       },
       "date": "2014.04.14",
-      "year": "idw",
-      "author": {},
       "title": {
         "zh": "国际空间站上的面料实验",
         "en": "Textiles aboard the International Space Station"
@@ -736,9 +875,9 @@
         "zh": "Schoeller 参与的 Spacetex 项目考察了失重时人体与衣物之间的热量和水分传递。",
         "en": "The Spacetex project used Schoeller fabrics to study how heat and moisture move between the body and clothing in weightlessness."
       },
-      "context": {},
       "url": "https://nachrichten.idw-online.de/2014/04/14/spacetex-project-takes-functional-textiles-into-outer-space",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-orbit",
         "label": {
@@ -755,10 +894,9 @@
         "zh": "AMSilk",
         "en": "AMSilk"
       },
+      "year": "",
       "sourceNote": {},
       "date": "2016.11.18",
-      "year": "",
-      "author": {},
       "title": {
         "zh": "adidas 概念跑鞋的丝蛋白鞋面",
         "en": "A silk protein upper for adidas"
@@ -771,9 +909,9 @@
         "zh": "AMSilk 与 adidas 合作，在 Futurecraft Biofabric 概念跑鞋上采用 Biosteel® 纤维。",
         "en": "AMSilk and adidas used Biosteel® fibres in the upper of the Futurecraft Biofabric prototype."
       },
-      "context": {},
       "url": "https://www.amsilk.com/adidas-unveils-worlds-first-performance-shoe-made-from-amsilks-biosteel-fiber/",
       "doi": "",
+      "context": {},
       "photo": {
         "id": "se-adidas",
         "label": {
@@ -792,13 +930,9 @@
         "zh": "Sensors",
         "en": "Sensors"
       },
+      "year": "2025　/　A. Anzalone et al.",
       "sourceNote": {},
       "date": "2025",
-      "year": "2025　/　A. Anzalone et al.",
-      "author": {
-        "zh": "A. Anzalone et al.",
-        "en": "A. Anzalone et al."
-      },
       "title": {
         "zh": "被动式脑机接口中的织物脑电电极",
         "en": "Textile EEG electrodes in a passive brain–computer interface"
@@ -811,19 +945,16 @@
         "zh": "受试者交替睁眼与闭眼。研究人员比较了织物电极与常规干电极记录的脑电节律。",
         "en": "Researchers compared the EEG rhythms recorded by textile and conventional dry electrodes as participants opened and closed their eyes."
       },
-      "context": {
-        "zh": "研究对象为织物电极，未检验 NeuraSilk 的训练效果。",
-        "en": "The electrodes were tested independently of NeuraSilk."
-      },
       "url": "https://pubmed.ncbi.nlm.nih.gov/41094901/",
       "doi": "10.3390/s25196080",
+      "context": {},
       "photo": {
         "id": "se-hajra",
         "label": {
-          "zh": "共同作者 Sujoy Ghosh Hajra",
-          "en": "Sujoy Ghosh Hajra"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "50% 25%",
+        "focus": "50% 50%",
         "shape": "portrait"
       }
     },
@@ -833,13 +964,9 @@
         "zh": "Scientific Reports",
         "en": "Scientific Reports"
       },
+      "year": "2023　/　E. Gunnarsson et al.",
       "sourceNote": {},
       "date": "2023",
-      "year": "2023　/　E. Gunnarsson et al.",
-      "author": {
-        "zh": "E. Gunnarsson et al.",
-        "en": "E. Gunnarsson et al."
-      },
       "title": {
         "zh": "电刺激服装中电极与导电线路的一体化针织",
         "en": "Knitting electrodes and conductive paths into a single garment"
@@ -852,20 +979,17 @@
         "zh": "研究考察了织物电极的电荷传递能力，并测量电极与皮肤之间的阻抗。",
         "en": "The authors measured charge delivery and skin–electrode impedance in a garment designed for electrical stimulation."
       },
-      "context": {
-        "zh": "研究考察电极性能，未评价个人训练成效。",
-        "en": "This concerns electrode performance, not training outcomes."
-      },
       "url": "https://pubmed.ncbi.nlm.nih.gov/37833440/",
       "doi": "10.1038/s41598-023-44622-5",
+      "context": {},
       "photo": {
         "id": "se-gunnarsson",
         "label": {
-          "zh": "Emanuel Gunnarsson",
-          "en": "Emanuel Gunnarsson"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "50% 30%",
-        "shape": "portrait smallPortrait"
+        "focus": "50% 50%",
+        "shape": "portrait"
       }
     },
     {
@@ -874,13 +998,9 @@
         "zh": "Synthetic Metals",
         "en": "Synthetic Metals"
       },
+      "year": "2020　/　M. A. Shathi et al.",
       "sourceNote": {},
       "date": "2020",
-      "year": "2020　/　M. A. Shathi et al.",
-      "author": {
-        "zh": "M. A. Shathi et al.",
-        "en": "M. A. Shathi et al."
-      },
       "title": {
         "zh": "还原氧化石墨烯与 PEDOT:PSS 复合织物电极",
         "en": "Reduced graphene oxide and PEDOT:PSS on knitted fabric"
@@ -893,19 +1013,16 @@
         "zh": "研究人员用针织电极记录心电信号，并测量反复弯折和洗涤前后的电导率。",
         "en": "Researchers recorded ECG signals with knitted electrodes and measured changes in conductivity after repeated bending and washing."
       },
-      "context": {
-        "zh": "记录的是心电信号。",
-        "en": "The signal examined here was ECG."
-      },
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0379677919309804",
       "doi": "10.1016/j.synthmet.2020.116329",
+      "context": {},
       "photo": {
         "id": "se-shathi",
         "label": {
-          "zh": "Mahmuda Akter Shathi",
-          "en": "Mahmuda Akter Shathi"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "50% 33%",
+        "focus": "50% 50%",
         "shape": "portrait"
       }
     },
@@ -915,13 +1032,9 @@
         "zh": "Macromolecules",
         "en": "Macromolecules"
       },
+      "year": "2017　/　Y. Tasei et al.",
       "sourceNote": {},
       "date": "2017",
-      "year": "2017　/　Y. Tasei et al.",
-      "author": {
-        "zh": "Y. Tasei et al.",
-        "en": "Y. Tasei et al."
-      },
       "title": {
         "zh": "水分对重组蛛丝蛋白结构与分子运动的影响",
         "en": "Hydration and molecular motion in recombinant spider silk"
@@ -934,19 +1047,16 @@
         "zh": "研究人员用核磁共振比较了重组蛛丝蛋白在干燥和含水状态下的结构与分子运动。",
         "en": "Nuclear magnetic resonance measurements compared the structure and molecular motion of dry and hydrated recombinant spider silk."
       },
-      "context": {
-        "zh": "研究范围为蛋白结构。",
-        "en": "A study of protein structure."
-      },
       "url": "https://doi.org/10.1021/acs.macromol.7b01862",
       "doi": "10.1021/acs.macromol.7b01862",
+      "context": {},
       "photo": {
         "id": "se-asakura",
         "label": {
-          "zh": "Tetsuo Asakura",
-          "en": "Tetsuo Asakura"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "23% 28%",
+        "focus": "50% 50%",
         "shape": "portrait"
       }
     },
@@ -956,13 +1066,9 @@
         "zh": "Advanced Materials",
         "en": "Advanced Materials"
       },
+      "year": "2013　/　Z. Xu et al.",
       "sourceNote": {},
       "date": "2013",
-      "year": "2013　/　Z. Xu et al.",
-      "author": {
-        "zh": "Z. Xu et al.",
-        "en": "Z. Xu et al."
-      },
       "title": {
         "zh": "大尺寸氧化石墨烯片的纤维组装",
         "en": "High-strength fibres from large graphene oxide sheets"
@@ -975,20 +1081,17 @@
         "zh": "研究以大尺寸氧化石墨烯片为原料，考察二维片层如何组装成连续的高强度纤维。",
         "en": "The authors studied how large, two-dimensional graphene oxide sheets assemble into continuous fibres."
       },
-      "context": {
-        "zh": "研究范围为纤维制备。",
-        "en": "This work concerns fibre fabrication."
-      },
       "url": "https://pubmed.ncbi.nlm.nih.gov/23047734/",
       "doi": "10.1002/adma.201203448",
+      "context": {},
       "photo": {
         "id": "se-gao",
         "label": {
-          "zh": "高超",
-          "en": "Chao Gao"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "50% 32%",
-        "shape": "portrait smallPortrait"
+        "focus": "50% 50%",
+        "shape": "portrait"
       }
     },
     {
@@ -997,13 +1100,9 @@
         "zh": "PLOS ONE",
         "en": "PLOS ONE"
       },
+      "year": "2012　/　S. Tsukada et al.",
       "sourceNote": {},
       "date": "2012",
-      "year": "2012　/　S. Tsukada et al.",
-      "author": {
-        "zh": "S. Tsukada et al.",
-        "en": "S. Tsukada et al."
-      },
       "title": {
         "zh": "导电聚合物与蚕丝复合电极的动物实验",
         "en": "Silk and conductive polymer electrodes in a rat study"
@@ -1016,19 +1115,16 @@
         "zh": "研究人员用复合丝电极记录大鼠的脑电与心电信号，并观察电刺激引发的反应。",
         "en": "Researchers used composite silk electrodes to record EEG and ECG signals in rats and examined responses to electrical stimulation."
       },
-      "context": {
-        "zh": "结论限于该动物实验。",
-        "en": "Findings are limited to the animal experiment."
-      },
       "url": "https://pubmed.ncbi.nlm.nih.gov/22493670/",
       "doi": "10.1371/journal.pone.0033689",
+      "context": {},
       "photo": {
         "id": "se-tsukada",
         "label": {
-          "zh": "Shingo Tsukada",
-          "en": "Shingo Tsukada"
+          "zh": "论文",
+          "en": "Paper"
         },
-        "focus": "42% 32%",
+        "focus": "50% 50%",
         "shape": "portrait"
       }
     }
@@ -1336,5 +1432,1303 @@
         "en": "Your records are visible only to you."
       }
     }
-  }
+  },
+  "frontiers": [
+    {
+      "id": "alphafold3",
+      "topic": "life",
+      "year": 2024,
+      "journal": "Nature",
+      "author": "Josh Abramson et al.",
+      "title": {
+        "zh": "利用 AlphaFold 3 精确预测生物分子相互作用结构",
+        "en": "Accurate structure prediction of biomolecular interactions with AlphaFold 3"
+      },
+      "doi": "10.1038/s41586-024-07487-w",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "abstract": {
+        "zh": "研究比较了 AlphaFold 3 对蛋白质、核酸、小分子及其复合物的结构预测。多项基准测试中，统一模型在配体结合、蛋白质与核酸相互作用及抗体识别上的预测精度优于相应对照方法。",
+        "en": "AlphaFold 3 models complexes containing proteins, nucleic acids, small molecules and other components in a common framework. On structural benchmarks it improved predictions of ligand binding, protein–nucleic acid interactions and antibody–antigen complexes over the methods used for comparison."
+      },
+      "date": ""
+    },
+    {
+      "id": "pangenome",
+      "topic": "life",
+      "year": 2023,
+      "journal": "Nature",
+      "author": "Wen-Wei Liao et al.",
+      "title": {
+        "zh": "人类泛基因组参考序列草案",
+        "en": "A draft human pangenome reference"
+      },
+      "doi": "10.1038/s41586-023-05896-x",
+      "url": "https://doi.org/10.1038/s41586-023-05896-x",
+      "abstract": {
+        "zh": "研究团队整合 47 名不同遗传背景个体的 94 套单倍型组装，构建人类泛基因组参考草案。与单一线性参考序列相比，这一表示纳入了更多结构变异，减少了短读长测序中小变异的检测错误。",
+        "en": "The draft pangenome combines 94 haplotype assemblies from 47 genetically diverse individuals. Representing alternative sequences alongside a linear reference captured additional structural variation and reduced errors in calling small variants from short sequencing reads."
+      },
+      "date": ""
+    },
+    {
+      "id": "rfdiffusion",
+      "topic": "life",
+      "year": 2023,
+      "journal": "Nature",
+      "author": "Joseph L. Watson et al.",
+      "title": {
+        "zh": "利用 RFdiffusion 从头设计蛋白质结构与功能",
+        "en": "De novo design of protein structure and function with RFdiffusion"
+      },
+      "doi": "10.1038/s41586-023-06415-8",
+      "url": "https://doi.org/10.1038/s41586-023-06415-8",
+      "abstract": {
+        "zh": "研究考察扩散模型能否生成符合特定空间约束的蛋白质结构。实验表征显示，多种设计在折叠形态、分子组装或结合特性上符合预期，部分实测结构与计算模型高度吻合。",
+        "en": "The study examined whether a diffusion model could propose protein structures subject to geometric constraints. Experimental characterization supported predicted folds, assemblies and binding properties across several design tasks, with close structural agreement for selected examples."
+      },
+      "date": ""
+    },
+    {
+      "id": "epigenetic-aging",
+      "topic": "life",
+      "year": 2023,
+      "journal": "Cell",
+      "author": "Jae-Hyun Yang et al.",
+      "title": {
+        "zh": "表观遗传信息丢失与哺乳动物衰老的因果关系",
+        "en": "Loss of epigenetic information as a cause of mammalian aging"
+      },
+      "doi": "10.1016/j.cell.2022.12.027",
+      "url": "https://doi.org/10.1016/j.cell.2022.12.027",
+      "abstract": {
+        "zh": "研究在小鼠中追踪 DNA 修复后染色质状态和细胞身份的变化。即使 DNA 序列得到修复，仍可观察到表观遗传信息的改变及多项衰老相关表型，提示序列以外的信息也与衰老有关。",
+        "en": "In a mouse model, researchers tracked chromatin organization and cellular identity after DNA repair. Even when the sequence was faithfully repaired, changes in epigenetic organization accompanied molecular and physiological signs of ageing. The findings concern this experimental model."
+      },
+      "date": ""
+    },
+    {
+      "id": "tabula-sapiens",
+      "topic": "life",
+      "year": 2022,
+      "journal": "Science",
+      "author": "The Tabula Sapiens Consortium",
+      "title": {
+        "zh": "人类多器官单细胞转录组图谱：Tabula Sapiens",
+        "en": "The Tabula Sapiens: A multiple-organ, single-cell transcriptomic atlas of humans"
+      },
+      "doi": "10.1126/science.abl4896",
+      "url": "https://doi.org/10.1126/science.abl4896",
+      "abstract": {
+        "zh": "Tabula Sapiens 汇集近 50 万个人体细胞的转录组，覆盖 24 个组织和器官。团队在同一供者的不同组织之间比较共有细胞类型，发现基因表达和 RNA 剪接方式随组织环境而异。",
+        "en": "Tabula Sapiens catalogued nearly half a million cells across 24 human tissues and organs. Sampling several organs from the same donors allowed comparisons of shared cell types, revealing tissue-dependent differences in gene expression and RNA splicing."
+      },
+      "date": ""
+    },
+    {
+      "id": "reprogramming",
+      "topic": "life",
+      "year": 2020,
+      "journal": "Nature",
+      "author": "Yuancheng Lu et al.",
+      "title": {
+        "zh": "通过重编程恢复年轻态表观遗传信息与视力",
+        "en": "Reprogramming to recover youthful epigenetic information and restore vision"
+      },
+      "doi": "10.1038/s41586-020-2975-4",
+      "url": "https://doi.org/10.1038/s41586-020-2975-4",
+      "abstract": {
+        "zh": "研究考察小鼠视网膜神经节细胞的表观遗传状态与再生能力。部分重编程与轴突再生、甲基化模式改变和部分视觉功能恢复相关，结果来自视神经受损及衰老小鼠。",
+        "en": "The authors studied the relationship between epigenetic state and regeneration in mouse retinal ganglion cells. Partial reprogramming was associated with axon regrowth, changes in DNA methylation and improvements in visual measures in models of optic nerve damage and ageing."
+      },
+      "date": ""
+    },
+    {
+      "id": "insula",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Julian Quabs et al.",
+      "title": {
+        "zh": "人类脑岛的功能架构",
+        "en": "Functional architecture of the human insula"
+      },
+      "doi": "10.1038/s41586-026-11175-2",
+      "url": "https://doi.org/10.1038/s41586-026-11175-2",
+      "abstract": {
+        "zh": "研究结合 87 名受试者的颅内电刺激、任务态脑电记录与连接图谱，将人类脑岛划分为四个功能区。各区之间的电生理联系具有方向性和不对称性，为理解痛觉和内感受的交互提供了依据。",
+        "en": "Intracranial stimulation, task recordings and connectivity maps from 87 participants identified four functional regions in the human insula. Directed interactions between these regions were asymmetric, linking the cellular organization of the insula to pain processing and awareness of bodily signals."
+      },
+      "date": ""
+    },
+    {
+      "id": "vagus",
+      "topic": "neuro",
+      "year": 2024,
+      "journal": "Nature",
+      "author": "Hao Jin et al.",
+      "title": {
+        "zh": "调节全身炎症反应的身体–大脑环路",
+        "en": "A body–brain circuit that regulates body inflammatory responses"
+      },
+      "doi": "10.1038/s41586-024-07469-y",
+      "url": "https://doi.org/10.1038/s41586-024-07469-y",
+      "abstract": {
+        "zh": "小鼠实验发现，迷走神经的不同感觉通路可向脑干传递促炎与抗炎信号。改变相关脑干神经元的活动会影响外周炎症反应，显示神经系统既接收免疫信号，也参与调节其强度。",
+        "en": "In mice, distinct vagal sensory pathways conveyed pro-inflammatory and anti-inflammatory signals to the brainstem. Changing activity in the receiving neuronal population altered peripheral inflammation, identifying a route by which the brain monitors and regulates immune responses."
+      },
+      "date": ""
+    },
+    {
+      "id": "human-cortex",
+      "topic": "neuro",
+      "year": 2024,
+      "journal": "Science",
+      "author": "Alexander Shapson-Coe et al.",
+      "title": {
+        "zh": "以纳米尺度分辨率重建人类大脑皮层的千万亿体素级片段",
+        "en": "A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution"
+      },
+      "doi": "10.1126/science.adk4858",
+      "url": "https://doi.org/10.1126/science.adk4858",
+      "abstract": {
+        "zh": "研究利用电子显微镜重建约一立方毫米人类颞叶皮层，标注约 5.7 万个细胞和 1.5 亿处突触。大多数连接只包含少量突触，少数轴突却与同一目标细胞形成密集连接。",
+        "en": "Electron microscopy of roughly one cubic millimetre of human temporal cortex revealed about 57,000 cells and 150 million synapses. Most connections involved few contacts, while a small number of axons made unusually large numbers of synapses on individual target cells."
+      },
+      "date": ""
+    },
+    {
+      "id": "connectome",
+      "topic": "neuro",
+      "year": 2024,
+      "journal": "Nature",
+      "author": "Sven Dorkenwald et al.",
+      "title": {
+        "zh": "成年大脑的神经元连接图谱",
+        "en": "Neuronal wiring diagram of an adult brain"
+      },
+      "doi": "10.1038/s41586-024-07558-y",
+      "url": "https://doi.org/10.1038/s41586-024-07558-y",
+      "abstract": {
+        "zh": "研究重建一只成年雌性果蝇全脑约 14 万个神经元的连接关系，标注细胞类型、输入输出和可能的神经递质。图谱将此前分散于不同脑区的局部回路连成可追踪的全脑网络。",
+        "en": "A reconstruction of an adult female fruit fly brain mapped nearly 140,000 neurons and their synaptic connections. Cell types, inputs, outputs and predicted neurotransmitters were annotated so that pathways could be traced across brain regions within a single specimen."
+      },
+      "date": ""
+    },
+    {
+      "id": "mouse-atlas",
+      "topic": "neuro",
+      "year": 2023,
+      "journal": "Nature",
+      "author": "Zizhen Yao et al.",
+      "title": {
+        "zh": "小鼠全脑细胞类型的高分辨率转录组与空间图谱",
+        "en": "A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain"
+      },
+      "doi": "10.1038/s41586-023-06812-z",
+      "url": "https://doi.org/10.1038/s41586-023-06812-z",
+      "abstract": {
+        "zh": "研究将单细胞 RNA 测序与空间转录组数据对齐，定位小鼠全脑数千种细胞群。不同区域的细胞类型和分子特征呈有序分布，揭示传统解剖边界与细胞组成之间的联系。",
+        "en": "Combining single-cell RNA sequencing with spatial transcriptomics located thousands of cell populations across the mouse brain. Regional patterns of gene expression and cell composition could be compared directly with anatomical boundaries in a shared coordinate system."
+      },
+      "date": ""
+    },
+    {
+      "id": "gut",
+      "topic": "neuro",
+      "year": 2018,
+      "journal": "Science",
+      "author": "M. M. Kaelberer et al.",
+      "title": {
+        "zh": "肠道营养感知的肠–脑神经环路",
+        "en": "A gut-brain neural circuit for nutrient sensory transduction"
+      },
+      "doi": "10.1126/science.aat5236",
+      "url": "https://doi.org/10.1126/science.aat5236",
+      "abstract": {
+        "zh": "小鼠研究发现，部分肠内分泌细胞与迷走感觉神经元形成突触。肠腔内的营养信号可经谷氨酸在毫秒尺度传递，为肠道向大脑快速传递感觉信息提供了解剖与生理证据。",
+        "en": "In mice, a subset of gut endocrine cells formed synapses with vagal sensory neurons. Nutrient signals reached these neurons through glutamatergic transmission on a millisecond timescale, demonstrating a rapid neural route for sensing events in the gut."
+      },
+      "date": ""
+    },
+    {
+      "id": "ai-bci",
+      "topic": "bci",
+      "year": 2025,
+      "journal": "Nature Machine Intelligence",
+      "author": "Johannes Y. Lee et al.",
+      "title": {
+        "zh": "人工智能辅助的脑机接口协同控制",
+        "en": "Brain–computer interface control with artificial intelligence copilots"
+      },
+      "doi": "10.1038/s42256-025-01090-y",
+      "url": "https://doi.org/10.1038/s42256-025-01090-y",
+      "abstract": {
+        "zh": "研究把头皮脑电解码与任务辅助算法结合，用于移动光标和机械臂抓取。辅助系统根据任务环境估计目标，分担部分精细控制。实验比较了有无辅助时的操作表现，并纳入一名瘫痪参与者。",
+        "en": "Researchers combined EEG decoding with task-specific assistance for cursor movement and robotic pick-and-place tasks. The software inferred likely targets from the environment and shared fine control with the user. The comparison included a participant with paralysis."
+      },
+      "date": ""
+    },
+    {
+      "id": "finger",
+      "topic": "bci",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "author": "Yidan Ding et al.",
+      "title": {
+        "zh": "基于脑电的实时单指级机械手控制",
+        "en": "EEG-based brain-computer interface enables real-time robotic hand control at individual finger level"
+      },
+      "doi": "10.1038/s41467-025-61064-x",
+      "url": "https://doi.org/10.1038/s41467-025-61064-x",
+      "abstract": {
+        "zh": "研究人员用头皮脑电区分不同手指的运动意图，并将分类结果实时传给机械手。针对个体数据微调深度网络后，单指控制表现有所改善。实验采用有限的手指指令集合。",
+        "en": "A deep network classified finger-specific movement intentions from scalp EEG and sent commands to a robotic hand in real time. Fine-tuning on individual recordings improved performance within the set of finger commands tested."
+      },
+      "date": ""
+    },
+    {
+      "id": "speech-card",
+      "topic": "bci",
+      "year": 2024,
+      "journal": "The New England Journal of Medicine",
+      "author": "Nicholas S. Card et al.",
+      "title": {
+        "zh": "高精度、快速校准的言语神经假体",
+        "en": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis"
+      },
+      "doi": "10.1056/NEJMoa2314132",
+      "url": "https://doi.org/10.1056/NEJMoa2314132",
+      "abstract": {
+        "zh": "研究在一名因肌萎缩侧索硬化而严重构音困难的参与者中，将尝试说话时的皮层活动转换为文字。系统经短期校准即可工作，随着数据积累，后续超过八个月的测试中保持了较高的词识别准确率。",
+        "en": "A participant with severe speech impairment from ALS used a cortical implant to convert attempted speech into text. The system became usable after brief calibration. With additional recordings, reported word accuracy remained around 97.5% over more than eight months."
+      },
+      "date": ""
+    },
+    {
+      "id": "speech",
+      "topic": "bci",
+      "year": 2023,
+      "journal": "Nature",
+      "author": "Francis R. Willett et al.",
+      "title": {
+        "zh": "高性能言语神经假体",
+        "en": "A high-performance speech neuroprosthesis"
+      },
+      "doi": "10.1038/s41586-023-06377-x",
+      "url": "https://doi.org/10.1038/s41586-023-06377-x",
+      "abstract": {
+        "zh": "一名失去清晰言语能力的参与者尝试说话时，系统从运动皮层记录中解码音素并生成文字。速度达到每分钟 62 个词，在 12.5 万词的词表上，词错误率为 23.8%。",
+        "en": "In one participant who had lost intelligible speech, a decoder inferred phonemes from motor cortical activity during attempted speech. It produced text at 62 words per minute, with a 23.8% word error rate using a vocabulary of 125,000 words."
+      },
+      "date": ""
+    },
+    {
+      "id": "spine",
+      "topic": "bci",
+      "year": 2023,
+      "journal": "Nature",
+      "author": "Henri Lorach et al.",
+      "title": {
+        "zh": "利用脑–脊髓接口实现脊髓损伤后的自然行走",
+        "en": "Walking naturally after spinal cord injury using a brain–spine interface"
+      },
+      "doi": "10.1038/s41586-023-06094-5",
+      "url": "https://doi.org/10.1038/s41586-023-06094-5",
+      "abstract": {
+        "zh": "研究将一名脊髓损伤参与者的皮层活动与脊髓刺激连接起来，由运动意图调节刺激。参与者借助系统和辅助器具完成站立、步行及上下台阶等任务，并在日常环境中使用该系统。",
+        "en": "A digital link translated cortical movement signals into spinal stimulation in one person with spinal cord injury. With the interface and walking aids, the participant stood, walked and negotiated stairs, including use outside the laboratory."
+      },
+      "date": ""
+    },
+    {
+      "id": "touch",
+      "topic": "bci",
+      "year": 2021,
+      "journal": "Science",
+      "author": "Sharlene N. Flesher et al.",
+      "title": {
+        "zh": "诱发触觉的脑机接口改善机械臂控制",
+        "en": "A brain-computer interface that evokes tactile sensations improves robotic arm control"
+      },
+      "doi": "10.1126/science.abd0380",
+      "url": "https://doi.org/10.1126/science.abd0380",
+      "abstract": {
+        "zh": "机械臂上的传感器将接触信息传至一名参与者的躯体感觉皮层，使其产生触觉体验。相较仅依赖视觉的操作，增加触觉反馈后，完成物体抓取和转移任务所需的时间缩短。",
+        "en": "Sensors on a robotic arm supplied contact information through stimulation of one participant’s somatosensory cortex. Adding a sense of touch to visual feedback reduced the time needed to grasp and move objects, especially during the grasp itself."
+      },
+      "date": ""
+    },
+    {
+      "id": "deepseek",
+      "topic": "ai",
+      "year": 2025,
+      "journal": "Nature",
+      "author": "Daya Guo et al.",
+      "title": {
+        "zh": "DeepSeek-R1 通过强化学习激发大语言模型的推理能力",
+        "en": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning"
+      },
+      "doi": "10.1038/s41586-025-09422-z",
+      "url": "https://doi.org/10.1038/s41586-025-09422-z",
+      "abstract": {
+        "zh": "研究比较了不同训练阶段对语言模型推理行为的影响。强化学习过程中出现了自检、修正与延长推理等行为。加入示范数据后，模型在保持多项推理能力的同时提高了回答的可读性。",
+        "en": "The authors compared training stages in reasoning language models. Reinforcement learning elicited behaviours such as checking intermediate answers and revising an approach. Incorporating demonstrations improved readability while retaining strong results on several reasoning benchmarks."
+      },
+      "date": ""
+    },
+    {
+      "id": "alphatensor",
+      "topic": "ai",
+      "year": 2022,
+      "journal": "Nature",
+      "author": "Alhussein Fawzi et al.",
+      "title": {
+        "zh": "通过强化学习发现更快的矩阵乘法算法",
+        "en": "Discovering faster matrix multiplication algorithms with reinforcement learning"
+      },
+      "doi": "10.1038/s41586-022-05172-4",
+      "url": "https://doi.org/10.1038/s41586-022-05172-4",
+      "abstract": {
+        "zh": "AlphaTensor 将矩阵乘法算法搜索表示为单人游戏，用强化学习寻找较短的计算方案。研究在若干矩阵规模和数域下发现新的分解，并表明针对具体硬件优化可缩短实际运行时间。",
+        "en": "AlphaTensor cast the search for matrix multiplication algorithms as a single-player game. Reinforcement learning found new decompositions for several matrix sizes and number systems. Optimizing for particular processors also improved measured runtime in selected cases."
+      },
+      "date": ""
+    },
+    {
+      "id": "alphafold2",
+      "topic": "ai",
+      "year": 2021,
+      "journal": "Nature",
+      "author": "John Jumper et al.",
+      "title": {
+        "zh": "利用 AlphaFold 高精度预测蛋白质结构",
+        "en": "Highly accurate protein structure prediction with AlphaFold"
+      },
+      "doi": "10.1038/s41586-021-03819-2",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "abstract": {
+        "zh": "研究用序列及相关蛋白的进化信息预测蛋白质三维结构。在 CASP14 盲测中，AlphaFold 对多种此前未知的结构给出了接近实验精度的预测，并提供了局部可信度估计。",
+        "en": "AlphaFold predicted three-dimensional protein structures from sequence and evolutionary relationships. In the blind CASP14 assessment, many predictions approached experimental accuracy. Local confidence estimates helped distinguish well-resolved regions from uncertain ones."
+      },
+      "date": ""
+    },
+    {
+      "id": "muzero",
+      "topic": "ai",
+      "year": 2020,
+      "journal": "Nature",
+      "author": "Julian Schrittwieser et al.",
+      "title": {
+        "zh": "通过学习模型进行规划以掌握 Atari、围棋、国际象棋和将棋",
+        "en": "Mastering Atari, Go, chess and shogi by planning with a learned model"
+      },
+      "doi": "10.1038/s41586-020-03051-4",
+      "url": "https://doi.org/10.1038/s41586-020-03051-4",
+      "abstract": {
+        "zh": "MuZero 从交互中学习与决策相关的状态、奖励和价值，并用该模型进行规划。无需预先获得完整的环境规则，同一方法在围棋、国际象棋、将棋和多款雅达利游戏中取得较高表现。",
+        "en": "MuZero learned the states, rewards and values needed for planning from interaction with an environment. Without being supplied complete transition rules, the same approach achieved strong results in Go, chess, shogi and a range of Atari games."
+      },
+      "date": ""
+    },
+    {
+      "id": "gpt3",
+      "topic": "ai",
+      "year": 2020,
+      "journal": "NeurIPS",
+      "author": "Tom Brown et al.",
+      "title": {
+        "zh": "语言模型是少样本学习者",
+        "en": "Language Models are Few-Shot Learners"
+      },
+      "doi": "",
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html",
+      "abstract": {
+        "zh": "研究测试 GPT-3 在参数保持不变时，能否仅凭任务说明与少量示例处理新任务。模型规模增大后，多种语言任务的少样本表现改善，但不同任务的收益相差显著。",
+        "en": "GPT-3 was evaluated on new tasks using instructions and examples supplied in the prompt, with model weights held fixed. Increasing model size improved few-shot performance on many language tasks, although the gains varied considerably across benchmarks."
+      },
+      "date": ""
+    },
+    {
+      "id": "transformer",
+      "topic": "ai",
+      "year": 2017,
+      "journal": "NeurIPS",
+      "author": "Ashish Vaswani et al.",
+      "title": {
+        "zh": "注意力就是你所需要的一切",
+        "en": "Attention Is All You Need"
+      },
+      "doi": "",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+      "abstract": {
+        "zh": "研究提出 Transformer，以注意力机制建立序列中不同位置之间的联系。在英德与英法翻译任务中，模型取得较高翻译质量，同时使训练过程更易并行化。",
+        "en": "The Transformer used attention to relate positions in a sequence without recurrent or convolutional layers. Evaluations on English–German and English–French translation showed strong translation quality while allowing more of the training computation to run in parallel."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11053-x",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Yizhi Yan et al.",
+      "title": {
+        "zh": "人类骨骼的基因调控演化",
+        "en": "The gene-regulatory evolution of the human skeleton"
+      },
+      "doi": "10.1038/s41586-026-11053-x",
+      "url": "https://doi.org/10.1038/s41586-026-11053-x",
+      "abstract": {
+        "zh": "团队对比人类与其他类人猿的骨骼基因调控，发现细胞外基质相关基因发生了协同变化。人类关节中的糖胺聚糖含量较低，这一差异与调控区域的演化有关。",
+        "en": "Comparisons of skeletal gene regulation in humans and other apes revealed coordinated changes in extracellular matrix genes. Reduced activity of pathways involved in glycosaminoglycan synthesis was accompanied by substantially lower levels of these molecules in human joints."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10660-y",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Liang Yue et al.",
+      "title": {
+        "zh": "人体及癌症组织中蛋白质组的空间分布",
+        "en": "Spatial distribution of the proteome in the human body and in cancers"
+      },
+      "doi": "10.1038/s41586-026-10660-y",
+      "url": "https://doi.org/10.1038/s41586-026-10660-y",
+      "abstract": {
+        "zh": "研究对 2,856 份样本中的逾 1.3 万种蛋白质进行定量分析，比较胎儿组织、健康成人组织、肿瘤及其邻近组织。图谱显示，同一蛋白的丰度会随器官、发育阶段与病理状态变化。",
+        "en": "Quantitative profiles of over 13,000 proteins across 2,856 samples were compared across fetal, healthy adult, tumour and adjacent tissues. The resulting maps distinguish changes related to organ identity, development and cancer."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10522-7",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Andy G. X. Zeng et al.",
+      "title": {
+        "zh": "人类造血干细胞对炎症应激的记忆",
+        "en": "Human haematopoietic stem cells remember inflammatory stress"
+      },
+      "doi": "10.1038/s41586-026-10522-7",
+      "url": "https://doi.org/10.1038/s41586-026-10522-7",
+      "abstract": {
+        "zh": "研究发现，部分人类造血干细胞在炎症刺激结束后仍保留特定分子特征，倾向于静息并减少血细胞输出。团队在不同年龄和健康状况的人体样本中也发现了相似的表达模式。",
+        "en": "A subset of human blood stem cells retained a molecular signature of earlier inflammation. These cells were more quiescent and produced fewer blood cells. Related signatures appeared in human samples across age groups and several inflammatory or haematological conditions."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10377-y",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Oran Yakubovsky et al.",
+      "title": {
+        "zh": "活体捐献者健康肝脏空间图谱",
+        "en": "A spatial atlas of the healthy human liver from live donors"
+      },
+      "doi": "10.1038/s41586-026-10377-y",
+      "url": "https://doi.org/10.1038/s41586-026-10377-y",
+      "abstract": {
+        "zh": "团队利用活体捐献者肝组织描绘基因表达的空间分区。部分代谢功能在人肝与小鼠肝内的位置不同。早期脂肪变性伴随核基因组和线粒体基因组相关表达的不同步变化。",
+        "en": "Maps of healthy liver tissue from living donors revealed differences from mice in where several metabolic functions occur within a lobule. Early fatty changes also involved divergent shifts in mitochondrial proteins encoded in the nucleus and transcripts encoded in mitochondria."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10542-3",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Alexander Tyshkovskiy et al.",
+      "title": {
+        "zh": "哺乳动物衰老与死亡的普适转录组标志",
+        "en": "Universal transcriptomic hallmarks of mammalian ageing and mortality"
+      },
+      "doi": "10.1038/s41586-026-10542-3",
+      "url": "https://doi.org/10.1038/s41586-026-10542-3",
+      "abstract": {
+        "zh": "研究整合人、猕猴、大鼠和小鼠逾 1.1 万份转录组，寻找跨物种的衰老特征。部分共同特征与年龄、预计死亡风险及多病共存相关，研究进一步在人群数据中检验了这些关联。",
+        "en": "More than 11,000 gene-expression profiles from humans, macaques, rats and mice were analysed for shared ageing patterns. Several signatures tracked age and mortality risk across species. Associations with mortality and multiple chronic conditions were also examined in a human cohort."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10316-x",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Cheng Wang et al.",
+      "title": {
+        "zh": "人类母胎界面的单细胞时空解析",
+        "en": "Single-cell spatiotemporal dissection of the human maternal–fetal interface"
+      },
+      "doi": "10.1038/s41586-026-10316-x",
+      "url": "https://doi.org/10.1038/s41586-026-10316-x",
+      "abstract": {
+        "zh": "研究结合单细胞多组学和空间成像，追踪妊娠不同阶段胎盘与蜕膜的细胞组成。图谱显示了母体和胎儿细胞随时间形成的局部结构，并将特定细胞群与妊娠并发症的遗传风险联系起来。",
+        "en": "Single-cell molecular profiles and spatial imaging traced the organization of placental and maternal tissues across pregnancy. The atlas revealed changing neighbourhoods of maternal and fetal cells and linked specific cell populations to genetic susceptibility to pregnancy complications."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11114-1",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Joseph K. Rathkey et al.",
+      "title": {
+        "zh": "人肺类器官模拟组织驻留抗病毒 T 细胞反应",
+        "en": "Human lung organoid modelling of tissue-resident antiviral T cell responses"
+      },
+      "doi": "10.1038/s41586-026-11114-1",
+      "url": "https://doi.org/10.1038/s41586-026-11114-1",
+      "abstract": {
+        "zh": "研究在保留局部免疫成分的人肺类器官中观察组织驻留记忆 T 细胞。即使没有次级淋巴组织参与，这些局部免疫细胞也能限制部分病毒感染，显示肺组织内在免疫记忆的作用。",
+        "en": "Human lung organoids retaining local immune cells were used to examine tissue-resident memory T cells. The model showed that local memory responses could limit viral infection even in the absence of secondary lymphoid tissues."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10689-z",
+      "topic": "life",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Yanay Rosen et al.",
+      "title": {
+        "zh": "通用细胞嵌入表征：细胞生物学基础模型",
+        "en": "Universal cell embedding provides a foundation model for cell biology"
+      },
+      "doi": "10.1038/s41586-026-10689-z",
+      "url": "https://doi.org/10.1038/s41586-026-10689-z",
+      "abstract": {
+        "zh": "通用细胞嵌入模型将不同物种和组织的单细胞表达数据映射到同一表征空间。模型能够辨认训练中未明确标注的发育谱系关系，也能处理部分未参与训练的物种数据。",
+        "en": "Universal Cell Embedding placed single-cell profiles from different tissues and species in a common representation. Relationships between developmental lineages emerged without explicit labels, and the model represented cells from species absent from its training data."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10877-x",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Irene Faravelli et al.",
+      "title": {
+        "zh": "人脑类器官在多年发育中保留时间信息",
+        "en": "Human brain organoids record the passage of time over multiple years"
+      },
+      "doi": "10.1038/s41586-026-10877-x",
+      "url": "https://doi.org/10.1038/s41586-026-10877-x",
+      "abstract": {
+        "zh": "研究追踪人脑类器官数年的发育变化。不同培养年龄的祖细胞处于相同环境时，较老的细胞仍倾向产生较晚发育阶段的神经元，说明细胞内部保留了与发育时间有关的信息。",
+        "en": "Human brain organoids were followed over several years. When older and younger progenitors shared the same environment, older cells preferentially generated later-born neuronal types. Their developmental choices retained information about time spent in culture."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11075-5",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Zachary T. Pennington et al.",
+      "title": {
+        "zh": "杏仁核至前部下丘脑的神经回路调控应激敏感性",
+        "en": "An amygdala to anterior hypothalamic circuit gates stress sensitivity"
+      },
+      "doi": "10.1038/s41586-026-11075-5",
+      "url": "https://doi.org/10.1038/s41586-026-11075-5",
+      "abstract": {
+        "zh": "研究在小鼠中追踪杏仁核向下丘脑前核传递的负性情绪信号。既往逆境会增强后续应激反应，抑制这条神经通路则削弱了敏化现象。",
+        "en": "In mice, projections from the amygdala to the anterior hypothalamic nucleus tracked negative experiences. Earlier adversity amplified subsequent stress responses. Suppressing input along this pathway prevented the enhanced response in the experimental setting."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10735-w",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Alexander S. Bates et al.",
+      "title": {
+        "zh": "脑与神经索连接组中的分布式控制回路",
+        "en": "Distributed control circuits across a brain-and-cord connectome"
+      },
+      "doi": "10.1038/s41586-026-10735-w",
+      "url": "https://doi.org/10.1038/s41586-026-10735-w",
+      "abstract": {
+        "zh": "研究将成年果蝇的大脑与腹神经索纳入同一突触连接图谱。运动、内分泌及内脏相关的输出神经元主要受相应身体部位的感觉输入影响，形成局部反馈回路。",
+        "en": "A synaptic map joining the adult fly brain and ventral nerve cord traced routes from sensory input to motor, endocrine and visceral output. Many effector neurons were strongly influenced by sensory neurons from the same body region, forming local feedback loops."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10879-9",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Haley Moore et al.",
+      "title": {
+        "zh": "刺激对人脑中基因表达相关神经元集群的调节",
+        "en": "Stimulation modulates gene-linked cell assemblies in the human brain"
+      },
+      "doi": "10.1038/s41586-026-10879-9",
+      "url": "https://doi.org/10.1038/s41586-026-10879-9",
+      "abstract": {
+        "zh": "研究结合人体颞叶皮层的电生理记录和基因表达数据，发现刺激后部分兴奋性神经元及其神经元集群活动增强。与这类反应相关的基因涉及突触、离子通道和即时早期反应。",
+        "en": "Human temporal cortex recordings were paired with gene-expression measurements. Stimulation recruited particular excitatory neurons and strengthened coordinated activity within cell assemblies. Associated gene networks included synaptic, ion-channel and immediate-early genes."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10876-y",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Jacob M. Ratliff et al.",
+      "title": {
+        "zh": "新皮层长程抑制促进皮层同步与睡眠",
+        "en": "Neocortical long-range inhibition promotes cortical synchrony and sleep"
+      },
+      "doi": "10.1038/s41586-026-10876-y",
+      "url": "https://doi.org/10.1038/s41586-026-10876-y",
+      "abstract": {
+        "zh": "在小鼠中，一类跨越较远皮层区域的抑制性神经元随睡眠与清醒状态改变活动。激活这些神经元可增强皮层节律同步并促进睡眠，显示新皮层本身也能调节睡眠状态。",
+        "en": "In mice, inhibitory neurons linking distant cortical regions changed their activity across sleep and wakefulness. Activating them synchronized cortical rhythms and promoted sleep, identifying a cortical contribution to changes in behavioural state."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11026-0",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Zhixiao Su et al.",
+      "title": {
+        "zh": "蓝斑去甲肾上腺素能神经元的拓扑结构与功能",
+        "en": "Topographic structure and function of locus coeruleus noradrenaline neurons"
+      },
+      "doi": "10.1038/s41586-026-11026-0",
+      "url": "https://doi.org/10.1038/s41586-026-11026-0",
+      "abstract": {
+        "zh": "研究追踪小鼠蓝斑不同位置的去甲肾上腺素能神经元。部分细胞在改变选择或出现奖赏预测误差时活跃，另一些细胞的背景活动随小鼠是否响应奖赏线索而改变。",
+        "en": "Distinct groups of noradrenergic neurons in the mouse locus coeruleus showed different activity patterns during learning. Some responded to choice switches and reward prediction errors. Others changed their background activity when mice ignored potential rewards."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10219-x",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Hoyt Patrick Taylor 4th et al.",
+      "title": {
+        "zh": "人类新皮层功能层级的全生命周期变化",
+        "en": "Functional hierarchy of the human neocortex across the lifespan"
+      },
+      "doi": "10.1038/s41586-026-10219-x",
+      "url": "https://doi.org/10.1038/s41586-026-10219-x",
+      "abstract": {
+        "zh": "研究以功能连接梯度描绘人类新皮层从发育到衰老的组织变化。不同梯度与认知表现及脑结构的关系随年龄改变，相关转录组特征在生命早期更明显。",
+        "en": "The authors mapped how large-scale gradients of human cortical connectivity change over the lifespan. Their relationship to cognition and brain structure varied with age and anatomical axis. Gene-expression associations were strongest early in life."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11186-z",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Junsung Woo et al.",
+      "title": {
+        "zh": "CD51 区分神经回路中功能不同的星形胶质细胞亚型",
+        "en": "CD51 delineates functionally distinct astrocyte subtypes in neural circuits"
+      },
+      "doi": "10.1038/s41586-026-11186-z",
+      "url": "https://doi.org/10.1038/s41586-026-11186-z",
+      "abstract": {
+        "zh": "研究利用 CD51 区分小鼠神经回路中的星形胶质细胞亚群。各亚群在突触形成和可塑性方面承担不同作用。在卒中模型中，CD51 阳性细胞与突触重塑和功能恢复有关。",
+        "en": "CD51 distinguished subgroups of mouse astrocytes with different roles in synapse formation and circuit plasticity. In a stroke model, CD51-positive astrocytes supported synaptic remodelling and functional recovery."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11305-w",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Doudou Yu et al.",
+      "title": {
+        "zh": "衰老与阿尔茨海默病中的下丘脑体积及细胞类型变化",
+        "en": "Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease"
+      },
+      "doi": "10.1038/s41586-026-11305-w",
+      "url": "https://doi.org/10.1038/s41586-026-11305-w",
+      "abstract": {
+        "zh": "HypoAD 结合 458 人的磁共振成像与逾 61 万个细胞核的转录组数据，比较正常衰老与阿尔茨海默病中的下丘脑变化。参与代谢、应激和昼夜节律调节的亚区呈现不同的变化模式。",
+        "en": "HypoAD combined MRI data from 458 people with expression profiles from over 614,000 cell nuclei. The atlas distinguished regional and cellular changes associated with ageing and Alzheimer’s disease in hypothalamic areas involved in metabolism, stress and circadian rhythms."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10939-0",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Julia A. Belk et al.",
+      "title": {
+        "zh": "体细胞突变揭示人类衰老过程中小胶质细胞的来源",
+        "en": "Somatic mutations reveal the ontogeny of microglia in human ageing"
+      },
+      "doi": "10.1038/s41586-026-10939-0",
+      "url": "https://doi.org/10.1038/s41586-026-10939-0",
+      "abstract": {
+        "zh": "研究利用自然积累的体细胞突变追踪人脑免疫细胞的来源。部分来自外周的髓系细胞进入大脑后呈现小胶质细胞特征，这种贡献随年龄增长而更常见。",
+        "en": "Naturally occurring somatic mutations served as lineage markers for immune cells in human brain tissue. Some cells originating outside the brain acquired microglia-like characteristics. Their contribution to the microglial population became more common with age."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-11032-2",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Konstantin Kaganovsky et al.",
+      "title": {
+        "zh": "人源类器官在小鼠发育过程中形成异种皮层",
+        "en": "Developmental xenocortication using human-derived organoids in mice"
+      },
+      "doi": "10.1038/s41586-026-11032-2",
+      "url": "https://doi.org/10.1038/s41586-026-11032-2",
+      "abstract": {
+        "zh": "研究考察人源皮层组织参与小鼠发育中神经回路的情况。小鼠的整体运动能力大体保留，肢体协调和自发行为的组织方式则出现特定差异。",
+        "en": "The study examined how human-derived cortical tissue participates in developing mouse circuits. Overall locomotion remained broadly intact, while limb coordination and the organization of spontaneous behaviour differed in specific ways."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10653-x",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Darrel R. Deo et al.",
+      "title": {
+        "zh": "人类中央前回的全身表征镶嵌分布",
+        "en": "A mosaic of whole-body representations on the human precentral gyrus"
+      },
+      "doi": "10.1038/s41586-026-10653-x",
+      "url": "https://doi.org/10.1038/s41586-026-10653-x",
+      "abstract": {
+        "zh": "研究分析 8 名瘫痪参与者的 20 组皮层微电极阵列记录。中央前回多个采样位置均能观察到不同身体部位的运动表征，且相互交错。各部位表征的相对强度仍大致符合经典运动地图。",
+        "en": "Twenty microelectrode arrays in eight participants with paralysis sampled the precentral gyrus. Each sampled location represented multiple body parts in an intermingled pattern. Relative response strengths still broadly followed the familiar motor map."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10528-1",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Marius Pachitariu et al.",
+      "title": {
+        "zh": "生物神经网络的临界初始化",
+        "en": "A critical initialization for biological neural networks"
+      },
+      "doi": "10.1038/s41586-026-10528-1",
+      "url": "https://doi.org/10.1038/s41586-026-10528-1",
+      "abstract": {
+        "zh": "研究对照生物神经群体活动与不同初始状态下的人工网络，发现多个脑区呈现接近临界状态的活动特征，海马 CA1 区则更接近低相关编码。类似动力学有助于模型处理时间相关任务。",
+        "en": "Population recordings were compared with artificial networks initialized under different conditions. Several brain regions showed activity consistent with critical normalization, whereas hippocampal CA1 was closer to an uncorrelated code. Related dynamics supported temporal tasks in models."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41593-026-02220-4",
+      "topic": "neuro",
+      "year": 2026,
+      "journal": "Nature Neuroscience",
+      "author": "Daniel Toker et al.",
+      "title": {
+        "zh": "对抗式人工智能揭示意识障碍的机制与治疗策略",
+        "en": "Adversarial AI reveals mechanisms and treatments for disorders of consciousness"
+      },
+      "doi": "10.1038/s41593-026-02220-4",
+      "url": "https://doi.org/10.1038/s41593-026-02220-4",
+      "abstract": {
+        "zh": "研究用对抗式模型提出意识障碍相关回路机制，再与临床影像和组织数据比较。部分预测得到基底节通路影像和皮层抑制性连接相关分子证据支持，尚需进一步检验干预效果。",
+        "en": "An adversarial model generated predictions about disrupted brain circuits in disorders of consciousness. Imaging and tissue data supported predictions involving basal ganglia pathways and cortical inhibition. The study evaluated mechanisms rather than establishing clinical efficacy."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04498-0",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Santosh Chandrasekaran et al.",
+      "title": {
+        "zh": "恢复完全性四肢瘫痪患者手部运动与感觉的神经假体",
+        "en": "A neuroprosthesis for restoring hand movement and sensation in a person with complete tetraplegia"
+      },
+      "doi": "10.1038/s41591-026-04498-0",
+      "url": "https://doi.org/10.1038/s41591-026-04498-0",
+      "abstract": {
+        "zh": "研究在一名完全性四肢瘫痪参与者中整合皮层脑机接口、脊髓和皮层神经调控。参与者能够自主进食、操作易损物品，部分肘部运动和手腕触觉指标在关闭系统后仍有改善。",
+        "en": "A hybrid neuroprosthesis combined an intracortical interface with spinal and cortical stimulation in one participant with complete tetraplegia. The participant could self-feed and handle delicate objects. Some gains in elbow movement and wrist sensation persisted with the system off."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04414-6",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Nicholas S. Card et al.",
+      "title": {
+        "zh": "皮层内脑机接口在语音及光标控制中的长期独立使用",
+        "en": "Long-term independent use of an intracortical brain–computer interface for speech and cursor control"
+      },
+      "doi": "10.1038/s41591-026-04414-6",
+      "url": "https://doi.org/10.1038/s41591-026-04414-6",
+      "abstract": {
+        "zh": "一名患有严重构音障碍和瘫痪的参与者在近两年内独立使用皮层内脑机接口，通过尝试说话输入文字并操控光标。研究分别记录了日常使用情况和规定词汇任务中的解码准确率。",
+        "en": "For nearly two years, one participant with paralysis and severe dysarthria independently used a cortical interface for speech-to-text and cursor control. The researchers distinguished everyday use at home from formal accuracy tests involving words presented on a screen."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41593-026-02303-2",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Neuroscience",
+      "author": "Jarod Lévy et al.",
+      "title": {
+        "zh": "从人脑活动中非侵入式解码键入的句子",
+        "en": "Noninvasive decoding of typed sentences from human brain activity"
+      },
+      "doi": "10.1038/s41593-026-02303-2",
+      "url": "https://doi.org/10.1038/s41593-026-02303-2",
+      "abstract": {
+        "zh": "35 名健康志愿者短暂记忆句子后用键盘打字，研究人员从脑磁图或脑电图中解码键入内容。脑磁图的平均字符错误率为 29%，脑电图为 65%。该任务包含实际按键动作。",
+        "en": "Thirty-five healthy volunteers typed sentences they had briefly memorized. Brain2Qwerty decoded the keystrokes from noninvasive recordings, with mean character error rates of 29% for MEG and 65% for EEG. Participants physically typed during recording."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41593-026-02446-2",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Neuroscience",
+      "author": "Samantha C. Brosler et al.",
+      "title": {
+        "zh": "同步解码语音与手势以实现瘫痪患者多模态交流",
+        "en": "Simultaneous speech and gesture decoding for multimodal communication in paralysis"
+      },
+      "doi": "10.1038/s41593-026-02446-2",
+      "url": "https://doi.org/10.1038/s41593-026-02446-2",
+      "abstract": {
+        "zh": "研究将同一皮层植入装置记录的信号分别用于语音与手势解码，让瘫痪参与者操控虚拟形象。训练时同时纳入单独和并行任务的数据，改善了不同交流情境下的表现。",
+        "en": "Signals from one cortical implant supported separate speech and gesture decoders for controlling a personalized avatar. Including examples of speech and gesture attempted both separately and together improved performance across communication settings."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04530-3",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Nick V. Hahn et al.",
+      "title": {
+        "zh": "植入式脑机接口的皮层内微电极阵列表现：二十年研究数据",
+        "en": "Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period"
+      },
+      "doi": "10.1038/s41591-026-04530-3",
+      "url": "https://doi.org/10.1038/s41591-026-04530-3",
+      "abstract": {
+        "zh": "研究汇总 BrainGate 项目二十年间 14 名参与者、20 组微电极阵列和 2,289 次记录，比较信号持续性与运动解码表现。纳入长期运动解码分析的 14 组阵列中，11 组在受试期间持续提供有效信息。",
+        "en": "The BrainGate analysis covered 2,289 recording sessions from 20 arrays in 14 people across two decades. Signal longevity and movement decoding varied by array. Eleven of the 14 arrays evaluated for sustained movement decoding remained informative throughout participation."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41551-026-01814-4",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Biomedical Engineering",
+      "author": "Bo Pang et al.",
+      "title": {
+        "zh": "用于术中受力量化与颅脑损伤实时监测的柔性水凝胶神经界面",
+        "en": "A soft bioelectronic system with a responsive hydrogel neural interface for direct force quantification and real-time intraoperative craniocerebral injury monitoring"
+      },
+      "doi": "10.1038/s41551-026-01814-4",
+      "url": "https://doi.org/10.1038/s41551-026-01814-4",
+      "abstract": {
+        "zh": "研究将接触力检测和神经电活动记录结合于柔性界面，在动物模型中比较组织受压、神经功能及影像变化。系统可在手术操作期间同步记录局部受力和生理反应。",
+        "en": "A soft neural interface combined contact-force measurements with electrical recordings. In animal models, researchers compared pressure, neural responses and imaging evidence of tissue injury. The system tracked local mechanical and physiological changes during surgery."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41551-026-01663-1",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Biomedical Engineering",
+      "author": "Dehui Zhang et al.",
+      "title": {
+        "zh": "用于深层组织生物电记录的体表电功能化",
+        "en": "Electrically functionalized body surface for deep-tissue bioelectrical recording"
+      },
+      "doi": "10.1038/s41551-026-01663-1",
+      "url": "https://doi.org/10.1038/s41551-026-01663-1",
+      "abstract": {
+        "zh": "研究通过改变体表的电学接触特性，降低电极与皮肤间的阻抗。与对照电极相比，该方法减少了运动造成的干扰，并能在不规则体表记录与血流、肌肉活动和脑活动有关的信号。",
+        "en": "Modifying the electrical properties of the body surface lowered contact impedance and reduced motion artefacts compared with conventional electrodes. Recordings from uneven surfaces captured electrical changes associated with circulation, muscle movement and brain activity."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41467-026-73787-6",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "author": "Kai Wing Kevin Tang et al.",
+      "title": {
+        "zh": "整合超声深脑刺激与实时电生理监测的贴片对快速眼动睡眠的影响",
+        "en": "Skin-attached bioadhesive patch enabling ultrasound deep brain stimulation and real-time electrophysiological monitoring for REM sleep enhancement"
+      },
+      "doi": "10.1038/s41467-026-73787-6",
+      "url": "https://doi.org/10.1038/s41467-026-73787-6",
+      "abstract": {
+        "zh": "一项 28 人研究将经颅聚焦超声与连续电生理记录整合到柔性贴片。研究报告快速眼动睡眠时长增加、进入这一阶段的潜伏期缩短，非快速眼动睡眠未见相应改变。",
+        "en": "A flexible patch combined focused ultrasound with ongoing electrophysiological recording in a 28-participant study. The authors reported longer rapid eye movement sleep and a shorter time to its onset, with no corresponding change in non-REM sleep."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41551-026-01780-x",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Biomedical Engineering",
+      "author": "Hao Shen et al.",
+      "title": {
+        "zh": "柔性电极阵列重新校准小鼠视觉皮层的表征漂移",
+        "en": "Realignment of representational drift in mouse visual cortex via flexible electrode arrays"
+      },
+      "doi": "10.1038/s41551-026-01780-x",
+      "url": "https://doi.org/10.1038/s41551-026-01780-x",
+      "abstract": {
+        "zh": "小鼠视觉皮层对相同刺激的群体反应会随记录日期改变。研究用柔性阵列追踪这些变化，并在低维空间中对齐不同日期的神经表征，改善了解码器跨时间使用时的稳定性。",
+        "en": "Responses to the same visual stimuli changed across recording sessions in mouse visual cortex. Using flexible arrays, the authors tracked this drift and aligned population representations geometrically. Decoding remained more consistent over extended periods after alignment."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04680-4",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Zack Goldblum et al.",
+      "title": {
+        "zh": "人类与人工智能协同实时管理癫痫",
+        "en": "Human–artificial intelligence collaboration for comanaging epilepsy in real time"
+      },
+      "doi": "10.1038/s41591-026-04680-4",
+      "url": "https://doi.org/10.1038/s41591-026-04680-4",
+      "abstract": {
+        "zh": "研究在 13 名接受视频脑电监测的患者中检验人机协作平台。研究者按时间顺序回放数据，发现患者对误报的反馈可提高发作检测的精确率，结果来自模拟前瞻性分析。",
+        "en": "A human–AI platform was evaluated with recordings from 13 people undergoing video EEG monitoring. In a chronological replay simulating prospective use, patient feedback improved the precision of seizure detection without requiring an expert to review each update."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41551-026-01620-y",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Biomedical Engineering",
+      "author": "Naijia Liu et al.",
+      "title": {
+        "zh": "用于完整包覆神经类器官与高分辨率电生理记录的形状适配多孔框架",
+        "en": "Shape-conformal porous frameworks for full coverage of neural organoids and high-resolution electrophysiology"
+      },
+      "doi": "10.1038/s41551-026-01620-y",
+      "url": "https://doi.org/10.1038/s41551-026-01620-y",
+      "abstract": {
+        "zh": "研究设计可顺应神经类器官表面形状的多孔电子框架，从多个方向记录电活动。空间重建揭示了皮层和脊髓类器官的网络活动特征，并可与光学成像结合。",
+        "en": "Porous electronic frameworks conformed to the surfaces of neural organoids, enabling recordings from multiple directions. Spatial reconstruction resolved network activity in cortical and spinal organoids while leaving the tissue accessible for optical imaging."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01194-z",
+      "topic": "bci",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Maneeshika M. Madduri et al.",
+      "title": {
+        "zh": "闭环神经接口中人机相互适应的预测与调控",
+        "en": "Computational framework to predict and shape human–machine interactions in closed-loop, co-adaptive neural interfaces"
+      },
+      "doi": "10.1038/s42256-026-01194-z",
+      "url": "https://doi.org/10.1038/s42256-026-01194-z",
+      "abstract": {
+        "zh": "研究以控制理论和博弈论描述使用者与解码器相互适应的过程。14 名参与者通过肌电接口追踪移动目标，实验检验了算法调整方式如何影响人的操作策略与双方协同表现。",
+        "en": "A model of co-adaptation described how a user and a decoder learn from one another. Fourteen participants tracked a moving target with a myoelectric interface. Their behaviour tested predictions about how decoder updates influence control strategies and joint performance."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10176-5",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Garyk Brixi et al.",
+      "title": {
+        "zh": "Evo 2 实现跨生命域的基因组建模与设计",
+        "en": "Genome modelling and design across all domains of life with Evo 2"
+      },
+      "doi": "10.1038/s41586-026-10176-5",
+      "url": "https://doi.org/10.1038/s41586-026-10176-5",
+      "abstract": {
+        "zh": "Evo 2 在多个生命域的基因组序列上训练，以单核苷酸分辨率处理长序列。研究考察了模型在未针对具体任务微调时，预测编码区与非编码区遗传变异功能影响的能力。",
+        "en": "Evo 2 learned from genomic sequences across domains of life, retaining single-nucleotide resolution over long contexts. The study evaluated how well the model predicted functional effects of variation in coding and noncoding regions without task-specific fine-tuning."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41586-026-10644-y",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature",
+      "author": "Juraj Gottweis et al.",
+      "title": {
+        "zh": "利用 Co-Scientist 加速科学发现",
+        "en": "Accelerating scientific discovery with Co-Scientist"
+      },
+      "doi": "10.1038/s41586-026-10644-y",
+      "url": "https://doi.org/10.1038/s41586-026-10644-y",
+      "abstract": {
+        "zh": "Co-Scientist 让多个智能体围绕研究目标提出、质疑和修订假设。研究比较了不同推理计算预算下的候选假设质量，并在若干生物医学问题上开展了实验验证。",
+        "en": "Co-Scientist coordinated multiple agents to propose, challenge and refine hypotheses around a research question. The authors compared hypothesis quality under different inference budgets and followed selected biomedical proposals with experimental tests."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01345-2",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Weiyi Kong et al.",
+      "title": {
+        "zh": "多个大语言模型持续交互时的语义坍缩",
+        "en": "Multi-large language model systems exhibit robust semantic collapse"
+      },
+      "doi": "10.1038/s42256-026-01345-2",
+      "url": "https://doi.org/10.1038/s42256-026-01345-2",
+      "abstract": {
+        "zh": "研究在多个模型家族中追踪数百轮至上千轮的智能体交流。随着交互持续，生成内容的语义多样性明显收缩。调整提示、模型组合和采样方式等干预未能稳定恢复多样性。",
+        "en": "Across model families, the authors tracked interactions lasting hundreds to a thousand rounds. Generated content converged on a narrower range of meanings. Interventions involving prompts, agent composition and decoding settings did not reliably restore diversity."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01268-y",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Yubin Kim et al.",
+      "title": {
+        "zh": "语言模型能力提升后，协作优势可能消失",
+        "en": "Capable language models can outgrow the benefits of collaboration"
+      },
+      "doi": "10.1038/s42256-026-01268-y",
+      "url": "https://doi.org/10.1038/s42256-026-01268-y",
+      "abstract": {
+        "zh": "研究固定提示、工具和计算预算，在六项基准上比较 260 种模型与协作配置。多智能体协作的收益随基础模型能力与任务结构变化，单个模型能力增强后，部分协作优势会消失。",
+        "en": "Across 260 configurations and six benchmarks, prompts, tools and compute budgets were held constant while model capability and coordination varied. The value of collaboration depended on task structure and could diminish as individual models became more capable."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01293-x",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Dharshan Kumaran et al.",
+      "title": {
+        "zh": "语言模型利用置信度驱动行为的因果证据",
+        "en": "Causal evidence that language models use confidence to drive behaviour"
+      },
+      "doi": "10.1038/s42256-026-01293-x",
+      "url": "https://doi.org/10.1038/s42256-026-01293-x",
+      "abstract": {
+        "zh": "研究考察语言模型面对问题时如何在回答与放弃回答之间选择。干预与置信度有关的内部活动会改变模型的弃答倾向，表明置信度信息参与了行为选择。",
+        "en": "Language models chose whether to answer a question or abstain. Intervening on internal activity associated with confidence shifted abstention rates, providing evidence that confidence information contributes to the decision itself."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01303-y",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Mosh Levy et al.",
+      "title": {
+        "zh": "大语言模型如何通过推理词元保存计算状态",
+        "en": "Characterizing the role of reasoning tokens in large language models as state over tokens"
+      },
+      "doi": "10.1038/s42256-026-01303-y",
+      "url": "https://doi.org/10.1038/s42256-026-01303-y",
+      "abstract": {
+        "zh": "研究将推理词元看作模型在连续生成过程中保存计算状态的媒介。作者分析词元在后续预测中的作用，说明可读的推理文本与模型实际使用的信息并不总是一致。",
+        "en": "The study treats reasoning tokens as a medium for carrying computational state from one generation step to the next. Analyses of their functional role show why a readable chain of reasoning can diverge from the information the model uses to reach an answer."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01261-5",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Z. Chen et al.",
+      "title": {
+        "zh": "自主执行 X 射线实验的人工智能智能体",
+        "en": "An agentic artificially intelligent X-ray scientist"
+      },
+      "doi": "10.1038/s42256-026-01261-5",
+      "url": "https://doi.org/10.1038/s42256-026-01261-5",
+      "abstract": {
+        "zh": "研究把语言模型与仪器操作工具结合，使智能体能够规划 X 射线实验、分析观测结果并调整后续操作。团队利用模拟同步辐射束线衍射仪的虚拟环境检验了这一过程。",
+        "en": "A language-model agent planned X-ray experiments, issued instrument commands and used observations to revise subsequent actions. Its behaviour was tested in a virtual environment modelled on a diffractometer at an operating synchrotron beamline."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04655-5",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Yang Bai et al.",
+      "title": {
+        "zh": "具有细粒度可解释性的临床多模态视觉语言基础模型",
+        "en": "A clinical multimodal vision language foundation model with fine-grain explainability"
+      },
+      "doi": "10.1038/s41591-026-04655-5",
+      "url": "https://doi.org/10.1038/s41591-026-04655-5",
+      "abstract": {
+        "zh": "研究将临床影像识别、视觉问答及病灶定位整合到同一模型。模型可把文字判断对应到图像中的具体区域，研究分别检验了诊断准确性和空间定位表现。",
+        "en": "A clinical vision–language model combined diagnostic classification, visual question answering and localization. It linked textual responses to specific image regions, allowing diagnostic accuracy and the spatial grounding of responses to be assessed separately."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41591-026-04497-1",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Medicine",
+      "author": "Akhil Kondepudi et al.",
+      "title": {
+        "zh": "利用医疗系统的临床数据训练通用神经影像模型",
+        "en": "Health system learning enables generalist neuroimaging models"
+      },
+      "doi": "10.1038/s41591-026-04497-1",
+      "url": "https://doi.org/10.1038/s41591-026-04497-1",
+      "abstract": {
+        "zh": "NeuroVFM 利用日常医疗流程积累的 524 万组 MRI 与 CT 容积影像训练。研究比较不同模型完成多类神经影像任务的能力，发现直接利用临床影像学习可改善跨任务表现。",
+        "en": "NeuroVFM learned from 5.24 million MRI and CT volumes collected during routine clinical care. Tests across neuroimaging tasks showed that learning from these clinical archives improved performance relative to the general models evaluated."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s41467-026-77929-8",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Communications",
+      "author": "Man Yao et al.",
+      "title": {
+        "zh": "树突计算连接神经科学与基础模型",
+        "en": "Dendritic computation bridges neuroscience and foundation models"
+      },
+      "doi": "10.1038/s41467-026-77929-8",
+      "url": "https://doi.org/10.1038/s41467-026-77929-8",
+      "abstract": {
+        "zh": "研究将受树突启发的稀疏计算引入基础模型，考察模型保存和检索长序列信息的能力。实验中，模型在降低计算需求的同时扩大了可处理的上下文范围。",
+        "en": "The authors incorporated sparse computation inspired by dendrites into a foundation model. Long-context experiments examined retention and retrieval over extended sequences. The architecture increased memory capacity while reducing the computational demands of the tasks tested."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01215-x",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Jeonghwan Cheon & Se-Bum Paik",
+      "title": {
+        "zh": "受大脑启发的随机噪声预热训练与不确定性校准",
+        "en": "Brain-inspired warm-up training with random noise for uncertainty calibration"
+      },
+      "doi": "10.1038/s42256-026-01215-x",
+      "url": "https://doi.org/10.1038/s42256-026-01215-x",
+      "abstract": {
+        "zh": "研究考察网络初始化对预测置信度的影响。在正式训练前加入随机噪声预热后，模型在多项测试中的置信度与实际正确率更加接近，过度自信有所减轻。",
+        "en": "The authors examined how network initialization affects the relationship between confidence and accuracy. A preliminary phase using random noise reduced overconfidence on the evaluated tasks, bringing predicted probabilities closer to observed success rates."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01185-0",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Menoua Keshishian et al.",
+      "title": {
+        "zh": "人类听觉皮层与循环自动语音识别系统中的语言表征平行层级编码",
+        "en": "Parallel hierarchical encoding of linguistic representations in the human auditory cortex and recurrent automatic speech recognition systems"
+      },
+      "doi": "10.1038/s42256-026-01185-0",
+      "url": "https://doi.org/10.1038/s42256-026-01185-0",
+      "abstract": {
+        "zh": "研究记录参与者聆听连续语音时的颅内电活动，并与循环语音识别模型的各层表征比较。两者都呈现从低层声学特征向高层语言信息逐步过渡的层级结构。",
+        "en": "Intracranial recordings during continuous speech listening were compared with successive layers of a recurrent speech recognizer. Both showed a progression from low-level acoustic features toward higher-level linguistic representations."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01254-4",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Hui Lin et al.",
+      "title": {
+        "zh": "认知地图的神经采样如何支持目标导向的想象与规划",
+        "en": "Neural sampling from cognitive maps enables goal-directed imagination and planning"
+      },
+      "doi": "10.1038/s42256-026-01254-4",
+      "url": "https://doi.org/10.1038/s42256-026-01254-4",
+      "abstract": {
+        "zh": "研究提出一种神经网络模型，通过对已学习的认知地图进行采样，生成通往目标的候选路径。该模型能够在未直接经历的情境下规划行动，学习过程主要依赖局部突触变化。",
+        "en": "A neural model sampled from learned cognitive maps to generate possible routes to a goal. It could plan solutions for situations it had not directly experienced, using local changes in synaptic connections to acquire the map."
+      },
+      "date": ""
+    },
+    {
+      "id": "research-s42256-026-01204-0",
+      "topic": "ai",
+      "year": 2026,
+      "journal": "Nature Machine Intelligence",
+      "author": "Sabine Muzellec & Kohitij Kar",
+      "title": {
+        "zh": "用于双向比较神经网络与生物大脑的反向预测性",
+        "en": "Reverse predictivity for bidirectional comparison of neural networks and biological brains"
+      },
+      "doi": "10.1038/s42256-026-01204-0",
+      "url": "https://doi.org/10.1038/s42256-026-01204-0",
+      "abstract": {
+        "zh": "常用评估考察人工神经网络能否预测大脑活动。研究加入相反方向的检验，用猕猴下颞叶皮层的记录预测模型单元活动，从两个方向衡量生物视觉系统与模型表征的对应关系。",
+        "en": "Alongside predicting neural responses from artificial networks, the authors tested how well macaque inferior temporal activity could predict individual model units. This reverse measure examines which parts of an artificial representation are recoverable from biological recordings."
+      },
+      "date": ""
+    }
+  ]
 }

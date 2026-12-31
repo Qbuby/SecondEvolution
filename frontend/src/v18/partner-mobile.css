@@ -1,0 +1,6 @@
+@media(max-width:700px){
+ .partners .edTransport{display:flex!important;align-items:center;justify-content:space-between;gap:4px!important;margin:0!important;padding:6px 8px!important;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+ .partners .edTransport button{min-width:26px!important;width:26px!important;height:30px!important;padding:0!important;flex:0 0 26px!important}
+ .partners .edTransport button svg{width:14px!important;height:14px!important}
+ .partners .edTransport .edTicks{flex:1 1 auto!important;min-width:0!important;overflow:hidden}
+}

@@ -1,0 +1,10 @@
+{
+  "membrane": ["全维神经传感膜", "Omnidimensional Neural Sensing Membrane"],
+  "capsule": ["全维神经生命舱", "Omnidimensional Neural Life Capsule"],
+  "textile": ["织物电极与柔性电路", "Textile Electrodes and Flexible Circuits"],
+  "alt": ["全维神经传感膜面罩设计", "Visor of the Omnidimensional Neural Sensing Membrane"],
+  "custom": ["传感膜的轮廓与全维神经生命舱的造型，均为您单独设计。", "The contours of the membrane and the form of the capsule are drawn individually for you."],
+  "bio": ["传感膜以 NeuraSilk 为贴肤材料。织入其中的电极阵列与柔性电路构成全身生物电感知界面，用于同步记录头皮脑电及躯干、四肢的体表电位。", "NeuraSilk lines the membrane where it meets the skin. Electrodes and flexible circuits woven into the material form a whole-body bioelectric interface, designed to record scalp EEG and surface potentials on the torso and limbs simultaneously."],
+  "lead": ["NeuraSilk 是为全维神经传感膜设计的复合材料。导电纱线与重组蛋白纤维交织，沿膜面延伸形成柔性线路，在信号采集区密织成贴肤电极。", "NeuraSilk is a composite textile designed for the Omnidimensional Neural Sensing Membrane. Conductive yarn runs through a fabric of recombinant protein fibres, forming flexible circuits. At each sensing site, the same yarn is knitted more densely to form an electrode against the skin."],
+  "material": ["生物电子材料", "Bioelectronic material"]
+}

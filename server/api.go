@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -318,6 +319,13 @@ func (s *apiServer) memberView(m store.Member) map[string]any {
 			calibration = map[string]any{"id": "", "status": "awaitingContact", "preferences": nil, "version": 1}
 		}
 	}
+	var booking any
+	if m.RequestJSON != "" && m.RequestJSON != "{}" {
+		var b map[string]any
+		if json.Unmarshal([]byte(m.RequestJSON), &b) == nil {
+			booking = b
+		}
+	}
 	var visitContact any
 	if m.ContactJSON != "" {
 		var c map[string]any
@@ -330,6 +338,7 @@ func (s *apiServer) memberView(m store.Member) map[string]any {
 		"displayName":  m.DisplayName,
 		"contact":      maskContact(m.Email),
 		"visitContact": visitContact,
+		"booking":      booking,
 		"memberNo":     formatMemberNo(m.MemberNo),
 		"tier":         m.Tier,
 		"profile":      prof,
@@ -521,6 +530,12 @@ func (s *apiServer) handle(w http.ResponseWriter, r *http.Request) {
 	case r.Method == http.MethodPut && rel == "me/calibration/contact":
 		if requireCSRFV14(w, r) {
 			s.putCalibrationContact(w, r)
+		}
+	case r.Method == http.MethodGet && rel == "me/booking":
+		s.getBookingRequest(w, r)
+	case r.Method == http.MethodPut && rel == "me/booking":
+		if requireCSRFV14(w, r) {
+			s.putBookingRequest(w, r)
 		}
 	case r.Method == http.MethodGet && rel == "me":
 		s.getMe(w, r)
@@ -1610,4 +1625,78 @@ func (s *apiServer) putCalibrationContact(w http.ResponseWriter, r *http.Request
 	}
 	_ = s.store.AddAudit(m.ID, "calibration.contact", m.ID, "")
 	apiOK(w, http.StatusOK, map[string]any{"contact": in})
+}
+
+// getBookingRequest / putBookingRequest store the v18.4 calibration booking
+// preferences (scope, design, hospital and consent) for the owner only. No
+// health reports or private reflection answers are ever saved here.
+func (s *apiServer) getBookingRequest(w http.ResponseWriter, r *http.Request) {
+	m, ok := s.requireAuth(w, r)
+	if !ok {
+		return
+	}
+	var out map[string]any
+	if m.RequestJSON != "" {
+		_ = json.Unmarshal([]byte(m.RequestJSON), &out)
+	}
+	if out == nil {
+		out = map[string]any{}
+	}
+	apiOK(w, http.StatusOK, map[string]any{"booking": out})
+}
+
+var bookingAllowedKeys = map[string]bool{
+	"scopeSeen": true, "designDone": true, "visitDone": true, "letter": true,
+	"visor": true, "suit": true, "pod": true, "discuss": true, "notes": true,
+	"hospital": true, "alternative": true, "day": true, "flex": true, "slot": true,
+}
+
+func (s *apiServer) putBookingRequest(w http.ResponseWriter, r *http.Request) {
+	m, ok := s.requireAuth(w, r)
+	if !ok {
+		return
+	}
+	var in map[string]any
+	if !decodeBody(w, r, &in) {
+		return
+	}
+	clean := map[string]any{}
+	for k, v := range in {
+		if !bookingAllowedKeys[k] {
+			continue
+		}
+		switch x := v.(type) {
+		case bool:
+			clean[k] = x
+		case float64:
+			if x >= 0 && x <= 100 && x == float64(int(x)) {
+				clean[k] = int(x)
+			}
+		case string:
+			limit := 120
+			if k == "notes" {
+				limit = 350
+			}
+			if len([]rune(x)) <= limit {
+				clean[k] = strings.TrimSpace(x)
+			}
+		default:
+			apiError(w, http.StatusBadRequest, "invalid_input", "invalid booking value")
+			return
+		}
+	}
+	if in["day"] != nil && !validContactDOB(fmt.Sprint(in["day"])) {
+		apiError(w, http.StatusBadRequest, "invalid_input", "invalid visit date")
+		return
+	}
+	b, err := json.Marshal(clean)
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, "storage_error", "could not encode booking request")
+		return
+	}
+	if err := s.store.SaveBookingRequest(m.ID, string(b)); err != nil {
+		apiError(w, http.StatusInternalServerError, "storage_error", "could not save booking request")
+		return
+	}
+	apiOK(w, http.StatusOK, map[string]any{"booking": clean})
 }

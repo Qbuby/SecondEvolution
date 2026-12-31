@@ -1,6 +1,6 @@
-# SecondEvolution 会员官网 v14 · 生产前端与接口
+# SecondEvolution 会员官网 v18.4 · 生产前端与接口
 
-这是第十四版交接开发包的生产实现：保留 v14 的视觉、导航（五步标定、个人资料表单、四座规划舱站）、双语与移动端布局、静音循环品牌影片、神经图谱标定与定金流程；接入同仓库 `server/` 的 Go + SQLite 服务。认证按 `AUTH.md` 对接 Google OAuth 2 + WebAuthn 通行密钥；`SE_GOOGLE_CLIENT_ID` / `SE_GOOGLE_CLIENT_SECRET` 与 `SE_WEBAUTHN_RP_ID` 在服务端配置。生产构建中**没有任何受保护内容、演示登录、模拟转账分支、示例档案或新闻夹具**；注册通过 Google 或通行密钥完成，服务端校验 ID Token / WebAuthn 签名后建立独立会员编号，不自动合并账户。
+这是第十八版（v18.4）交接开发包的生产实现：保留 v18.4 的七项常显导航（全维神经传感膜、全维神经生命舱、NeuraSilk、合作伙伴、前沿研究、神经图谱标定、我的）、两处圆形预览与舱体外观/舱内拖动对照、72 篇前沿研究阅读器、七步标定预约函与线下定价；接入同仓库 `server/` 的 Go + SQLite 服务。登录仍为 Google OAuth 2 + WebAuthn 通行密钥，所有受保护文案、72 篇论文、伙伴与图片均由服务端登录后提供。认证按 `AUTH.md` 对接 Google OAuth 2 + WebAuthn 通行密钥；`SE_GOOGLE_CLIENT_ID` / `SE_GOOGLE_CLIENT_SECRET` 与 `SE_WEBAUTHN_RP_ID` 在服务端配置。生产构建中**没有任何受保护内容、演示登录、模拟转账分支、示例档案或新闻夹具**；注册通过 Google 或通行密钥完成，服务端校验 ID Token / WebAuthn 签名后建立独立会员编号，不自动合并账户。
 
 - `src/Public.jsx`：React 导航（品牌 PNG 标识 + 第二次进化 / SecondEvolution 字标）、品牌理念。
 - `src/Members.jsx`：v14 产品长卷（NeuraSilk 720+、贴身层三项切换、舱内视图、三种舱口与价格明细）、会员档案与规划舱站；文案、价格、图片均来自服务端。
@@ -47,15 +47,15 @@ SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 | 注册会员 | `#neurasilk`、`#capsule`、`#calibration`（兼容 `#commission`） | 产品文案与图像、生命舱、标定项目、定金与转账 |
 | 注册会员 | `#deposit` | 定金明细与银行转账（首次直达会先展示标定项目） |
 | 注册会员 | `#journal`、`#papers`、`#partners`（兼容 `#press`、`#research`） | 新闻与论文、合作伙伴 |
-| 注册会员 | `#private`（兼容 `#members`、`#baseline`、`#assessment`） | 会员档案与凭证；`#baseline` 为标定项目入口 |
-| 定制会员（定金已核验） | `#visit` | 到访安排、意向医院与月份偏好 |
-| 定制会员 | `#circle`、`#atlas` | 会员名录、会员邀约、舱站预约与活动 |
+| 注册会员 | `#private`（兼容 `#members`、`#circle`、`#atlas`） | 会员凭证与个人资料 |
+| 注册会员 | `#membrane`、`#capsule`、`#neurasilk`、`#partners`、`#journal`、`#commission`（含 `#contact`/`#atelier`/`#visit`/`#review`/`#letter`/`#terms`） | 产品、材料、合作伙伴、72 篇前沿研究、七步标定预约函与线下定价 |
+
 
 游客访问任何非首页 hash 时回到 `#home` 并弹出登录窗；注册会员访问 `#visit` / `#circle` / `#atlas` 回到 `#baseline` / `#private` 并提示所需资格。旧书签 `#commission`、`#calibration` 指向标定段落，`#assessment` 指向 `#visit`。
 
 ## 定金与神经图谱标定
 
-- 整套价格由服务端固定为 ¥5,000,000；定金为 10% = ¥500,000，抵扣后余款 ¥4,500,000。前端从不设置 tier、价格或金额。
+- 整套参考定价由服务端固定为 ¥7,000,000（线下签约与付款，预约无需支付费用；v18.4 不含前期定金与线上转账）。
 - `POST /api/v1/orders` 需 `Idempotency-Key`（8–128 字符），返回 `{order, deposit, bank, me}`。同一会员存在待付 / 已确认订单时复用原订单（不同幂等键不会重复建单）；已取消后可按幂等键重新下单。
 - `POST /api/v1/orders/{id}/transfer` 记录会员“已转账”通知，**不会升级会员**；`GET /api/v1/orders` 返回本人订单与定金状态。
 - 员工通过 `X-Staff-Token` 使用 `/api/v1/staff/deposits` 查看待核款定金；`POST /api/v1/staff/confirm/{invoice}` 接收 `{verified: true, amountCNY, ref}`。金额必须与定金一致（否则 `amount_mismatch` 400）；核验通过在同一事务内：定金 `paid` → 订单 `confirmed` → 会员升级 `bespoke` 且保留会员编号并记录舱口 → 创建唯一一条神经图谱标定服务记录（`awaitingContact`）→ 写入审计事件。重复确认幂等，不重复授予。
@@ -120,7 +120,7 @@ SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 - 无会话：首页弹窗可切换中英文、可关闭；深层 hash 被重定向回首页并要求登录；`/api/v1/content`、`/api/v1/media/*`、`/api/v1/calibration/hospitals` 等返回 401。
 - 游客源码/构建产物中不含产品文案、医院名单、新闻、DOI、合作伙伴或示例档案（受保护内容只在 Go 二进制的 `content.json` / `hospitals.json` / `media/` 中）。
 - 注册：通行密钥或 Google 完成；`#private` 显示注册会员、大写会员编号与登录方式。
-- 定金：核对定金显示 ¥5,000,000 / 定金 ¥500,000 / 余款 ¥4,500,000；点击银行转账生成订单与发票号；“我已转账”后仍为注册会员；员工按发票+金额核验后立即成为定制会员且编号不变，进入 `#visit` 显示“待团队联系”与 9 家意向医院。
+- 标定预约：七步流程（标定项目 → 联系资料 → 造型与偏好 → 到访医院 → 核对预约 → 预约函 → 线下定价），预约意向（不含三问回答）经 `GET/PUT /api/v1/me/booking` 保存；线下定价页显示服务端 ¥7,000,000。
 - 到访偏好：可选城市与月份、可保存与清除，清除后仍为定制会员且定金记录不变；版本不符 409。
 - 隔离：另一账号看不到他人订单、定金、标定记录（404/403）；名片不包含联系方式。
 - 退出：受限 DOM 清空、`/me` 401。
@@ -135,7 +135,7 @@ STAFF=<token> node flow-live-test.cjs                # 通行密钥注册 → �
 BASE=http://localhost:8102 STAFF=<token> node regression.cjs   # 修复包 35 项本地回归
 ```
 
-`passkey-live-test.cjs` 用 Chrome 虚拟认证器验证通行密钥注册、退出、再登录（注册后直接退出，所以再登录用可发现凭据）；`flow-live-test.cjs` 覆盖标定 5 组项目、预约资料、定金核对与银行转账、员工按发票核定金（错误金额被拒、重复幂等）、到访偏好保存、定制会员档案。每次运行需要全新数据库（本地启动命令：`SE_SITE_URL=http://localhost:8099 SE_WEBAUTHN_RP_ID=localhost`）。
+`passkey-live-test.cjs` 用 Chrome 虚拟认证器验证通行密钥注册、退出、再登录；`v18-regression.cjs` 覆盖七项导航、390px 移动端无溢出、72 篇论文阅读器、七步标定预约函与服务端持久化。每次运行需要全新数据库（本地启动命令：`SE_SITE_URL=http://localhost:8099 SE_WEBAUTHN_RP_ID=localhost`）。
 
 ## 说明与待业务确认
 
@@ -144,4 +144,4 @@ BASE=http://localhost:8102 STAFF=<token> node regression.cjs   # 修复包 35 �
 - 银行收款账户通过 `SE_BANK_*` 配置，不在代码与页面中硬编码；转账核验目前由员工按发票手工核定，未接入银行对账。
 - SecondEvolution 国际神经图谱团队为服务角色，资质、合作关系、服务范围与联系方式需在正式上线前核实。
 - 身份凭据完全依赖 Google 或通行密钥：Google OAuth 与通行密钥均已配置（`SE_GOOGLE_CLIENT_ID`/`SE_GOOGLE_CLIENT_SECRET` 与 `SE_WEBAUTHN_RP_ID=secondevolution.cn`）；`SE_STAFF_TOKEN` 未配置时员工核款路由 403，配置后需 `systemctl restart se`。
-- v14 的「仅为空白项填入示例」与模拟转账 / 模拟定金到账属于离线预览功能，生产构建已移除；标定联系资料与三问回答分离，回答仅保留在本次页面会话，不上传或持久化。
+- v18.4 开发包中的演示登录、模拟预约函下载、BTC 参考价与预览文案均已移除；标定联系资料与三问回答分离，回答仅保留在本次页面会话，不上传或持久化。

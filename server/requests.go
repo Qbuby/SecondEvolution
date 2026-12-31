@@ -14,7 +14,7 @@ import (
 
 // Prices in CNY per set.
 const (
-	priceSystem = 5000000
+	priceSystem = 7000000
 	priceKit    = 5999
 )
 

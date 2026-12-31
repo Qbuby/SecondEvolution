@@ -29,9 +29,9 @@ async function api(path,signal,body){
  const r=await fetch('/api/v1/'+(path==='me'?'me':path),{method:body?'POST':'GET',credentials:'same-origin',mode:'same-origin',redirect:'error',cache:'no-store',signal,
   headers:body?{'Content-Type':'application/json','X-SE-Request':'web'}:{},body:body?JSON.stringify(body):undefined})
  if(path==='me'&&r.status===401)return null
- if(!r.ok)stop(r.status>=500?'unavailable':'failed')
+ if(!r.ok){stop(r.status>=500?'unavailable':'failed')}
  if(r.status===204)return null
- if(!r.headers.get('content-type')?.includes('application/json'))stop('unavailable')
+ if(!r.headers.get('content-type')?.includes('application/json')){stop('unavailable')}
  return r.json()
 }
 export async function currentMember(signal){

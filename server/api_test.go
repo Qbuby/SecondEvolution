@@ -165,7 +165,7 @@ func (e *testEnv) placeAndPay(key string, canopy int) (map[string]any, map[strin
 		e.t.Fatalf("order: %d %v", status, out)
 	}
 	inv := out["deposit"].(map[string]any)["invoice"].(string)
-	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000, "ref": "BANK-" + key})
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000, "ref": "BANK-" + key})
 	if status != http.StatusOK {
 		e.t.Fatalf("confirm: %d %v", status, out)
 	}
@@ -290,7 +290,7 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 	}
 	o := out["order"].(map[string]any)
 	inv := out["deposit"].(map[string]any)["invoice"].(string)
-	if o["unitCNY"].(float64) != 5000000 || o["totalCNY"].(float64) != 5000000 || o["depositCNY"].(float64) != 500000 || o["balanceCNY"].(float64) != 4500000 {
+	if o["unitCNY"].(float64) != 7000000 || o["totalCNY"].(float64) != 7000000 || o["depositCNY"].(float64) != 700000 || o["balanceCNY"].(float64) != 6300000 {
 		t.Fatalf("server amounts not enforced: %v", o)
 	}
 	if out["bank"].(map[string]any)["account"] != "000-000-0000" {
@@ -334,7 +334,7 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 		dm := d.(map[string]any)
 		if dm["invoice"] == inv {
 			found = true
-			if dm["status"] != "pending" || dm["transferNoticed"] != true || dm["depositCNY"].(float64) != 500000 {
+			if dm["status"] != "pending" || dm["transferNoticed"] != true || dm["depositCNY"].(float64) != 700000 {
 				t.Fatalf("unexpected deposit listing: %v", dm)
 			}
 		}
@@ -346,9 +346,9 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 	// Wrong or missing amount is rejected and nothing changes.
 	for _, body := range []map[string]any{
 		{"verified": true, "amountCNY": 499999, "ref": "X"},
-		{"verified": true, "amountCNY": 5000000, "ref": "X"},
-		{"verified": false, "amountCNY": 500000, "ref": "X"},
-		{"amountCNY": 500000, "ref": "X"},
+		{"verified": true, "amountCNY": 7000000, "ref": "X"},
+		{"verified": false, "amountCNY": 700000, "ref": "X"},
+		{"amountCNY": 700000, "ref": "X"},
 	} {
 		status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, body)
 		if status != http.StatusBadRequest {
@@ -362,7 +362,7 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 
 	// Verified amount settles the invoice, upgrades the account in place and
 	// creates exactly one calibration record awaiting contact.
-	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000, "ref": "BANK-0001"})
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000, "ref": "BANK-0001"})
 	if status != http.StatusOK || out["status"] != "paid" || out["repeated"] != false {
 		t.Fatalf("confirm: %d %v", status, out)
 	}
@@ -371,7 +371,7 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 		t.Fatalf("calibration status: %v", cal)
 	}
 	// Repeating the confirmation is idempotent and creates no second record.
-	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000, "ref": "BANK-0001"})
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000, "ref": "BANK-0001"})
 	if status != http.StatusOK || out["status"] != "paid" || out["repeated"] != true {
 		t.Fatalf("repeat confirm: %d %v", status, out)
 	}
@@ -396,7 +396,7 @@ func TestDepositFlowCreatesCalibrationAndUpgrades(t *testing.T) {
 		t.Fatalf("confirmed order must not change: %d %v", status, out)
 	}
 	// Unverified staff token cannot confirm.
-	status, _, _ = e.do(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000}, map[string]string{"X-Staff-Token": "wrong"})
+	status, _, _ = e.do(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000}, map[string]string{"X-Staff-Token": "wrong"})
 	if status != http.StatusForbidden {
 		t.Fatalf("wrong staff token should be 403: %d", status)
 	}
@@ -505,7 +505,7 @@ func TestMembersCannotReadEachOthersData(t *testing.T) {
 		t.Fatalf("member b must not edit member a's calibration: %d %v", status, out)
 	}
 	// Staff verification by an already-used invoice does not touch B.
-	if status, out := e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000}); status != http.StatusOK || out["repeated"] != true {
+	if status, out := e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000}); status != http.StatusOK || out["repeated"] != true {
 		t.Fatalf("repeat staff confirm: %d %v", status, out)
 	}
 	// Member B's own listing never includes A's records; public profile never
@@ -534,7 +534,7 @@ func TestCancelOrderReleasesActiveOrder(t *testing.T) {
 		t.Fatalf("cancel: %d", status)
 	}
 	// Confirming a cancelled order's invoice is refused.
-	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000})
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000})
 	if status != http.StatusConflict {
 		t.Fatalf("cancelled invoice confirm: %d %v", status, out)
 	}
@@ -564,7 +564,7 @@ func TestOrderCanopyPatchConflictAfterStaffConfirm(t *testing.T) {
 		t.Fatalf("patch pending: %d %v", status, out)
 	}
 	// Staff verify the receipt (another device may have submitted the transfer).
-	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 500000, "ref": "BANK-RACE"})
+	status, out = e.staff(http.MethodPost, "/staff/confirm/"+inv, map[string]any{"verified": true, "amountCNY": 700000, "ref": "BANK-RACE"})
 	if status != http.StatusOK {
 		t.Fatalf("confirm: %d %v", status, out)
 	}
@@ -674,7 +674,7 @@ func TestBilingualContentAndEditorialValidation(t *testing.T) {
 	if err := loadHospitals(); err != nil {
 		t.Fatal(err)
 	}
-	if len(siteContent.News) != 7 || len(siteContent.Papers) != 6 || len(siteContent.Partners) != 6 {
+	if len(siteContent.News) != 7 || len(siteContent.Papers) != 6 || len(siteContent.Partners) != 6 || len(siteContent.Frontiers) != 72 {
 		t.Fatalf("unexpected counts")
 	}
 	for _, p := range siteContent.Papers {
@@ -726,7 +726,7 @@ func mustLocation(name string) *time.Location {
 
 func TestDepositAmountsAndBankView(t *testing.T) {
 	deposit, balance := depositAmounts(priceSystem)
-	if deposit != 500000 || balance != 4500000 {
+	if deposit != 700000 || balance != 6300000 {
 		t.Fatalf("deposit/balance: %d %d", deposit, balance)
 	}
 	if !validPreferenceMonth(time.Now().Format("2006-01")) {

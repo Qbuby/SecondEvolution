@@ -106,7 +106,7 @@ export function Contact({en,t,session,owner,go}){
    if(ctrl.signal.aborted)return
    for(const k of personal.slice(3))next[k]=result.contact[k]
    session.contact=next;delete session.draftContact;session.shareAnswers=false;session.reviewing=false
-   session.scopeSeen=true;go(owner?'visit':'deposit')
+   session.scopeSeen=true;go(owner?'visit':'atelier')
   }catch{if(!ctrl.signal.aborted)status('failed')}
   finally{ctrl.saving=false}
  }

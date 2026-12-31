@@ -1,0 +1,75 @@
+html[data-view=commission] #exhibit{padding-top:0}
+.booking17 .ncVisual{background:#040506}
+.booking17 .ncLegend{z-index:2}
+.booking17 .ncLegend h1{margin:1rem 0 0;line-height:1.13;font-size:clamp(34px,3.55vw,77px);font-weight:400;letter-spacing:-.04em;text-wrap:balance}
+.booking17 .bookHero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 44%;mask-image:linear-gradient(black 24%,#0006 68%,transparent 94%);z-index:-1}
+.booking17.ncStage4 .bookHero{object-position:92% 47%}
+.vPod{position:absolute;inset:7% 2% 27%;display:grid;place-items:center;pointer-events:none}
+.vPod .frame{width:100%}
+.booking17 .ncSeal{opacity:.83}
+.bookBody{width:100%;min-width:0;padding:clamp(28px,5vh,78px) clamp(36px,5.5vw,112px) max(8vh,70px);align-self:start;color:#f3efe9;overflow-wrap:anywhere}
+.bookBody p{font-size:clamp(15px,1.12vw,22px);line-height:1.85;color:#c9c8c4;margin:0 0 1.4em}
+.bookBody h2{font-size:clamp(34px,3.4vw,72px);letter-spacing:-.046em;font-weight:400;line-height:1.12;margin:clamp(35px,5vh,70px) 0 .58em;text-wrap:balance}
+.bookBody h2:lang(zh),.ncLegend h1:lang(zh){letter-spacing:0}
+.bookTop,.progress17,.act17,.verify h3,.verify dl>div{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bookTop,.act17{color:#d9c5a3;letter-spacing:.015em;font-size:.93em}
+.progress17{margin:28px 0 0;gap:9px}
+.progress17 button{border-top:1px solid #e2c89b88;flex:1;text-align:left;padding:10px 0;color:var(--gold);font-size:.88em}
+.progress17 button:disabled{color:#939391;cursor:default;border-color:#ffffff2b}
+.progress17 button[aria-current]{color:#f5ddb7;border-color:#f5ddb7}
+.bookScope{margin:27px 0 19px;border-top:var(--line)}
+.bookScope details,.terms17{border-bottom:var(--line);padding:0 0 .05em}
+.bookScope summary,.terms17 summary{display:flex;align-items:center;gap:1.25em;padding:1em 0;line-height:1.4;cursor:pointer;font-size:1.05em;list-style:none}
+.bookScope summary:after,.terms17 summary:after{content:'+';margin-left:auto;color:var(--gold)}
+.bookBody details[open]>summary:after{content:'−'}
+.bookBody small{font-size:.82em;color:var(--gold)}
+.bookScope details[open]>summary{color:var(--gold)}
+.bookScope details p{margin:-.13em 0 .65em 2.7em;font-size:.96em}
+.bookScope details p:last-child{color:#a5a5a5;font-size:.92em;margin-bottom:1.3em}
+.bookBody .bookNote,.bookBody .ctNote{color:#b7b4b0;font-size:.9em;line-height:1.7;margin:1.3em 0}
+.bookNext{display:inline-flex;justify-content:space-between;align-items:center;gap:35px;font-size:1em;min-height:54px;padding:.85em 1.5em;background:#efeae1;color:#100f0d;margin:20px 0;transition:background .3s}
+.bookNext:hover{background:#e4cda5}
+.bookNext span{font-size:1.32em;line-height:1}
+.vChoice{border:none;margin:30px 0;padding:0;min-width:0}
+.vChoice>div{display:flex;align-items:stretch;gap:16px;border-top:var(--line)}
+.vChoice button{flex:1;line-height:1.4;text-align:left;padding:.85em 0;color:#999894;font-size:.96em;text-wrap:pretty}
+.vChoice button[aria-pressed=true]{color:var(--gold);border-top:1px solid currentColor;margin-top:-1px}
+.vChoice button:hover,.act17 button:hover{color:#f8eddc}
+.vChoice legend,.extra{display:block;margin:0 0 .75em;font-size:1.09em}
+.extra{margin:1.4em 0 .75em}
+.extra input,.extra select,.extra textarea{display:block;width:100%;margin:.45em 0 0;border:none;border-radius:0;color:#e5d3b7;background:#101113;font:inherit;font-size:.96em;line-height:1.5;padding:14px 13px;border-bottom:var(--line);min-width:0;resize:vertical}
+.extra input:disabled{opacity:.45}
+.check17{color:#c9c7c3;font-size:.94em;display:flex;gap:12px;line-height:1.65;align-items:flex-start;margin:1.3em 0;cursor:pointer}
+.check17 input{margin:3px 0 0;flex:none;width:17px;height:17px;accent-color:var(--gold);appearance:auto}
+.verify,.clinic,.price17,.letter17{margin:2.2em 0 1.4em;border-top:var(--line);padding-top:1.5em}
+.bookBody h3{font-weight:400;font-size:1.32em;line-height:1.38;margin:0 0 1em}
+.verify h3 button,.clinic a,.clinic span{font-size:14px;color:var(--gold)}
+.clinic h3{margin:.38em 0 .42em}
+.verify dl{margin:0}.verify dl>div{margin:.8em 0;align-items:baseline}.verify dt{color:#a5a4a2;font-size:.94em}.verify dd{margin:0;max-width:62%;text-align:right}
+.letter17>h3{font-size:1.72em;margin:1em 0 .6em}
+.price17{border-bottom:var(--line);padding:2em 0}
+.price17 h3{font-size:clamp(28px,4vw,77px);letter-spacing:-.04em;line-height:1.4;color:var(--gold);margin:16px 0 0}
+.price17 h3:lang(zh){font-size:clamp(27px,3vw,60px)}
+.price17 p{margin:0;color:#e3cfaf;font-size:1.5em}
+.act17{margin:2em 0 1em;flex-wrap:wrap}
+.bookBody [role=alert]{color:#efba96;font-size:.92em}
+.booking17 .overline{font-size:clamp(10px,.82vw,16px);letter-spacing:.13em}
+@media(max-width:850px){
+.booking17.ncRoot{display:block}
+.booking17 .ncVisual{display:flex;position:relative;top:0;height:clamp(175px,29svh,286px);padding:0 7% 24px;align-items:flex-end;min-height:0}
+.booking17 .ncVisual .ncLegend h1{font-size:clamp(27px,7vw,45px);max-width:90%;margin-top:12px}
+.booking17 .vPod,.booking17 .bookHero{width:75%;left:32%;inset-block:0;height:100%;mask-image:linear-gradient(130deg,transparent 9%,black 53%,#0006 84%)}
+.booking17 .ncVisual:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#070808bb,transparent 70%);pointer-events:none}
+.booking17 .ncSeal,.booking17 .ncGlobe{left:79%;width:60%;top:44%}
+.bookBody{padding:28px 6.3% 80px}.bookBody h2{font-size:clamp(30px,7.6vw,49px);margin:32px 0 20px}
+.progress17{gap:5px;margin-top:20px}.progress17 button{font-size:clamp(11px,3.16vw,15px);padding:10px 0}
+.vChoice>div{gap:12px;flex-wrap:wrap}.vChoice button{font-size:14px;flex-basis:25%}
+.bookScope summary{font-size:1em;gap:12px}.bookScope details p{margin-left:2em}
+.bookNext{width:100%;min-height:55px}.booking17 .ncLegend{position:relative}.bookTop{font-size:13px}
+}
+.progress17 button:disabled{opacity:1;color:#a7a39f}
+.progress17 button[aria-current=step]{color:#edd7b5}
+.booking17 .bookHero{mask-image:linear-gradient(transparent,#000 15%,#000 45%,#0006 74%,transparent 96%)}
+.booking17 .ncLegend .overline{width:auto;max-width:100%;line-height:1.7}
+@media(max-width:850px){.booking17 .ncLegend .overline{white-space:nowrap;letter-spacing:.09em;font-size:10px}.booking17 .bookHero{mask-image:linear-gradient(130deg,transparent 9%,black 53%,#0006 84%)}}
+@media(max-width:520px){.booking17 .ctGrid{grid-template-columns:minmax(0,1fr)}.booking17 .ctField{grid-column:1/-1}.booking17 .ctExample{align-items:start;flex-direction:column}.booking17 .ctExample button{text-align:left}}

@@ -1,6 +1,6 @@
 import React,{useRef,useEffect} from 'react'
 import land from './earth.json'
-export function Globe({focus,locations}){
+export function Globe({focus,locations,places}){
  const canvas=useRef(null),position=useRef([focus.lon,focus.lat])
  useEffect(()=>{
   const el=canvas.current,ctx=el.getContext('2d')
@@ -43,7 +43,7 @@ export function Globe({focus,locations}){
     if(z>0){const r=R*.007*(.45+.55*z);ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)}
    }
    ctx.fill()
-   for(const place of locations){
+   for(const place of (Array.isArray(locations)?locations:Array.isArray(places)?places:[])){
     let [x,y,z]=point(place.lon,place.lat)
     if(z<=0)continue
     if(place.id===focus.id){
@@ -65,3 +65,5 @@ export function Globe({focus,locations}){
  return <canvas width="970" height="970" ref={canvas} className="ncGlobe" aria-hidden="true"/>
 }
 
+
+export {Globe as default}
