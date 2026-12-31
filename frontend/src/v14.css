@@ -22,3 +22,10 @@ html{scroll-padding-top:var(--sebar)}.accessing .guestLinks{visibility:hidden}.a
 #access #accessTitle .seword b{white-space:nowrap;letter-spacing:.1em;font-size:.9em}
 #access #accessTitle .accessID{font-size:.9em}
 @media(max-width:760px){.se-top .logo{font-size:clamp(14px,3.7vw,19px)}.se-top .logo img{height:clamp(28px,7.4vw,38px)}}
+
+/* v18.4 global img reset: keep brand symbol sized by height in the header */
+.se-top .logo img,.signoff .logo img{width:auto;height:clamp(38px,2.9vw,52px);max-width:none}
+@media(max-width:760px){.se-top .logo img{height:clamp(28px,7.4vw,38px)}}
+
+/* v18.4 mast signature: cropped PNG brand symbol matches the original inline SVG's footprint */
+.mast18 .signature img{width:auto;height:1.76em;max-width:none;display:block;flex:none;margin-right:.48em;filter:brightness(0) invert(1);pointer-events:none}
