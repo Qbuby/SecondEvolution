@@ -1,6 +1,6 @@
 {
   "product": {
-    "priceCNY": 7000000,
+    "priceUSD": 1000000,
     "images": {
       "canopies": "/api/v1/media/canopies",
       "cocoon": "/api/v1/media/cocoon",

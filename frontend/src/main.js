@@ -41,7 +41,7 @@ const allowed=['contact','atelier','review','letter','terms','visit','home','mem
 function props(){
  return {t,en,brand,seal,contactSeal:pageRoute()==='contact'?seal(0,true):null,logged,session,owner:isOwner(),page:pageRoute(),go:goRoute,
  content:siteContent,calibration:session?.calibration||null,hospitals,order:currentOrder,deposit:depositInfo,bank:bankInfo,busy,actionError:actionError?describeError(t,actionError):"",
- frontiers:frontiers,groups:scopeGroups,requestState:requestState,onSaveBooking,
+ frontiers:frontiers,groups:scopeGroups,requestState:requestState,onSaveBooking,rates:exchangeRates,onRefreshRates:refreshRates,
  dismissActionError:()=>{actionError=null;paint()},
  openStory:newsId=>{history.pushState({plateId:newsId},'','#journal');renderEdition(true)},
  onCreateOrder,onTransfer,onRefresh,onSavePreferences,onClearPreferences,
@@ -147,7 +147,7 @@ function seal(n=0,full=false){
 }
 const dialog=$('#access'),mountNode=$('#account-root')
 let session=null, continuation=null, formMode='login',activeAuth=null,method='',feedback='',nameInput='',contactInput=''
-let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false,actionError=null,frontiers=[],scopeGroups=[],requestState={}
+let siteContent=null,hospitals=[],currentOrder=null,depositInfo=null,bankInfo=null,busy=false,actionError=null,frontiers=[],scopeGroups=[],requestState={},exchangeRates=null
 const isOwner=()=>session?.tier==='bespoke';
 const level=()=>isOwner()?t('定制会员','Bespoke member'):t('注册会员','Registered member');
 function normalizeMember(me){
@@ -185,10 +185,12 @@ function restoreOrder(orders){
  if(Number.isInteger(currentOrder?.canopy))canopy=session.canopy=currentOrder.canopy
 }
 async function fetchProtected(signal){
- const [c,h,me,orders]=await Promise.all([api('/content'),api('/calibration/hospitals'),api('/me'),api('/orders')])
+ const [c,h,me,orders,rates]=await Promise.all([api('/content'),api('/calibration/hospitals'),api('/me'),api('/orders'),api('/rates').catch(()=>null)])
  if(signal?.aborted)throw new Error('canceled')
-  if(!c.content?.product?.priceCNY||!Array.isArray(h.hospitals)||!me.me?.id||!Array.isArray(orders.orders))throw new Error('unavailable')
+  if(!c.content?.product?.priceUSD||!Array.isArray(h.hospitals)||!me.me?.id||!Array.isArray(orders.orders))throw new Error('unavailable')
  siteContent=c.content
+ const p=c.content.product
+ exchangeRates=rates||{priceUSD:p.priceUSD,priceCNY:p.priceCNY,priceBTC:p.priceBTC,usdCny:p.usdCny,btcUsd:p.btcUsd,updatedAt:p.rateUpdatedAt,stale:!!p.rateStale}
  frontiers=c.content?.frontiers||[]
  scopeGroups=(c.content?.product?.calibration?.scope||[]).map(x=>[x.group,x.systems,x.example])
  hospitals=h.hospitals||[]
@@ -206,6 +208,23 @@ async function fetchProtected(signal){
   session.reservation=res.reservation||null
   session.rsvps=res.rsvps||[]
  }
+}
+async function refreshRates(){
+ try{
+  const r=await api('/rates')
+  exchangeRates=r
+  if(siteContent?.product){
+   siteContent.product.priceUSD=r.priceUSD
+   siteContent.product.priceCNY=r.priceCNY
+   siteContent.product.priceBTC=r.priceBTC
+   siteContent.product.usdCny=r.usdCny
+   siteContent.product.btcUsd=r.btcUsd
+   siteContent.product.rateUpdatedAt=r.updatedAt
+   siteContent.product.rateStale=!!r.stale
+  }
+  paint()
+  return r
+ }catch{return null}
 }
 async function onCreateOrder(){
  if(!logged||busy||isOwner())return false
@@ -225,7 +244,7 @@ async function onCreateOrder(){
   const list=(await api('/orders')).orders
   const saved=list?.find(o=>o.id===currentOrder?.id)
   if(!saved||saved.status!=='placed'||saved.canopy!==selected||!saved.deposit?.invoice||
-    saved.deposit.depositCNY!==saved.depositCNY||saved.totalCNY!==siteContent.product.priceCNY){
+    saved.deposit.depositCNY!==saved.depositCNY||saved.totalCNY!==saved.unitCNY){
    throw Object.assign(new Error('Order not verified'),{code:'order_unverified'})
   }
   restoreOrder({orders:[saved]})

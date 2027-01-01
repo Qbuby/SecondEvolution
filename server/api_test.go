@@ -49,7 +49,7 @@ func newTestEnv(t *testing.T) *testEnv {
 			Beneficiary: "SecondEvolution Pte. Ltd.", BankName: "Test Bank",
 			Account: "000-000-0000", Swift: "TESTXX", Note: "quote your reference",
 		},
-	}, limiter: newAttemptLimiter()}
+	}, limiter: newAttemptLimiter(), rates: newTestRateService(7.0, 50000)}
 	ac, err := loadAuthConfig("http://127.0.0.1")
 	if err != nil {
 		t.Fatal(err)
@@ -228,8 +228,15 @@ func TestContentAndProtectedPages(t *testing.T) {
 		t.Fatalf("unexpected content counts: news=%d papers=%d partners=%d", len(content["news"].([]any)), len(content["papers"].([]any)), len(content["partners"].([]any)))
 	}
 	product := content["product"].(map[string]any)
-	if product["priceCNY"].(float64) != priceSystem || product["depositPercent"].(float64) != 10 {
+	if product["priceUSD"].(float64) != 1000000 || product["priceCNY"].(float64) != 7000000 || product["priceBTC"].(float64) != 20 || product["depositPercent"].(float64) != 10 {
 		t.Fatalf("server price/deposit: %v", product)
+	}
+	if product["usdCny"].(float64) != 7.0 || product["btcUsd"].(float64) != 50000 || product["rateUpdatedAt"] == "" {
+		t.Fatalf("server rates: %v", product)
+	}
+	status, out, _ = e.do(http.MethodGet, "/rates", nil, nil)
+	if status != http.StatusOK || out["priceUSD"].(float64) != 1000000 || out["priceCNY"].(float64) != 7000000 || out["priceBTC"].(float64) != 20 || out["stale"].(bool) {
+		t.Fatalf("rates endpoint: %d %v", status, out)
 	}
 	cal := product["calibration"].(map[string]any)
 	if len(cal["scope"].([]any)) != 5 || len(cal["canopies"].([]any)) != 3 {
@@ -725,7 +732,7 @@ func mustLocation(name string) *time.Location {
 }
 
 func TestDepositAmountsAndBankView(t *testing.T) {
-	deposit, balance := depositAmounts(priceSystem)
+	deposit, balance := depositAmounts(cnyPrice(newTestRateService(7.0, 50000).snapshot()))
 	if deposit != 700000 || balance != 6300000 {
 		t.Fatalf("deposit/balance: %d %d", deposit, balance)
 	}

@@ -80,6 +80,7 @@ type apiServer struct {
 	cfg     apiConfig
 	limiter *attemptLimiter
 	auth    authConfig
+	rates   *rateService
 }
 
 // ---------- helpers ----------
@@ -559,6 +560,8 @@ func (s *apiServer) handle(w http.ResponseWriter, r *http.Request) {
 		s.getCalibrationHospitals(w, r)
 	case r.Method == http.MethodGet && rel == "content":
 		s.getContent(w, r)
+	case r.Method == http.MethodGet && rel == "rates":
+		s.getRates(w, r)
 	case r.Method == http.MethodGet && len(parts) == 2 && parts[0] == "media":
 		s.serveMedia(w, r, parts[1])
 	case r.Method == http.MethodGet && len(parts) == 3 && parts[0] == "partners" && parts[2] == "stories":

@@ -72,9 +72,10 @@ function Product(d){
  <section className="offer14" data-location="commission">
  <div className="suite14"><Pod t={t} n={chosen} content={content}/><span>{t('您选择的配置','Your configuration')}　 /　 {caps[chosen]}</span></div>
  <div className="quote14"><div className="overline">NeuraSilk　 /　 {t('整套设备价格','Equipment set')}</div>
- <h2><small>{en?'CNY':'¥'}</small> {(d.content?.product?.priceCNY||0).toLocaleString('en-US')}</h2>
+ <h2><small>US$</small> {(p.priceUSD||0).toLocaleString('en-US')}</h2>
  <p>{t('含 NeuraSilk 与全维神经生命舱。','Includes NeuraSilk and the Omnidimensional Neural Life Capsule.')}</p>
- <div className="split14"><span>{t('设备定金','Deposit')}　{(d.content?.product?.depositPercent||10)}%</span><span>CNY {fmt(Math.round((d.content?.product?.priceCNY||0)*(d.content?.product?.depositPercent||10)/100))}</span></div><div className="split14"><span>{t('抵扣后余款','Balance')}</span><span>CNY {fmt((d.content?.product?.priceCNY||0)-Math.round((d.content?.product?.priceCNY||0)*(d.content?.product?.depositPercent||10)/100))}</span></div>
+ <div className="split14"><span>{t('按实时汇率折算','Converted at live rates')}</span><span>{p.priceCNY?((en?'≈ CNY ':'≈ 人民币 ')+fmt(p.priceCNY)+(en?'':' 元')):''}{p.priceBTC?(p.priceCNY?' · ':'')+('≈ '+Number(p.priceBTC).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})+' BTC'):''}</span></div>
+ <div className="split14"><span>{t('设备定金','Deposit')}　{(p.depositPercent||10)}%</span><span>CNY {fmt(Math.round((p.priceCNY||0)*(p.depositPercent||10)/100))}</span></div><div className="split14"><span>{t('抵扣后余款','Balance')}</span><span>CNY {fmt((p.priceCNY||0)-Math.round((p.priceCNY||0)*(p.depositPercent||10)/100))}</span></div>
  <Fees t={t} content={d.content} en={d.en}/>
  <p>{tr(d.content?.product?.calibration?.deliveryIntro)||t('定金到账后，标定团队将与您商定地点和日期，为您预约医院。检查项目由院方确定。','Once your deposit clears, our team will discuss dates and locations with you, then arrange the hospital visit. The hospital determines the examinations.')}</p>
  <button className="primary14" onClick={()=>go(target)}>{owner?t('查看到访进度','View visit status'):t('神经图谱标定','Neural Map Calibration')}　↗</button>

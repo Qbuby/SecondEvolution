@@ -65,7 +65,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("auth config: %v", err)
 	}
-	s := &server{store: st, dist: absDist, api: &apiServer{store: st, cfg: cfg, limiter: newAttemptLimiter(), auth: ac}}
+	s := &server{store: st, dist: absDist, api: &apiServer{store: st, cfg: cfg, limiter: newAttemptLimiter(), auth: ac, rates: newRateService()}}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", s.health)
@@ -107,18 +107,20 @@ func (s *server) health(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) product(w http.ResponseWriter, r *http.Request) {
+	unitCNY := s.api.systemPriceCNY()
 	list := make([]map[string]any, 0, len(styles))
 	for _, st := range styles {
 		list = append(list, map[string]any{
 			"id":           st.ID,
 			"name":         map[string]string{"zh": st.ZH, "en": st.EN},
-			"unitPriceCNY": st.Price,
+			"unitPriceCNY": unitCNY,
+			"unitPriceUSD": priceSystemUSD,
 		})
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"styles":   list,
 		"kit":      map[string]any{"name": map[string]string{"zh": "SE BCI-16", "en": "SE BCI-16"}, "unitPriceCNY": priceKit},
-		"currency": "CNY",
+		"currency": "USD",
 	})
 }
 

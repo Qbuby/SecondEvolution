@@ -12,11 +12,9 @@ import (
 	"se-server/internal/store"
 )
 
-// Prices in CNY per set.
-const (
-	priceSystem = 7000000
-	priceKit    = 5999
-)
+// priceKit is the legacy add-on price in CNY. The complete system price is
+// fixed in USD (priceSystemUSD) and converted to CNY at live rates.
+const priceKit = 5999
 
 // maxQty keeps the total well inside int64 and matches a plausible enquiry.
 const maxQty = 1000
@@ -35,7 +33,7 @@ type style struct {
 }
 
 var styles = []style{
-	{ID: "system", ZH: "天丝茧服整套系统", EN: "SE Cocoon System", Price: priceSystem},
+	{ID: "system", ZH: "天丝茧服整套系统", EN: "SE Cocoon System"},
 }
 
 func lookupStyle(id string) (style, bool) {
@@ -93,6 +91,11 @@ func (s *server) createRequest(w http.ResponseWriter, r *http.Request) {
 	st, ok := lookupStyle(in.Style)
 	if !ok {
 		st = styles[0]
+	}
+	st.Price = s.api.systemPriceCNY()
+	if st.Price <= 0 {
+		writeError(w, http.StatusServiceUnavailable, "rate_unavailable", "exchange rate unavailable")
+		return
 	}
 
 	qty, err := parseQty(in.Qty)

@@ -156,8 +156,14 @@ func (s *apiServer) postOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// The price, deposit and balance are fixed on the server; the client cannot
-	// set tier, price or amounts.
-	deposit, balance := depositAmounts(priceSystem)
+	// set tier, price or amounts. The USD list price is converted to CNY at the
+	// live rate and frozen into the order when it is created.
+	unitCNY := s.systemPriceCNY()
+	if unitCNY <= 0 {
+		apiError(w, http.StatusServiceUnavailable, "rate_unavailable", "exchange rate unavailable")
+		return
+	}
+	deposit, balance := depositAmounts(unitCNY)
 	if existing, err := s.store.OrderByMemberKey(m.ID, key); err == nil {
 		out := map[string]any{"order": orderView(existing), "me": s.memberView(m), "bank": s.bankView()}
 		if d, err := s.store.DepositByOrder(m.ID, existing.ID); err == nil {
@@ -211,8 +217,8 @@ func (s *apiServer) postOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	o := store.Order{
-		ID: id, MemberID: m.ID, Canopy: *in.Canopy, UnitCNY: priceSystem, TotalCNY: priceSystem,
-		DepositCNY: deposit, BalanceCNY: balance, PriceVersion: "v11", CreatedAt: time.Now(),
+		ID: id, MemberID: m.ID, Canopy: *in.Canopy, UnitCNY: unitCNY, TotalCNY: unitCNY,
+		DepositCNY: deposit, BalanceCNY: balance, PriceVersion: "v18.4", CreatedAt: time.Now(),
 	}
 	if err := s.store.InsertOrder(o, key); errors.Is(err, store.ErrTaken) {
 		if existing, err := s.store.OrderByMemberKey(m.ID, key); err == nil {

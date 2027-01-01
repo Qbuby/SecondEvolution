@@ -1,7 +1,8 @@
-import React,{useState} from 'react'
+import React,{useEffect,useState} from 'react'
 import './booking.css'
 import {api} from '../api.js'
 const fmt=n=>Number(n||0).toLocaleString('en-US')
+const fmtBTC=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})
 import {Contact} from '../Contact.jsx'
 import {Globe} from '../Globe.jsx'
 import {Pod} from '../Members.jsx'
@@ -18,8 +19,14 @@ export function safeStep(s,page){
  const k=steps.indexOf(page)
  return k<0?page:steps[Math.min(stageFor(s),k)]
 }
-export function Booking({t,en,go,page,session:s,siteContent,canopy,setCanopy,seal,ui,places,groups,actionError,dismissActionError,onSaveBooking}){
- const priceCNY=siteContent?.product?.priceCNY||0
+export function Booking({t,en,go,page,session:s,siteContent,canopy,setCanopy,seal,ui,places,groups,actionError,dismissActionError,onSaveBooking,rates,onRefreshRates}){
+ const priceUSD=rates?.priceUSD||siteContent?.product?.priceUSD||1000000
+ const priceCNY=rates?.priceCNY??siteContent?.product?.priceCNY??0
+ const priceBTC=rates?.priceBTC??siteContent?.product?.priceBTC??0
+ const usdCny=rates?.usdCny||siteContent?.product?.usdCny||0
+ const btcUsd=rates?.btcUsd||siteContent?.product?.btcUsd||0
+ const rateAt=rates?.updatedAt||siteContent?.product?.rateUpdatedAt||''
+ const rateStale=rates?.stale??siteContent?.product?.rateStale
  const [draft,setDraft]=useState(()=>s&&typeof s==='object'&&s.request&&typeof s.request==='object'?s.request:{})
  const [consent,agree]=useState(false)
  const [warn,setWarn]=useState('')
@@ -27,6 +34,7 @@ export function Booking({t,en,go,page,session:s,siteContent,canopy,setCanopy,sea
  const [force,setForce]=useState(-1)
  const routeStage=(()=>{const k=steps.indexOf(page);return k<0?0:Math.min(stageFor(s),k)})()
  const stage=Math.max(force>=0?force:-1,routeStage)
+ useEffect(()=>{if(stage===6&&typeof onRefreshRates==='function')onRefreshRates()},[stage])
  const lang=p=>Array.isArray(p)?t(p[0],p[1]):(p||'')
  const who=s.contact||{}
  const update=(k,v)=>{const next=s&&typeof s==='object'&&s.request&&typeof s.request==='object'?{...s.request,[k]:v}:{[k]:v};if(s&&typeof s==='object')s.request=next;setDraft(next);s.letter=false;s.designDone=false;s.visitDone=false;setWarn('')}
@@ -97,7 +105,17 @@ export function Booking({t,en,go,page,session:s,siteContent,canopy,setCanopy,sea
  {act(6,t('了解线下定价','View pricing'))}</>
  case 6:return <>
  <p>{t('全维神经传感膜与全维神经生命舱按一套设计。造型、服务范围与最终报价将在面谈时逐一确认。','The Omnidimensional Neural Sensing Membrane and the Omnidimensional Neural Life Capsule are designed as a pair. The design, scope and final quotation are agreed in person.')}</p>
- <section className="price17"><small>{t('整套参考定价','Indicative price for the complete set')}</small><h3>{en?'CNY '+fmt(priceCNY):'人民币 '+fmt(priceCNY)+' 元'}</h3></section>
+ <section className="price17">
+  <small>{t('整套参考定价 · 固定美元价','Indicative price for the complete set · fixed in USD')}</small>
+  <h3>US$ {fmt(priceUSD)}</h3>
+  <div className="priceFx">
+   <small>{t('按实时汇率折算','Converted at live rates')}</small>
+   {priceCNY>0&&<p><span>{t('人民币','CNY')}</span><b>{en?'≈ '+fmt(priceCNY):'≈ 人民币 '+fmt(priceCNY)+' 元'}</b></p>}
+   {priceBTC>0&&<p><span>{t('比特币','Bitcoin')}</span><b>≈ {fmtBTC(priceBTC)} BTC</b></p>}
+  </div>
+  {(!priceCNY||!priceBTC)&&<p className="bookNote">{t('实时汇率暂不可用，请稍后重试。','Live exchange rates are temporarily unavailable. Please try again shortly.')}</p>}
+  {rateAt&&<small className="priceStamp">{t('汇率更新于','Rates updated')} {new Date(rateAt).toLocaleString(en?'en-GB':'zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}{usdCny>0?'　·　1 USD = '+usdCny.toFixed(4)+' CNY':''}{btcUsd>0?'　·　1 BTC = '+fmt(Math.round(btcUsd))+' USD':''}{rateStale?'　·　'+t('缓存汇率','cached'):''}</small>}
+ </section>
  <p>{t('签约与付款均在线下办理。预约无需支付费用。院方检查项目与费用由医院另行说明。','Contracts and payment are handled in person. No payment is due to request a visit. The hospital advises separately on procedures and fees.')}</p>
  <div className="act17"><button onClick={()=>goto(5)}>{t('返回预约函','Your letter')} ↖</button></div></>
  }}

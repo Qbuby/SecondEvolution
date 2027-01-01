@@ -28,8 +28,14 @@ type editorialContent struct {
 }
 
 type productContent struct {
-	PriceCNY       int `json:"priceCNY"`
-	DepositPercent int `json:"depositPercent"`
+	PriceUSD       int64   `json:"priceUSD"`
+	PriceCNY       int64   `json:"priceCNY"`
+	PriceBTC       float64 `json:"priceBTC"`
+	USDCNY         float64 `json:"usdCny,omitempty"`
+	BTCUSD         float64 `json:"btcUsd,omitempty"`
+	RateUpdatedAt  string  `json:"rateUpdatedAt,omitempty"`
+	RateStale      bool    `json:"rateStale,omitempty"`
+	DepositPercent int     `json:"depositPercent"`
 	Images         struct {
 		Canopies   string `json:"canopies"`
 		Cocoon     string `json:"cocoon"`
@@ -115,12 +121,15 @@ func loadContent() error {
 	for i := range siteContent.Papers {
 		siteContent.Papers[i].Kind = "paper"
 	}
+	// Converted prices are filled from live rates when content is served.
+	siteContent.Product.PriceCNY = 0
+	siteContent.Product.PriceBTC = 0
 	return validateContent()
 }
 
 func validateContent() error {
-	if siteContent.Product.PriceCNY != priceSystem {
-		return fmt.Errorf("content price %d does not match server price %d", siteContent.Product.PriceCNY, priceSystem)
+	if siteContent.Product.PriceUSD != priceSystemUSD {
+		return fmt.Errorf("content price %d USD does not match server price %d USD", siteContent.Product.PriceUSD, priceSystemUSD)
 	}
 	if siteContent.Product.DepositPercent != 10 {
 		return fmt.Errorf("content deposit percent %d does not match server 10", siteContent.Product.DepositPercent)
@@ -189,13 +198,27 @@ func validateContent() error {
 	return nil
 }
 
+// contentView copies the embedded content and fills the converted CNY and BTC
+// prices from the live rate snapshot.
+func (s *apiServer) contentView() editorialContent {
+	c := siteContent
+	snap := s.rateSnap()
+	c.Product.PriceCNY = cnyPrice(snap)
+	c.Product.PriceBTC = btcPrice(snap)
+	c.Product.USDCNY = snap.USDCNY
+	c.Product.BTCUSD = snap.BTCUSD
+	c.Product.RateUpdatedAt = snap.UpdatedAt
+	c.Product.RateStale = snap.Stale
+	return c
+}
+
 // getContent returns every member-only page payload in one response: product
 // copy, partner roster with photos and stories, news and papers.
 func (s *apiServer) getContent(w http.ResponseWriter, r *http.Request) {
 	if _, ok := s.requireAuth(w, r); !ok {
 		return
 	}
-	apiOK(w, http.StatusOK, map[string]any{"content": siteContent, "destinations": seedDestinations, "events": seedEvents})
+	apiOK(w, http.StatusOK, map[string]any{"content": s.contentView(), "destinations": seedDestinations, "events": seedEvents})
 }
 
 // getPartnerStories returns the partner's news item to signed-in members.

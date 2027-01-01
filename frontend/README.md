@@ -55,7 +55,7 @@ SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 
 ## 定金与神经图谱标定
 
-- 整套参考定价由服务端固定为 ¥7,000,000（线下签约与付款，预约无需支付费用；v18.4 不含前期定金与线上转账）。
+- 整套参考定价由服务端固定为 **US$1,000,000**（线下签约与付款，预约无需支付费用；v18.4 不含前期定金与线上转账）。人民币与比特币金额由服务端按实时汇率换算：`GET /api/v1/rates` 返回 `priceUSD / priceCNY / priceBTC / usdCny / btcUsd / updatedAt / stale`，`/api/v1/content` 的 `product` 同样携带这些字段。汇率来源为公开接口（USD/CNY：open.er-api.com、frankfurter.dev；BTC/USD：Coinbase、Kraken、Bitstamp、CoinGecko、Binance），缓存 60 秒，全部失败时保留上次汇率并标记 `stale`。
 - `POST /api/v1/orders` 需 `Idempotency-Key`（8–128 字符），返回 `{order, deposit, bank, me}`。同一会员存在待付 / 已确认订单时复用原订单（不同幂等键不会重复建单）；已取消后可按幂等键重新下单。
 - `POST /api/v1/orders/{id}/transfer` 记录会员“已转账”通知，**不会升级会员**；`GET /api/v1/orders` 返回本人订单与定金状态。
 - 员工通过 `X-Staff-Token` 使用 `/api/v1/staff/deposits` 查看待核款定金；`POST /api/v1/staff/confirm/{invoice}` 接收 `{verified: true, amountCNY, ref}`。金额必须与定金一致（否则 `amount_mismatch` 400）；核验通过在同一事务内：定金 `paid` → 订单 `confirmed` → 会员升级 `bespoke` 且保留会员编号并记录舱口 → 创建唯一一条神经图谱标定服务记录（`awaitingContact`）→ 写入审计事件。重复确认幂等，不重复授予。
@@ -120,7 +120,7 @@ SE_SESSION_SECRET=dev-secret SE_STAFF_TOKEN=dev-staff-token go run ./server
 - 无会话：首页弹窗可切换中英文、可关闭；深层 hash 被重定向回首页并要求登录；`/api/v1/content`、`/api/v1/media/*`、`/api/v1/calibration/hospitals` 等返回 401。
 - 游客源码/构建产物中不含产品文案、医院名单、新闻、DOI、合作伙伴或示例档案（受保护内容只在 Go 二进制的 `content.json` / `hospitals.json` / `media/` 中）。
 - 注册：通行密钥或 Google 完成；`#private` 显示注册会员、大写会员编号与登录方式。
-- 标定预约：七步流程（标定项目 → 联系资料 → 造型与偏好 → 到访医院 → 核对预约 → 预约函 → 线下定价），预约意向（不含三问回答）经 `GET/PUT /api/v1/me/booking` 保存；线下定价页显示服务端 ¥7,000,000。
+- 标定预约：七步流程（标定项目 → 联系资料 → 造型与偏好 → 到访医院 → 核对预约 → 预约函 → 线下定价），预约意向（不含三问回答）经 `GET/PUT /api/v1/me/booking` 保存；线下定价页显示固定 US$1,000,000，并显示按实时汇率换算的人民币与比特币金额及汇率更新时间。
 - 到访偏好：可选城市与月份、可保存与清除，清除后仍为定制会员且定金记录不变；版本不符 409。
 - 隔离：另一账号看不到他人订单、定金、标定记录（404/403）；名片不包含联系方式。
 - 退出：受限 DOM 清空、`/me` 401。
