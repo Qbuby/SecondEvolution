@@ -24,6 +24,8 @@ func TestParseRateProviders(t *testing.T) {
 		{"bitstamp", parseBitstampBTC, `{"last":"49159.01"}`, 49159.01},
 		{"coingecko", parseCoinGeckoBTC, `{"bitcoin":{"usd":49178}}`, 49178},
 		{"binance", parseBinanceBTC, `{"symbol":"BTCUSDT","price":"49228.45000000"}`, 49228.45},
+		{"okx", parseOKXBTC, `{"code":"0","data":[{"instId":"BTC-USDT","last":"49505"}]}`, 49505},
+		{"bybit", parseBybitBTC, `{"retCode":0,"result":{"list":[{"symbol":"BTCUSDT","lastPrice":"49506.4"}]}}`, 49506.4},
 	}
 	for _, tc := range cases {
 		got, err := tc.parse([]byte(tc.body))

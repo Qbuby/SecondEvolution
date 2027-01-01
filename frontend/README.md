@@ -6,7 +6,7 @@
 - `src/Members.jsx`：v14 产品长卷（NeuraSilk 720+、贴身层三项切换、舱内视图、三种舱口与价格明细）、会员档案与规划舱站；文案、价格、图片均来自服务端。
 - `src/Calibration.jsx` + `src/Contact.jsx`：五步标定（5 组检查范围、预约资料、定金核对与银行转账、到访偏好 9 家意向医院与月份）。写入 `/api/v1/me/calibration/contact`、`/orders`、`/orders/{id}/transfer`、`/me/calibration/{id}/preferences`。
 - `src/Editorial.jsx`：合作伙伴（6 家机构）、新闻（7 则）/ 论文（6 篇，DOI），图片经 `/api/v1/media/{id}` 鉴权加载。
-- `src/AccessPanel.jsx` + `src/auth.js` + `src/main.js`：Google / 通行密钥认证弹窗；路由、会员档案、邀请、舱站预约、会员凭证和品牌影片加载。
+- `src/main.js`：默认英文面向国际发布（`html lang="en"`、`en=true`），可通过页面语言按钮切换中文并记住选择；`?lang=zh-CN` 可强制中文，`?lang=en` 可强制英文。浏览器语言不触发自动翻译，页签标题始终为 `SecondEvolution · 第二次进化`。
 - 后端 `../server`：`api.go`（会话、注册登录、内容、订单、会面、邀请、预约、活动）、`deposit.go`（定金、神经图谱标定、医院名单、员工核款与跟进）、`content.go` + `content.json`（内嵌会员内容）、`hospitals.json`（9 家意向医院）、`media.go`（内嵌受保护图片）。
 
 ## 本地开发

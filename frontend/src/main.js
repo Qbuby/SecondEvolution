@@ -29,13 +29,17 @@ function Exhibit18(d){
  return null
 }
 const $=s=>document.querySelector(s),every=s=>Array.from(document.querySelectorAll(s));
-let en=false, canopy=0, inner=false;
+let en=true, canopy=0, inner=false;
 const t=(zh,eng)=>en?eng:zh;
 const coat=()=>t('NeuraSilk','NeuraSilk');
 const visibleMotion=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mainProduct=$('#product'),exhibit=$('#exhibit');
 const publicRoot=createRoot($('#manifesto')),navRoot=createRoot($('#navroot')),stageRoot=createRoot(exhibit);
-function applyLanguage(){document.documentElement.lang=en?'en':'zh-CN'}
+function applyLanguage(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.documentElement.setAttribute('data-lang',en?'en':'zh-CN')
+ try{localStorage.setItem('se-lang',en?'en':'zh-CN')}catch{}
+}
 const pageRoute=()=>{const id=location.hash.slice(1);return ({'':'home',calibration:'commission',baseline:'commission',deposit:'commission',assessment:'visit',opening:'home',about:'home',interface:'membrane',cocoon:'membrane',product:'membrane',textile:'neurasilk',members:'private',press:'journal',research:'papers'})[id]||id};
 const allowed=['contact','atelier','review','letter','terms','visit','home','membrane','capsule','neurasilk','commission','journal','papers','partners','private','circle','atlas'];
 function props(){
@@ -46,7 +50,7 @@ function props(){
  openStory:newsId=>{history.pushState({plateId:newsId},'','#journal');renderEdition(true)},
  onCreateOrder,onTransfer,onRefresh,onSavePreferences,onClearPreferences,
  login:()=>openAccess(),logout:signOut,
- language:()=>{en=!en;applyLanguage();paint();},
+ language:()=>{en=!en;applyLanguage();paint();if(dialog.open)drawLogin()},
  canopy,setCanopy:n=>{if(!session)return;canopy=n;session.canopy=n;paint()},confirmDeposit,
  visor:'/api/v1/media/visor',textile:'/api/v1/media/neurasilk'};
 }
@@ -398,10 +402,13 @@ async function startMembership(){
  let reason=''
  if(!previewAuth){
   const url=new URL(location.href)
-  // Default to Chinese; only an explicit ?lang=en (e.g. after Google sign-in
-  // started in English) switches the site language. Browser locale never
-  // overrides the site default or auto-translates the page.
-  if(url.searchParams.get('lang')==='en')en=true
+  // English is the international default. An explicit ?lang=zh-CN switch,
+  // or a previously saved Chinese preference, overrides it. Browser locale
+  // never auto-translates the page.
+  const urlLang=url.searchParams.get('lang')
+  if(urlLang==='zh-CN'||urlLang==='zh')en=false
+  else if(urlLang==='en')en=true
+  else{try{en=localStorage.getItem('se-lang')!=='zh-CN'}catch{en=true}}
   if(url.searchParams.has('lang')){
    url.searchParams.delete('lang')
    history.replaceState(null,'',url.pathname+url.search+url.hash)

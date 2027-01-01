@@ -69,6 +69,8 @@ func newRateService() *rateService {
 			{name: "bitstamp", url: "https://www.bitstamp.net/api/v2/ticker/btcusd/", parse: parseBitstampBTC},
 			{name: "coingecko", url: "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd", parse: parseCoinGeckoBTC},
 			{name: "binance", url: "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT", parse: parseBinanceBTC},
+			{name: "okx", url: "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT", parse: parseOKXBTC},
+			{name: "bybit", url: "https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT", parse: parseBybitBTC},
 		},
 	}
 }
@@ -193,6 +195,38 @@ func parseBinanceBTC(b []byte) (float64, error) {
 		return 0, err
 	}
 	return strconv.ParseFloat(out.Price, 64)
+}
+
+func parseOKXBTC(b []byte) (float64, error) {
+	var out struct {
+		Data []struct {
+			Last string `json:"last"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(b, &out); err != nil {
+		return 0, err
+	}
+	if len(out.Data) == 0 {
+		return 0, fmt.Errorf("okx: no ticker")
+	}
+	return strconv.ParseFloat(out.Data[0].Last, 64)
+}
+
+func parseBybitBTC(b []byte) (float64, error) {
+	var out struct {
+		Result struct {
+			List []struct {
+				Last string `json:"lastPrice"`
+			} `json:"list"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(b, &out); err != nil {
+		return 0, err
+	}
+	if len(out.Result.List) == 0 {
+		return 0, fmt.Errorf("bybit: no ticker")
+	}
+	return strconv.ParseFloat(out.Result.List[0].Last, 64)
 }
 
 func fetchRate(ctx context.Context, client *http.Client, src rateSource) (float64, error) {
