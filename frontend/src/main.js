@@ -398,7 +398,14 @@ async function startMembership(){
  let reason=''
  if(!previewAuth){
   const url=new URL(location.href)
+  // Default to Chinese; only an explicit ?lang=en (e.g. after Google sign-in
+  // started in English) switches the site language. Browser locale never
+  // overrides the site default or auto-translates the page.
   if(url.searchParams.get('lang')==='en')en=true
+  if(url.searchParams.has('lang')){
+   url.searchParams.delete('lang')
+   history.replaceState(null,'',url.pathname+url.search+url.hash)
+  }
   if(url.searchParams.has('auth_error')){
    reason=url.searchParams.get('auth_error')==='cancel'?'canceled':'failed'
    url.searchParams.delete('auth_error')
